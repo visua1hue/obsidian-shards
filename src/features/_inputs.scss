@@ -1,0 +1,15 @@
+/* INPUTS :: Focus Glow */
+textarea,
+.multi-select-container,
+input.metadata-input-text,
+input[type="date"],
+input[type="datetime-local"],
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"] {
+  &:not(:where(.prompt-input)):is(:active, :focus, :focus-visible) {
+    box-shadow: var(--input-shadow-focus);
+  }
+}

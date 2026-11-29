@@ -31,6 +31,9 @@ body {
   --callout-radius: var(--code-radius);
   --hotkey-radius: var(--radius-m);
   --hotkey-corner-shape: var(--corner-shape);
+  --input-border-width: 1.5px;
+  --input-shadow-focus: 0 0 6px 2px oklch(from var(--divider-color) l c h / 0.35);
+  --input-transition: box-shadow var(--motion-dur-base) var(--motion-ease-out);
   --embed-block-shadow-hover: inset 0 0 0 1.5px var(--background-modifier-hover);
   --list-marker-color-collapsed: var(--text-faint);
   --list-bullet-size: 0.3em;
@@ -170,9 +173,7 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
 
 .modal.mod-settings .search-input-container input {
   height: 28px;
-  border-width: 1.5px;
   padding-inline-start: 15px;
-  transition: box-shadow var(--motion-dur-base) var(--motion-ease-out);
 }
 
 .modal.mod-settings .setting-search-container .search-input-container input {
@@ -185,11 +186,6 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
 
 .modal.mod-settings .setting-search-container input:focus::placeholder {
   color: transparent;
-}
-
-.modal.mod-settings .search-input-container input[type=search]:focus,
-.modal.mod-settings .search-input-container input[type=search]:focus-visible {
-  box-shadow: 0 0 6px 2px oklch(from var(--divider-color) l c h/0.35);
 }
 
 .modal.mod-settings .vertical-tab-header-group-container {
@@ -615,6 +611,20 @@ body {
     transition: none !important;
   }
 }
+/* INPUTS :: Focus Glow */
+textarea:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+.multi-select-container:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input.metadata-input-text:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=date]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=datetime-local]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=text]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=search]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=email]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=password]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible) {
+  box-shadow: var(--input-shadow-focus);
+}
+
 /* COMMAND PALETTE :: Adjustments */
 .modal-bg {
   position: absolute;

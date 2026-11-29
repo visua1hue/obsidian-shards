@@ -64,9 +64,7 @@
 
 .modal.mod-settings .search-input-container input {
   height: 28px;
-  border-width: 1.5px;
   padding-inline-start: 15px;
-  transition: box-shadow var(--motion-dur-base) var(--motion-ease-out);
 }
 
 .modal.mod-settings .setting-search-container .search-input-container input {
@@ -79,11 +77,6 @@
 
 .modal.mod-settings .setting-search-container input:focus::placeholder {
   color: transparent;
-}
-
-.modal.mod-settings .search-input-container input[type="search"]:focus,
-.modal.mod-settings .search-input-container input[type="search"]:focus-visible {
-  box-shadow: 0 0 6px 2px oklch(from var(--divider-color) l c h / 0.35);
 }
 
 .modal.mod-settings .vertical-tab-header-group-container {

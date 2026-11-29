@@ -32,6 +32,9 @@ body {
   --callout-radius: var(--code-radius);
   --hotkey-radius: var(--radius-m);
   --hotkey-corner-shape: var(--corner-shape);
+  --input-border-width: 1.5px;
+  --input-shadow-focus: 0 0 6px 2px oklch(from var(--divider-color) l c h / 0.35);
+  --input-transition: box-shadow var(--motion-dur-base) var(--motion-ease-out);
   --embed-block-shadow-hover: inset 0 0 0 1.5px var(--background-modifier-hover);
   --list-marker-color-collapsed: var(--text-faint);
   --list-bullet-size: 0.3em;
