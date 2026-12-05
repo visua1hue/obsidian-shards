@@ -335,6 +335,19 @@ button.mod-cta {
   transition: background-color var(--motion-dur-base) var(--motion-ease-out), color var(--motion-dur-base) var(--motion-ease-out);
 }
 
+/* SETTINGS :: Plugin Update Buttons */
+.setting-item[data-plugin-id] > .setting-item-control > button {
+  --text-color: var(--text-on-accent);
+  background-color: var(--interactive-accent);
+  transition: background-color var(--motion-dur-base) var(--motion-ease-smooth);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--interactive-accent-hover);
+    }
+  }
+}
+
 /* SETTINGS :: Select / Dropdown */
 .modal.mod-settings select,
 .modal.mod-settings .dropdown {
