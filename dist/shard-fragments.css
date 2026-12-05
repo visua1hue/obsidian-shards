@@ -285,7 +285,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   transition: background-color var(--motion-dur-base) var(--motion-ease-out);
 }
 
-.setting-item:focus-visible {
+.setting-item:not(.mr-settings-marker-row):focus-visible {
   background-color: color-mix(in oklch, black 6%, transparent) !important;
   border-radius: var(--radius-m) !important;
 }
