@@ -21,5 +21,6 @@
 @use '../features/markdown-editor';
 @use '../features/markdown-code-block';
 @use '../features/markdown-embed';
+@use '../features/color-ref';
 
 @use '../plugins/omnisearch';
