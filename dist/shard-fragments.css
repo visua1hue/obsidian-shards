@@ -29,6 +29,16 @@ body {
   --nav-hover-bg: color-mix(in oklch, var(--background-modifier-hover) var(--nav-hover-pct), transparent);
   --nav-item-background-active: var(--nav-active-bg);
   --nav-item-background-hover: var(--nav-hover-bg);
+  --nav-row-padding-y: 4px;
+  --nav-row-gap: 1px;
+  --nav-row-inset: 15px;
+  --nav-row-radius: var(--ext-radius-m);
+  --nav-weight-strong: 450;
+  --nav-row-dim-opacity: 0.5;
+  --nav-row-transition:
+    color var(--motion-dur-base) var(--motion-ease-out),
+    opacity var(--motion-dur-base) var(--motion-ease-out),
+    background-color var(--motion-dur-base) var(--motion-ease-out);
   --code-radius: var(--radius-m);
   --code-gutter-gap: 1.5ch;
   --code-gutter-width: calc(var(--size-4-2) + 2ch + var(--code-gutter-gap));
@@ -146,7 +156,6 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
   --button-radius: var(--ext-radius-l);
   --input-radius: var(--ext-radius-l);
   --search-input-radius: var(--input-radius);
-  --settings-nav-radius: var(--ext-radius-m);
 }
 
 /* SETTINGS :: Content Area */
@@ -203,11 +212,11 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
 
 .modal.mod-settings .search-input-container input {
   height: 28px;
-  padding-inline-start: 15px;
+  padding-inline-start: var(--nav-row-inset);
 }
 
 .modal.mod-settings .setting-search-container .search-input-container input {
-  border-radius: var(--settings-nav-radius);
+  border-radius: var(--nav-row-radius);
 }
 
 .modal.mod-settings .setting-search-container input::placeholder {
@@ -257,8 +266,8 @@ body:not(.is-phone) .horizontal-tab-nav-item.is-active,
 body:not(.is-phone) .vertical-tab-nav-item.is-active {
   background-color: var(--nav-active-bg);
   color: var(--text-normal);
-  border-radius: var(--settings-nav-radius);
-  transition: color var(--motion-dur-base) var(--motion-ease-out), opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
+  border-radius: var(--nav-row-radius);
+  transition: var(--nav-row-transition);
 }
 
 .horizontal-tab-nav-item.is-active:hover,
@@ -274,10 +283,10 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 }
 
 .horizontal-tab-nav-item,
-.vertical-tab-nav-item:not(.vertical-tab-nav-item.is-active) {
+.vertical-tab-nav-item:not(.is-active) {
   color: var(--text-muted);
-  opacity: 0.5;
-  transition: color var(--motion-dur-base) var(--motion-ease-out), opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
+  opacity: var(--nav-row-dim-opacity);
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -290,10 +299,10 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   position: relative;
   white-space: nowrap;
   overflow-x: clip;
-  padding-inline: 15px var(--size-4-3);
-  padding-block: 4px;
+  padding-inline: var(--nav-row-inset) var(--size-4-3);
+  padding-block: var(--nav-row-padding-y);
   font-size: var(--font-ui-small);
-  border-radius: var(--settings-nav-radius);
+  border-radius: var(--nav-row-radius);
 }
 
 .vertical-tab-nav-item-title {
@@ -548,7 +557,7 @@ button.mod-cta {
   }
 }
 body {
-  --nav-section-title-height: 25px;
+  --nav-section-title-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
   --nav-section-title-gap: 4px;
   /* enter timings derived from one base via calc offsets */
   --nav-section-dur-base: 180ms;
@@ -568,12 +577,12 @@ body {
   height: var(--nav-section-title-height);
   margin-bottom: var(--nav-section-title-gap);
   position: relative;
-  padding-inline: 15px var(--size-4-3);
-  padding-block: 4px;
+  padding-inline: var(--nav-row-inset) var(--size-4-3);
+  padding-block: var(--nav-row-padding-y);
   font-size: var(--font-ui-small);
-  font-weight: 450;
+  font-weight: var(--nav-weight-strong);
   text-transform: capitalize;
-  border-radius: var(--settings-nav-radius);
+  border-radius: var(--nav-row-radius);
   color: var(--text-muted);
   cursor: var(--cursor-link);
   transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
@@ -622,6 +631,10 @@ body {
   interpolate-size: allow-keywords; /* lets height 0 -> auto animate */
   contain: layout;
   transition: height var(--nav-section-dur-exit) var(--motion-ease-out), opacity var(--nav-section-dur-content-exit) var(--motion-ease-out);
+}
+
+body:not(.is-phone) .vertical-tab-header-group-items {
+  gap: var(--nav-row-gap);
 }
 
 @scope (.vertical-tab-header-group) {
@@ -1282,11 +1295,11 @@ body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
 /* FEXP :: Adjustments */
 .tree-item-self,
 .tree-item-self.mod-collapsible {
-  font-size: 0.9em;
-  margin-bottom: 2px;
+  font-size: var(--font-ui-small);
+  margin-bottom: var(--nav-row-gap);
   margin-top: unset;
-  border-radius: var(--ext-radius-m);
-  padding-block: 4px;
+  border-radius: var(--nav-row-radius);
+  padding-block: var(--nav-row-padding-y);
 }
 
 .tree-item-children {
@@ -1317,7 +1330,7 @@ body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
 }
 
 .nav-folder-title {
-  font-weight: 450;
+  font-weight: var(--nav-weight-strong);
 }
 
 .nav-file-title {
@@ -1329,14 +1342,14 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
 }
 
 .tree-item-self.is-clickable:not(.is-active):not(.nav-folder-title) {
-  opacity: 0.5;
+  opacity: var(--nav-row-dim-opacity);
   background-color: transparent;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 
 .tree-item-self.is-active {
   opacity: 1;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1346,7 +1359,7 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
   }
   body:not(.is-grabbing) .nav-folder-title:not(.is-active):hover {
     background-color: var(--nav-hover-bg);
-    font-weight: 450;
+    font-weight: var(--nav-weight-strong);
   }
 }
 .nav-file-title.is-active,
@@ -1414,7 +1427,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 
 .workspace-drawer-vault-switcher {
-  font-weight: 450;
+  font-weight: var(--nav-weight-strong);
   background-color: transparent;
   border-radius: var(--radius-s);
   transition: background-color var(--motion-dur-base) var(--motion-ease-out);
