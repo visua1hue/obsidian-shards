@@ -15,6 +15,7 @@ body {
   --motion-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
   --motion-ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
   --motion-ease-spring: cubic-bezier(0.32, 0.72, 0, 1.1);
+  --motion-ease-spring-gentle: linear(0, 0.02, 0.074, 0.153, 0.249, 0.355, 0.463, 0.571, 0.673, 0.766, 0.85, 0.922, 0.983, 1.031, 1.069, 1.096, 1.114, 1.123, 1.126, 1.124, 1.117, 1.107, 1.095, 1.081, 1.068, 1.054, 1.041, 1.029, 1.019, 1.01, 1.002, 0.996, 0.991, 0.988, 0.986, 0.984, 0.984, 0.984, 0.985, 0.987, 1);
   --divider-width: 2px;
   --header-height: 30px;
   --header-fade-height: calc(var(--header-height) + 16px);
@@ -1527,25 +1528,35 @@ body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-ha
    https://yoksel.github.io/url-encoder/
 */
 /* Obsidian CORE :: File Explorer */
-.workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path {
-  fill: currentColor;
-  stroke: none;
-}
 .workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:first-child {
-  d: path("M23 3c-6.62-.1-10.38 2.421-13.05 6.03C7.29 12.61 6 17.331 6 22h2c0-1.007.07-2.012.19-3H12c4.1 0 7.48-3.082 7.94-7.054C22.79 10.147 23.17 6.359 23 3zm-7 8h-1.5v2H16c.63-.016 1.2-.08 1.72-.188C16.95 15.24 14.68 17 12 17H8.55c.57-2.512 1.57-4.851 3-6.78 2.16-2.912 5.29-4.911 9.45-5.187C20.95 8.079 19.9 11 16 11z");
-  transform-origin: 7px 22px;
+  d: path("M5.58 17.41C6.16 17.64 6.58 17.78 6.58 17.78C7.79 18.18 8.97 18.28 9.03 18.29C10.17 18.39 11.32 18.38 12.46 18.27C14.62 18.04 16.32 17.37 17.53 16.27C18.19 15.68 18.71 14.95 19.05 14.14C15.94 14 13.84 12.83 13.84 12.83C13.84 12.83 18.59 12.69 19.97 11.35C20.60 10.73 21.10 9.78 21.29 8.56C21.42 7.66 21.44 6.80 21.47 5.97C21.53 4.66 21.58 3.42 21.92 2.65C22.01 2.45 22.02 2.22 21.97 2C21.35 2.13 20.93 2.22 20.93 2.22C20.93 2.22 20.93 2.22 20.93 2.22C10.50 4.24 6.86 12.25 5.59 17.44ZM4.91 22C4.91 21.94 4.95 20.05 5.59 17.44");
+  fill: currentColor;
+  fill-opacity: 0.22;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:last-child {
-  d: path("M4 9V6H1V4h3V1h2v3h3v2H6v3H4z");
-  transform-origin: 5px 5px;
+  d: path("M3.55 1.45C3.55 0.94 3.64 0.85 4.15 0.85L5.05 0.85C5.56 0.85 5.65 0.94 5.65 1.45L5.65 3.55L7.75 3.55C8.26 3.55 8.35 3.64 8.35 4.15L8.35 5.05C8.35 5.56 8.26 5.65 7.75 5.65L5.65 5.65L5.65 7.75C5.65 8.26 5.56 8.35 5.05 8.35L4.15 8.35C3.64 8.35 3.55 8.26 3.55 7.75L3.55 5.65L1.45 5.65C0.94 5.65 0.85 5.56 0.85 5.05L0.85 4.15C0.85 3.64 0.94 3.55 1.45 3.55L3.55 3.55Z");
+  fill: currentColor;
+  stroke: none;
+  transform-origin: 4.6px 4.6px;
+}
+
+.workspace-tab-header[data-type=file-explorer].is-active .workspace-tab-header-inner-icon svg path:first-child {
+  fill-opacity: 0.12;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .workspace-tab-header[data-type=file-explorer]:hover .workspace-tab-header-inner-icon svg path:first-child {
-    animation: sprout-dip var(--motion-dur-enter) var(--motion-ease-smooth);
+    animation: feather-squash 380ms;
   }
   .workspace-tab-header[data-type=file-explorer]:hover .workspace-tab-header-inner-icon svg path:last-child {
-    animation: sprout-pop var(--motion-dur-enter) var(--motion-ease-in-out);
+    animation: sprout-pop 400ms var(--motion-ease-spring-gentle) 90ms backwards;
+  }
+  .workspace-tab-header[data-type=file-explorer]:active .workspace-tab-header-inner-icon svg path {
+    animation-play-state: paused;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1553,20 +1564,18 @@ body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-ha
     animation: none !important;
   }
 }
-@keyframes sprout-dip {
-  25% {
-    rotate: 3deg;
+@keyframes feather-squash {
+  0% {
+    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
   }
-  60% {
-    rotate: -1deg;
+  30% {
+    d: path("M5.20 17.61C5.80 17.88 6.24 18.04 6.24 18.04C7.49 18.51 8.68 18.69 8.75 18.70C9.91 18.87 11.06 18.94 12.20 18.91C14.37 18.83 16.04 18.30 17.19 17.31C17.81 16.78 18.29 16.11 18.58 15.34C15.43 15 13.23 13.72 13.23 13.72C13.23 13.72 18.02 13.90 19.32 12.69C19.91 12.14 20.36 11.25 20.46 10.08C20.54 9.22 20.49 8.38 20.47 7.57C20.44 6.30 20.41 5.11 20.70 4.39C20.77 4.19 20.78 3.97 20.71 3.75C20.09 3.84 19.68 3.90 19.68 3.90C19.68 3.90 19.68 3.90 19.68 3.90C9.28 5.16 6.15 12.69 5.21 17.64ZM4.84 22.02C4.84 21.97 4.75 20.13 5.21 17.64");
+    animation-timing-function: linear(0, 0.008, 0.031, 0.065, 0.108, 0.156, 0.208, 0.262, 0.317, 0.372, 0.426, 0.479, 0.529, 0.576, 0.621, 0.662, 0.701, 0.736, 0.769, 0.799, 0.825, 0.85, 0.871, 0.891, 0.908, 0.923, 0.936, 0.948, 0.958, 0.966, 0.974, 0.98, 0.986, 0.99, 0.994, 0.997, 0.999, 1.001, 1.003, 1.004, 1);
   }
 }
 @keyframes sprout-pop {
-  0%, 25% {
+  from {
     scale: 0;
-  }
-  70% {
-    scale: 1.08;
   }
 }
 /* Obsidian CORE :: Command palette command (pinned) */
