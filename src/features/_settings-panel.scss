@@ -3,7 +3,6 @@
   --button-radius: var(--ext-radius-l);
   --input-radius: var(--ext-radius-l);
   --search-input-radius: var(--input-radius);
-  --settings-nav-radius: var(--ext-radius-m);
 }
 
 /* SETTINGS :: Content Area */
@@ -60,11 +59,11 @@
 
 .modal.mod-settings .search-input-container input {
   height: 28px;
-  padding-inline-start: 15px;
+  padding-inline-start: var(--nav-row-inset);
 }
 
 .modal.mod-settings .setting-search-container .search-input-container input {
-  border-radius: var(--settings-nav-radius);
+  border-radius: var(--nav-row-radius);
 }
 
 .modal.mod-settings .setting-search-container input::placeholder {
@@ -108,10 +107,8 @@ body:not(.is-phone) .horizontal-tab-nav-item.is-active,
 body:not(.is-phone) .vertical-tab-nav-item.is-active {
   background-color: var(--nav-active-bg);
   color: var(--text-normal);
-  border-radius: var(--settings-nav-radius);
-  transition: color var(--motion-dur-base) var(--motion-ease-out),
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out);
+  border-radius: var(--nav-row-radius);
+  transition: var(--nav-row-transition);
 }
 
 .horizontal-tab-nav-item.is-active:hover,
@@ -127,12 +124,10 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 }
 
 .horizontal-tab-nav-item,
-.vertical-tab-nav-item:not(.vertical-tab-nav-item.is-active) {
+.vertical-tab-nav-item:not(.is-active) {
   color: var(--text-muted);
-  opacity: 0.5;
-  transition: color var(--motion-dur-base) var(--motion-ease-out),
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out);
+  opacity: var(--nav-row-dim-opacity);
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -146,10 +141,10 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   position: relative;
   white-space: nowrap;
   overflow-x: clip;
-  padding-inline: 15px var(--size-4-3);
-  padding-block: 4px;
+  padding-inline: var(--nav-row-inset) var(--size-4-3);
+  padding-block: var(--nav-row-padding-y);
   font-size: var(--font-ui-small);
-  border-radius: var(--settings-nav-radius);
+  border-radius: var(--nav-row-radius);
 }
 
 .vertical-tab-nav-item-title {

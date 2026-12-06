@@ -30,6 +30,16 @@ body {
   --nav-hover-bg: color-mix(in oklch, var(--background-modifier-hover) var(--nav-hover-pct), transparent);
   --nav-item-background-active: var(--nav-active-bg);
   --nav-item-background-hover: var(--nav-hover-bg);
+  --nav-row-padding-y: 4px;
+  --nav-row-gap: 1px;
+  --nav-row-inset: 15px;
+  --nav-row-radius: var(--ext-radius-m);
+  --nav-weight-strong: 450;
+  --nav-row-dim-opacity: 0.5;
+  --nav-row-transition:
+    color var(--motion-dur-base) var(--motion-ease-out),
+    opacity var(--motion-dur-base) var(--motion-ease-out),
+    background-color var(--motion-dur-base) var(--motion-ease-out);
   --code-radius: var(--radius-m);
   --code-gutter-gap: 1.5ch;
   --code-gutter-width: calc(var(--size-4-2) + 2ch + var(--code-gutter-gap));

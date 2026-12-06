@@ -1,11 +1,11 @@
 /* FEXP :: Adjustments */
 .tree-item-self,
 .tree-item-self.mod-collapsible {
-  font-size: 0.9em;
-  margin-bottom: 2px;
+  font-size: var(--font-ui-small);
+  margin-bottom: var(--nav-row-gap);
   margin-top: unset;
-  border-radius: var(--ext-radius-m);
-  padding-block: 4px;
+  border-radius: var(--nav-row-radius);
+  padding-block: var(--nav-row-padding-y);
 }
 
 .tree-item-children {
@@ -38,7 +38,7 @@
 }
 
 .nav-folder-title {
-  font-weight: 450;
+  font-weight: var(--nav-weight-strong);
 }
 
 .nav-file-title {
@@ -50,20 +50,14 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
 }
 
 .tree-item-self.is-clickable:not(.is-active):not(.nav-folder-title) {
-  opacity: 0.5;
+  opacity: var(--nav-row-dim-opacity);
   background-color: transparent;
-  transition:
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out),
-    color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 
 .tree-item-self.is-active {
   opacity: 1;
-  transition:
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out),
-    color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -74,7 +68,7 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
 
   body:not(.is-grabbing) .nav-folder-title:not(.is-active):hover {
     background-color: var(--nav-hover-bg);
-    font-weight: 450;
+    font-weight: var(--nav-weight-strong);
   }
 }
 

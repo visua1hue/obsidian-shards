@@ -29,7 +29,7 @@ body:not(.is-mobile)
 }
 
 .workspace-drawer-vault-switcher {
-  font-weight: 450;
+  font-weight: var(--nav-weight-strong);
   background-color: transparent;
   border-radius: var(--radius-s);
   transition: background-color var(--motion-dur-base) var(--motion-ease-out);
