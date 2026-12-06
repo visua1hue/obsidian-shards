@@ -1,32 +1,74 @@
 /* OUTLINE :: Hide Elements */
 body:not(.show-sidebar-header-buttons) {
   --sidebar-tabs-unhovered-height: 8px;
+  --sidebar-tabs-reveal-offset: calc(var(--header-height) + var(--divider-width) - var(--sidebar-tabs-unhovered-height));
+  --sidebar-tabs-enter-delay: calc(var(--nav-section-hover-delay) + var(--nav-section-stagger-enter));
+
+  :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) {
+    > .workspace-tab-header-container {
+      z-index: 1;
+      align-items: flex-start;
+      height: var(--sidebar-tabs-unhovered-height);
+      overflow: visible;
+      border-bottom-color: transparent;
+
+      &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset-inline: 0;
+        inset-block-start: 100%;
+        height: var(--sidebar-tabs-unhovered-height);
+      }
+
+      .workspace-tab-header-container-inner {
+        align-items: center;
+        height: var(--header-height);
+        margin: 0 !important;
+        padding-block: 0;
+        overflow: visible;
+        opacity: 0;
+        clip-path: inset(0 0 var(--sidebar-tabs-reveal-offset) 0);
+        transition:
+          opacity var(--nav-section-dur-content-exit) var(--motion-ease-out),
+          clip-path var(--nav-section-dur-exit) var(--motion-ease-out);
+      }
+    }
+
+    > .workspace-tab-container {
+      box-shadow: 0 calc(-1 * var(--divider-width)) var(--sidebar-tabs-divider-color, var(--divider-color));
+      transition: translate var(--nav-section-dur-exit) var(--motion-ease-out);
+    }
+  }
+
+  :is(.mod-left-split, .mod-right-split):not(:has(.workspace-leaf-resize-handle.is-active))
+    .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container:hover) {
+    > .workspace-tab-header-container {
+      &::after {
+        height: var(--header-height);
+      }
+
+      .workspace-tab-header-container-inner {
+        opacity: 1;
+        clip-path: inset(0);
+        transition:
+          opacity var(--nav-section-dur-content-enter) linear var(--sidebar-tabs-enter-delay),
+          clip-path var(--nav-section-dur-height-enter) var(--motion-ease-smooth) var(--nav-section-hover-delay);
+      }
+    }
+
+    > .workspace-tab-container {
+      translate: 0 var(--sidebar-tabs-reveal-offset);
+      transition: translate var(--nav-section-dur-height-enter) var(--motion-ease-smooth) var(--nav-section-hover-delay);
+    }
+  }
 }
 
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  .workspace-tabs:not(.mod-top)
-  .workspace-tab-header-container:not(:hover) {
-  height: var(--sidebar-tabs-unhovered-height);
-  overflow: hidden;
-}
-
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  .workspace-tabs:not(.mod-top)
-  .workspace-tab-header-container:not(:hover) .workspace-tab-header-container-inner {
-  opacity: 0;
-}
-
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  :is(.workspace-tab-header, .workspace-tab-header svg),
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  :is(.workspace-tab-header-container, .workspace-tab-header-container *) {
-  transition: var(--motion-dur-base);
-  transition-property: opacity, height;
-  transition-delay: 200ms;
+@media (prefers-reduced-motion: reduce) {
+  :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) .workspace-tab-header-container-inner,
+  :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-container {
+    transition: none !important;
+  }
 }
 
 /* Sidebar tabs — opacity hover system */
@@ -36,14 +78,11 @@ body:not(.show-sidebar-header-buttons)
   /* Core app.css paints an inset --divider-color bottom line on inactive tab hover */
   box-shadow: none;
   transition: opacity var(--motion-dur-base) var(--motion-ease-out);
-  transition-delay: 0s !important;
 }
 
-/* Left sidebar toggle — !important on delay only to escape 200ms bleed from outline rule */
 .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left {
   opacity: 0.5;
   transition: opacity var(--motion-dur-base) var(--motion-ease-out);
-  transition-delay: 0s !important;
 }
 
 /* Right sidebar toggle lives in mod-root top-right-space, outside mod-left/right-split */
@@ -67,7 +106,7 @@ body:not(.show-sidebar-header-buttons)
 }
 
 .workspace-leaf-content[data-type="outline"] .view-content {
-  padding: var(--size-4-2) calc(var(--size-2-2) + 2px) var(--size-4-6) var(--size-2-2);
+  padding: var(--size-4-4) calc(var(--size-2-2) + 2px) var(--size-4-6) var(--size-2-2);
 }
 
 .outline

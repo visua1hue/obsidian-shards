@@ -14,3 +14,7 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
 .status-bar {
   display: none;
 }
+
+.mod-sidedock .workspace-leaf-content > :is(.nav-header, .view-content > .nav-header) {
+  display: none;
+}

@@ -18,8 +18,9 @@
   white-space: normal;
 }
 
-.workspace-leaf-content[data-type="file-explorer"] .nav-files-container {
-  padding: var(--size-4-2) var(--size-2-3) var(--size-4-6) var(--size-2-2);
+.workspace-leaf-content[data-type="file-explorer"] .nav-files-container,
+.workspace-leaf-content[data-type="bookmarks"] .view-content {
+  padding: var(--size-4-4) var(--size-2-3) var(--size-4-6) var(--size-2-2);
 }
 
 .collapse-icon svg.svg-icon {
