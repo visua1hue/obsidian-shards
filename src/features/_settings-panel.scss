@@ -4,10 +4,6 @@
   --input-radius: var(--ext-radius-l);
   --search-input-radius: var(--input-radius);
   --settings-nav-radius: var(--ext-radius-m);
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
-  @starting-style {
-    opacity: 0;
-  }
 }
 
 /* SETTINGS :: Content Area */
