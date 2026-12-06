@@ -211,7 +211,7 @@ body:not(.is-mobile) {
 }
 
 body.mod-macos:not(.is-mobile, .is-popout-modal) {
-  --traffic-lights-offset-x: calc(var(--header-height) + 2 * var(--size-4-1));
+  --traffic-lights-offset-x: calc(var(--traffic-lights-offset-y) - 4px / var(--zoom-factor, 1));
   --traffic-lights-offset-y: calc(
     2 * (var(--size-4-1) + var(--panel-action-top)) + var(--panel-action-size)
     + (#{$traffic-light-height-assumed - $traffic-light-height} + var(--border-width)) / var(--zoom-factor, 1)

@@ -1146,7 +1146,7 @@ body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-h
   initial-value: 0px;
 }
 body.mod-macos:not(.is-mobile, .is-popout-modal) {
-  --traffic-lights-offset-x: calc(var(--header-height) + 2 * var(--size-4-1));
+  --traffic-lights-offset-x: calc(var(--traffic-lights-offset-y) - 4px / var(--zoom-factor, 1));
   --traffic-lights-offset-y: calc(
     2 * (var(--size-4-1) + var(--panel-action-top)) + var(--panel-action-size)
     + (2px + var(--border-width)) / var(--zoom-factor, 1)
