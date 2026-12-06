@@ -729,8 +729,20 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
   opacity: 0.5;
 }
 
+.modal-container .prompt {
+  --prompt-flair-size: var(--icon-l);
+}
+
 .modal-container .prompt .suggestion-item.mod-complex .suggestion-aux .suggestion-flair {
   margin-inline-end: 0;
+}
+.modal-container .prompt .suggestion-item.mod-complex .suggestion-aux .suggestion-flair .svg-icon {
+  --icon-size: var(--prompt-flair-size);
+}
+
+.modal-container .prompt .prompt-input-container .search-input-clear-button {
+  width: var(--size-4-8);
+  inset-inline-end: calc(var(--size-4-6) + (var(--prompt-flair-size) - var(--size-4-8)) / 2);
 }
 
 kbd {
@@ -2261,3 +2273,5 @@ body {
 .modal-container .omnisearch-modal.prompt:has(.prompt-input:placeholder-shown) .prompt-results {
   display: none;
 }
+
+/*# sourceMappingURL=shard-fragments.css.map */
