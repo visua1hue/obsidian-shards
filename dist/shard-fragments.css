@@ -1339,6 +1339,13 @@ body:not(.is-mobile) .mod-sidedock .workspace-leaf {
   --titlebar-background: var(--sidedock-background);
 }
 
+/* SIDEDOCK :: Active tab icon */
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header.is-active {
+  --icon-color: var(--nav-item-color-hover);
+  --icon-color-hover: var(--nav-item-color-hover);
+  --tab-text-color-focused-active-current: var(--nav-item-color-hover);
+}
+
 /* SIDEDOCK :: Vault Profiles */
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
   align-items: center;

@@ -5,3 +5,10 @@
   --sidebar-tab-container-background: var(--sidedock-background);
   --titlebar-background: var(--sidedock-background);
 }
+
+/* SIDEDOCK :: Active tab icon */
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header.is-active {
+  --icon-color: var(--nav-item-color-hover);
+  --icon-color-hover: var(--nav-item-color-hover);
+  --tab-text-color-focused-active-current: var(--nav-item-color-hover);
+}
