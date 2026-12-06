@@ -1,13 +1,6 @@
 /* CODE BLOCK ELEMENT :: Adjustments */
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
-  padding-inline-start: calc(var(--size-4-4) * 1.6);
-}
-
-.HyperMD-codeblock.cm-line:not(
-  .HyperMD-codeblock-begin,
-  .HyperMD-codeblock-end
-) {
-  padding-left: 2.8em;
+  padding-inline-start: var(--code-gutter-width);
 }
 
 .cm-line.HyperMD-codeblock .code-block-flair {
@@ -58,17 +51,24 @@
   .HyperMD-codeblock-begin,
   .HyperMD-codeblock-end
 ):before {
-  color: var(--text-muted);
-  text-align: right;
   content: counter(codeblock-line-numbers);
   counter-increment: codeblock-line-numbers;
-  width: 1.8em;
-  height: 100%;
-  padding-right: 1.4em;
-  font-size: 0.75em;
-  line-height: 2;
   position: absolute;
-  left: 0.4em;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  width: var(--code-gutter-width);
+  padding-inline-end: var(--code-gutter-gap);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--code-line-number);
+  transition: color var(--motion-dur-quick) var(--motion-ease-out);
+}
+
+.HyperMD-codeblock.cm-active:not(
+  .HyperMD-codeblock-begin,
+  .HyperMD-codeblock-end
+):before {
+  color: var(--code-line-number-active);
 }
 
 .cm-s-obsidian .HyperMD-codeblock,

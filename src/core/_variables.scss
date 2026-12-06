@@ -29,6 +29,8 @@ body {
   --nav-item-background-active: var(--nav-active-bg);
   --nav-item-background-hover: var(--nav-hover-bg);
   --code-radius: var(--radius-m);
+  --code-gutter-gap: 1.5ch;
+  --code-gutter-width: calc(var(--size-4-2) + 2ch + var(--code-gutter-gap));
   --callout-radius: var(--code-radius);
   --hotkey-radius: var(--radius-m);
   --hotkey-corner-shape: var(--corner-shape);
@@ -68,6 +70,8 @@ body:is(.theme-dark) {
   --code-punctuation: var(--text-muted);
   --code-tag: var(--text-faint);
   --code-value: var(--text-normal);
+  --code-line-number: var(--text-faint);
+  --code-line-number-active: var(--text-muted);
 }
 
 body:is(.theme-light) {
@@ -90,4 +94,6 @@ body:is(.theme-light) {
   --code-punctuation: var(--text-muted);
   --code-tag: var(--text-faint);
   --code-value: var(--text-normal);
+  --code-line-number: var(--text-faint);
+  --code-line-number-active: var(--text-muted);
 }
