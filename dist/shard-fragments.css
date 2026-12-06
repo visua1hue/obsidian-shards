@@ -969,220 +969,6 @@ body:not(.is-mobile) .prompt .suggestion-item {
     --empty-glyph-blur: 0px;
   }
 }
-/* LAYOUT :: Floating Panels */
-body:not(.is-mobile) {
-  --window-radius: 29px;
-  --panel-ring-width: 3px;
-  --panel-action-top: calc(2 * var(--panel-ring-width));
-  --sidedock-motion-duration: 140ms;
-  --sidedock-motion-ease: cubic-bezier(0, 0.55, 0.45, 1);
-}
-body:not(.is-mobile) .app-container,
-body:not(.is-mobile) .workspace {
-  background-color: var(--background-secondary);
-}
-body:not(.is-mobile) .workspace {
-  padding: var(--size-4-1);
-}
-body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-root, .mod-right-split) {
-  border-radius: max(0px, var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1));
-  corner-shape: squircle;
-}
-body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-root, .mod-right-split)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  corner-shape: inherit;
-  padding: var(--panel-ring-width);
-  background: var(--sidedock-edge-highlight);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-body:not(.is-mobile) .workspace-split.mod-root {
-  background-color: var(--background-primary);
-}
-body:not(.is-mobile) .workspace .workspace-split.mod-root .workspace-tabs :is(.workspace-tab-header-container, .workspace-leaf, .view-content) {
-  background-color: transparent;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock {
-  z-index: 2;
-  clip-path: inset(calc(-1 * var(--size-4-4)));
-  transition: margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease), clip-path var(--motion-dur-base) var(--motion-ease-smooth);
-}
-@starting-style {
-  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-@starting-style {
-  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
-    clip-path: inset(0 0 0 100%);
-  }
-}
-body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
-  margin-inline-end: var(--size-4-1);
-}
-@starting-style {
-  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
-    margin-inline-end: 0;
-  }
-}
-body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
-  margin-inline-start: var(--size-4-1);
-}
-@starting-style {
-  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
-    margin-inline-start: 0;
-  }
-}
-body:not(.is-mobile) .workspace-split.is-sidedock-collapsed::after {
-  display: none;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tab-header-container {
-  background-color: transparent;
-}
-body:not(.is-mobile) .workspace-split.mod-left-split {
-  --sidebar-tabs-divider-color: var(--color-base-20);
-  background-image: none;
-}
-body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
-  box-shadow: none;
-}
-body:not(.is-mobile) .workspace-leaf-resize-handle {
-  border-color: transparent;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
-  --knob-dot: color-mix(in srgb, var(--background-primary) 55%, transparent);
-  border-width: 0;
-  background-color: transparent;
-  overflow: visible;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  translate: -50% -50%;
-  opacity: 0;
-  transition: opacity var(--nav-section-dur-content-exit) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::before {
-  width: var(--knob-width);
-  height: var(--knob-height);
-  border-radius: var(--input-radius);
-  corner-shape: var(--corner-shape);
-  background-color: var(--background-modifier-border);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::after {
-  width: calc(var(--size-2-1) * 1.5);
-  height: calc(var(--size-2-1) * 1.5);
-  border-radius: 50%;
-  background-color: var(--knob-dot);
-  box-shadow: calc(-1 * var(--knob-dot-x)) calc(-1 * var(--knob-dot-y)) var(--knob-dot), var(--knob-dot-x) var(--knob-dot-y) var(--knob-dot);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:is(:hover, .is-active)::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:is(:hover, .is-active)::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:is(:hover, .is-active)::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:is(:hover, .is-active)::after {
-  opacity: 1;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::after {
-  transition: opacity calc(var(--motion-dur-quick) * 1.5) linear var(--motion-dur-quick), background-color var(--motion-dur-base) var(--motion-ease-out);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::after {
-  transition-delay: 0s;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before {
-  background-color: var(--background-modifier-border-hover);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle {
-  --knob-width: var(--size-4-3);
-  --knob-height: var(--size-4-10);
-  --knob-dot-x: 0px;
-  --knob-dot-y: var(--size-2-3);
-  inset-block: 0;
-  height: auto;
-  width: var(--size-4-1);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
-  --knob-width: var(--size-4-10);
-  --knob-height: var(--size-4-3);
-  --knob-dot-x: var(--size-2-3);
-  --knob-dot-y: 0px;
-  inset-inline-start: calc(50% - var(--knob-width));
-  inset-block-end: calc(var(--divider-width) / 2 - var(--sidebar-tabs-unhovered-height, 0px) - var(--size-4-5) / 2);
-  width: calc(var(--knob-width) * 2);
-  height: var(--size-4-5);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs:not(:last-child) {
-  overflow: visible;
-}
-body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
-  inset-inline-end: calc(-1 * var(--size-4-1));
-}
-body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-handle {
-  inset-inline-start: calc(-1 * var(--size-4-1));
-}
-
-@property --traffic-lights-offset-x {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-@property --traffic-lights-offset-y {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-body.mod-macos:not(.is-mobile, .is-popout-modal) {
-  --traffic-lights-offset-x: calc(var(--traffic-lights-offset-y) - 4px / var(--zoom-factor, 1));
-  --traffic-lights-offset-y: calc(
-    2 * (var(--size-4-1) + var(--panel-action-top)) + var(--panel-action-size)
-    + (2px + var(--border-width)) / var(--zoom-factor, 1)
-  );
-}
-
-body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-  padding-right: var(--size-4-2);
-}
-
-.mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container::after {
-  content: "";
-  order: -1;
-  flex-grow: 1;
-}
-.mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-spacer {
-  flex-grow: 2;
-}
-
-.is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
-  padding-inline: var(--frame-left-space) var(--size-4-2);
-}
-
-body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,
-body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-tab-list,
-body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
-  padding-block: var(--panel-action-top) 0;
-}
-body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,
-body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
-  margin-block: 0 !important;
-}
-body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
-  height: var(--header-height);
-}
-
 body {
   --dynamic-tab-align: center;
   --dynamic-tab-gap: 8px;
@@ -1705,6 +1491,220 @@ body:not(.is-mobile) .workspace-split.mod-left-split :is(.workspace-leaf, .works
 /* Core fills the handle with the accent on hover and drag */
 body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle:is(:hover, .is-active) {
   box-shadow: none;
+}
+
+/* LAYOUT :: Floating Panels */
+body:not(.is-mobile) {
+  --window-radius: 29px;
+  --panel-ring-width: 3px;
+  --panel-action-top: calc(2 * var(--panel-ring-width));
+  --sidedock-motion-duration: 140ms;
+  --sidedock-motion-ease: cubic-bezier(0, 0.55, 0.45, 1);
+}
+body:not(.is-mobile) .app-container,
+body:not(.is-mobile) .workspace {
+  background-color: var(--background-secondary);
+}
+body:not(.is-mobile) .workspace {
+  padding: var(--size-4-1);
+}
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-root, .mod-right-split) {
+  border-radius: max(0px, var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1));
+  corner-shape: squircle;
+}
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-root, .mod-right-split)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  padding: var(--panel-ring-width);
+  background: var(--sidedock-edge-highlight);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+body:not(.is-mobile) .workspace-split.mod-root {
+  background-color: var(--background-primary);
+}
+body:not(.is-mobile) .workspace .workspace-split.mod-root .workspace-tabs :is(.workspace-tab-header-container, .workspace-leaf, .view-content) {
+  background-color: transparent;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock {
+  z-index: 2;
+  clip-path: inset(calc(-1 * var(--size-4-4)));
+  transition: margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease), clip-path var(--motion-dur-base) var(--motion-ease-smooth);
+}
+@starting-style {
+  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@starting-style {
+  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+  margin-inline-end: var(--size-4-1);
+}
+@starting-style {
+  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+    margin-inline-end: 0;
+  }
+}
+body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
+  margin-inline-start: var(--size-4-1);
+}
+@starting-style {
+  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
+    margin-inline-start: 0;
+  }
+}
+body:not(.is-mobile) .workspace-split.is-sidedock-collapsed::after {
+  display: none;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tab-header-container {
+  background-color: transparent;
+}
+body:not(.is-mobile) .workspace-split.mod-left-split {
+  --sidebar-tabs-divider-color: var(--color-base-20);
+  background-image: none;
+}
+body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
+  box-shadow: none;
+}
+body:not(.is-mobile) .workspace-leaf-resize-handle {
+  border-color: transparent;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
+  --knob-dot: color-mix(in srgb, var(--background-primary) 55%, transparent);
+  border-width: 0;
+  background-color: transparent;
+  overflow: visible;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity var(--nav-section-dur-content-exit) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::before {
+  width: var(--knob-width);
+  height: var(--knob-height);
+  border-radius: var(--input-radius);
+  corner-shape: var(--corner-shape);
+  background-color: var(--background-modifier-border);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::after {
+  width: calc(var(--size-2-1) * 1.5);
+  height: calc(var(--size-2-1) * 1.5);
+  border-radius: 50%;
+  background-color: var(--knob-dot);
+  box-shadow: calc(-1 * var(--knob-dot-x)) calc(-1 * var(--knob-dot-y)) var(--knob-dot), var(--knob-dot-x) var(--knob-dot-y) var(--knob-dot);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:is(:hover, .is-active)::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:is(:hover, .is-active)::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:is(:hover, .is-active)::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:is(:hover, .is-active)::after {
+  opacity: 1;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::after {
+  transition: opacity calc(var(--motion-dur-quick) * 1.5) linear var(--motion-dur-quick), background-color var(--motion-dur-base) var(--motion-ease-out);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::after {
+  transition-delay: 0s;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before {
+  background-color: var(--background-modifier-border-hover);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle {
+  --knob-width: var(--size-4-3);
+  --knob-height: var(--size-4-10);
+  --knob-dot-x: 0px;
+  --knob-dot-y: var(--size-2-3);
+  inset-block: 0;
+  height: auto;
+  width: var(--size-4-1);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
+  --knob-width: var(--size-4-10);
+  --knob-height: var(--size-4-3);
+  --knob-dot-x: var(--size-2-3);
+  --knob-dot-y: 0px;
+  inset-inline-start: calc(50% - var(--knob-width));
+  inset-block-end: calc(var(--divider-width) / 2 - var(--sidebar-tabs-unhovered-height, 0px) - var(--size-4-5) / 2);
+  width: calc(var(--knob-width) * 2);
+  height: var(--size-4-5);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs:not(:last-child) {
+  overflow: visible;
+}
+body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
+  inset-inline-end: calc(-1 * var(--size-4-1));
+}
+body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+  inset-inline-start: calc(-1 * var(--size-4-1));
+}
+
+@property --traffic-lights-offset-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --traffic-lights-offset-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+body.mod-macos:not(.is-mobile, .is-popout-modal) {
+  --traffic-lights-offset-x: calc(var(--traffic-lights-offset-y) - 4px / var(--zoom-factor, 1));
+  --traffic-lights-offset-y: calc(
+    2 * (var(--size-4-1) + var(--panel-action-top)) + var(--panel-action-size)
+    + (2px + var(--border-width)) / var(--zoom-factor, 1)
+  );
+}
+
+body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  padding-right: var(--size-4-2);
+}
+
+.mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container::after {
+  content: "";
+  order: -1;
+  flex-grow: 1;
+}
+.mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-spacer {
+  flex-grow: 2;
+}
+
+.is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-inline: var(--frame-left-space) var(--size-4-2);
+}
+
+body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,
+body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-tab-list,
+body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
+  padding-block: var(--panel-action-top) 0;
+}
+body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,
+body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
+  margin-block: 0 !important;
+}
+body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
+  height: var(--header-height);
 }
 
 /*
