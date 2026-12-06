@@ -119,11 +119,11 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
   --input-radius: var(--ext-radius-l);
   --search-input-radius: var(--input-radius);
   --settings-nav-radius: var(--ext-radius-m);
-  transition: transform var(--motion-dur-enter) var(--motion-ease-spring);
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
 }
 @starting-style {
   .modal.mod-settings {
-    transform: scale(0.98);
+    opacity: 0;
   }
 }
 
@@ -660,14 +660,14 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
 }
 
 .prompt {
-  transition: transform var(--motion-dur-enter) var(--motion-ease-spring);
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
   box-shadow: 0 0 0 1px oklch(100% 0 0deg / 0.03), 0 30px 60px -10px oklch(20% 0.01 260deg / 0.1), 0 60px 120px -20px oklch(20% 0.01 260deg / 0.05);
   border-radius: var(--modal-radius);
   border: var(--divider-width) solid var(--divider-color);
 }
 @starting-style {
   .prompt {
-    transform: scale(0.98);
+    opacity: 0;
   }
 }
 

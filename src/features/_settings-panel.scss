@@ -4,9 +4,9 @@
   --input-radius: var(--ext-radius-l);
   --search-input-radius: var(--input-radius);
   --settings-nav-radius: var(--ext-radius-m);
-  transition: transform var(--motion-dur-enter) var(--motion-ease-spring);
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
   @starting-style {
-    transform: scale(0.98);
+    opacity: 0;
   }
 }
 
