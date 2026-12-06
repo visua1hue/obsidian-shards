@@ -34,6 +34,8 @@ body {
   --callout-radius: var(--code-radius);
   --hotkey-radius: var(--radius-m);
   --hotkey-corner-shape: var(--corner-shape);
+  --hotkey-font: var(--font-interface);
+  --hotkey-font-size: calc(var(--font-ui-smaller) - 2px);
   --input-border-width: 1.5px;
   --input-shadow-focus: 0 0 6px 2px oklch(from var(--divider-color) l c h / 0.35);
   --input-transition: box-shadow var(--motion-dur-base) var(--motion-ease-out);

@@ -205,8 +205,6 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 /* SETTINGS :: Hotkeys */
 .setting-hotkey {
   background-color: var(--hotkey-background);
-  font-family: var(--font-interface);
-  font-size: calc(var(--font-ui-smaller) - 2px);
   padding: 2px 6px;
   border: 1px solid var(--divider-color);
   margin-inline-end: 4px;
