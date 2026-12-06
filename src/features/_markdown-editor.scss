@@ -112,6 +112,10 @@ strong,
   color: var(--interactive-accent-hover);
 }
 
+.cm-s-obsidian span.cm-formatting-link.cm-hmd-barelink {
+  color: var(--text-faint);
+}
+
 /* FRONTMATTER :: Dim & Shrink */
 .cm-hmd-frontmatter {
   font-size: var(--font-smaller);
