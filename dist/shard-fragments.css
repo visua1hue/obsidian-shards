@@ -9,6 +9,7 @@ body {
   --motion-dur-quick: 120ms;
   --motion-dur-base: 220ms;
   --motion-dur-enter: 500ms;
+  --motion-dur-reveal: 750ms;
   --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
   --motion-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
@@ -874,21 +875,70 @@ body:not(.is-mobile) .prompt .suggestion-item {
   font-size: 0;
 }
 
+@property --empty-glyph-t {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --empty-glyph-hover {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .mod-root .empty-state-title::after {
+  --empty-glyph-scale: 0.96;
+  --empty-glyph-scale-hover: 1.02;
+  --empty-glyph-opacity: 0.9;
+  --empty-glyph-size-offset: 0.2;
+  --empty-glyph-size-stiffness: 7;
+  --empty-glyph-squash: 0.75;
+  --empty-glyph-squash-damping: 6;
+  --empty-glyph-squash-frequency: 12;
+  --empty-glyph-blur: 3px;
+  --empty-glyph-fade-rate: 5;
+  --empty-glyph-size: calc(
+    var(--empty-glyph-scale)
+    + (var(--empty-glyph-scale-hover) - var(--empty-glyph-scale)) * var(--empty-glyph-hover)
+    - var(--empty-glyph-size-offset)
+    * (1 + var(--empty-glyph-size-stiffness) * var(--empty-glyph-t))
+    * exp(-1 * var(--empty-glyph-size-stiffness) * var(--empty-glyph-t))
+  );
+  --empty-glyph-squash-now: calc(
+    var(--empty-glyph-squash)
+    * exp(-1 * var(--empty-glyph-squash-damping) * var(--empty-glyph-t))
+    * cos(var(--empty-glyph-squash-frequency) * var(--empty-glyph-t))
+  );
   content: "✦";
   display: inline-block;
   font-size: calc(2rem * var(--zoom-factor, 1));
   color: var(--text-faint);
-  opacity: 0.9;
-  transform: scale(0.96);
-  transition: transform var(--motion-dur-base) var(--motion-ease-out), opacity var(--motion-dur-base) var(--motion-ease-out);
+  scale: calc(var(--empty-glyph-size) * (1 + var(--empty-glyph-squash-now))) calc(var(--empty-glyph-size) * (1 - var(--empty-glyph-squash-now)));
+  filter: blur(calc(var(--empty-glyph-blur) * pow(1 - var(--empty-glyph-t), 3)));
+  opacity: calc((var(--empty-glyph-opacity) + (1 - var(--empty-glyph-opacity)) * var(--empty-glyph-hover)) * min(1, var(--empty-glyph-t) * var(--empty-glyph-fade-rate)));
+  transition: --empty-glyph-hover var(--motion-dur-base) var(--motion-ease-out);
+  animation: empty-glyph-pop var(--motion-dur-reveal) linear both;
 }
 
-.mod-root .empty-state-title:hover::after {
-  transform: scale(1.02);
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .mod-root .empty-state-title:hover::after {
+    --empty-glyph-hover: 1;
+  }
 }
-
+@keyframes empty-glyph-pop {
+  from {
+    --empty-glyph-t: 0;
+  }
+  to {
+    --empty-glyph-t: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mod-root .empty-state-title::after {
+    --empty-glyph-size-offset: 0;
+    --empty-glyph-squash: 0;
+    --empty-glyph-blur: 0px;
+  }
+}
 body {
   --dynamic-tab-align: center;
   --dynamic-tab-gap: 8px;
@@ -2189,5 +2239,3 @@ body {
 .modal-container .omnisearch-modal.prompt:has(.prompt-input:placeholder-shown) .prompt-results {
   display: none;
 }
-
-/*# sourceMappingURL=shard-fragments.css.map */
