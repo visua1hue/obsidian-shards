@@ -194,6 +194,7 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
 
 .modal.mod-settings .setting-search-container input:focus::placeholder {
   color: transparent;
+  transition: none;
 }
 
 .modal.mod-settings .vertical-tab-header-group-container {
