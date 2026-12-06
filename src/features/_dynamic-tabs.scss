@@ -155,45 +155,6 @@ body {
   }
 }
 
-.sidebar-toggle-button {
-  align-items: center;
-  padding: 3px 0 5px;
-  margin: 2px 0 0 0;
-
-  .clickable-icon {
-    height: var(--tab-height);
-    transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-  }
-}
-
-/* Sidebar toggle icon — inner bar previews the click outcome on hover */
-.sidebar-toggle-icon-inner {
-  transition: width var(--motion-dur-base) var(--motion-ease-out);
-}
-
-/* re-wins width from _outline.scss's higher-specificity mod-left-split rule */
-.sidebar-toggle-button.mod-left .clickable-icon .sidebar-toggle-icon-inner {
-  transition: width var(--motion-dur-base) var(--motion-ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .workspace:not(.is-left-sidedock-open) .sidebar-toggle-button.mod-left .clickable-icon:hover {
-    --sidebar-left-toggle-inner-width: var(--sidebar-left-toggle-inner-width-open);
-  }
-
-  .workspace.is-left-sidedock-open .sidebar-toggle-button.mod-left .clickable-icon:hover {
-    --sidebar-left-toggle-inner-width-open: var(--sidebar-left-toggle-inner-width);
-  }
-
-  .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right .clickable-icon:hover {
-    --sidebar-right-toggle-inner-width: var(--sidebar-right-toggle-inner-width-open);
-  }
-
-  .workspace.is-right-sidedock-open .sidebar-toggle-button.mod-right .clickable-icon:hover {
-    --sidebar-right-toggle-inner-width-open: var(--sidebar-right-toggle-inner-width);
-  }
-}
-
 /* Tab addon — frameless, sidebar tabs, active title */
 .is-hidden-frameless:not(.is-fullscreen)
   .workspace-tabs.mod-top-right-space
@@ -241,11 +202,16 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 
 .mod-left-split,
 .mod-right-split {
-  --tab-radius: var(--dynamic-tab-radius);
-  --tab-radius-active: var(--dynamic-tab-radius);
+  --tab-radius: var(--clickable-icon-radius);
+  --tab-radius-active: var(--clickable-icon-radius);
 
   .workspace-tab-header {
-    height: var(--tab-height);
+    width: var(--panel-action-width);
+    height: var(--panel-action-size);
+  }
+
+  .workspace-tab-header-inner {
+    flex-grow: 1;
   }
 
   .workspace-tab-header-container {
@@ -285,12 +251,13 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
   }
 
   .workspace-tab-header-container-inner .workspace-tab-header.tappable .workspace-tab-header-inner {
-    padding: var(--size-2-2) var(--size-2-3);
+    padding: 0 var(--size-2-2);
   }
 }
 
 .workspace-tab-header-tab-list .clickable-icon,
 .workspace-tab-header-new-tab .clickable-icon {
+  width: var(--panel-action-width);
   opacity: 0.5;
   transition:
     opacity var(--motion-dur-base) var(--motion-ease-out),
@@ -325,24 +292,6 @@ body:not(.show-sidebar-header-buttons)
 }
 
 body:not(.is-mobile) {
-  /* Release — slow spring glide back */
-  .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable svg.svg-icon,
-  .mod-right-split .workspace-tab-header-container-inner .workspace-tab-header.tappable svg.svg-icon,
-  .side-dock-ribbon-action svg.svg-icon,
-  .sidebar-toggle-button .clickable-icon svg.svg-icon {
-    transition: scale var(--motion-dur-base) var(--motion-ease-spring);
-  }
-
-  /* Press — snappy down, defines release target */
-  .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable:active svg.svg-icon,
-  .mod-right-split .workspace-tab-header-container-inner .workspace-tab-header.tappable:active svg.svg-icon,
-  .side-dock-ribbon-action:active svg.svg-icon,
-  .sidebar-toggle-button .clickable-icon:active svg.svg-icon {
-    scale: 0.92;
-    opacity: 1;
-    transition: scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
-  }
-
   /* Close button — press punch folded into its own bg-color transition */
   .workspace-tab-header-inner-close-button {
     transition:
@@ -360,23 +309,6 @@ body:not(.is-mobile) {
   }
 }
 
-/* Own compositor layer — button is position:fixed over the tab bar, so a shared paint
-   pass with the reflowing tab list underneath causes flicker. Bg must track what's
-   actually beneath the fixed position: root tab header when collapsed, sidebar when open */
-.mod-macos.is-hidden-frameless:not(.is-popout-window) {
-  .sidebar-toggle-button.mod-right {
-    will-change: transform;
-  }
-
-  .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
-    background-color: var(--background-primary);
-  }
-
-  .workspace.is-right-sidedock-open .sidebar-toggle-button.mod-right {
-    background-color: var(--sidedock-background);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .workspace-tab-header {
     transition: opacity 0.2s ease !important;
@@ -386,9 +318,6 @@ body:not(.is-mobile) {
     animation: none !important;
   }
 
-  .workspace-tab-header.tappable svg.svg-icon,
-  .side-dock-ribbon-action svg.svg-icon,
-  .sidebar-toggle-button .clickable-icon svg.svg-icon,
   .workspace-tab-header-inner-close-button {
     transition: none !important;
     scale: 1 !important;
