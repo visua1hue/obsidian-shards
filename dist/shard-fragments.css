@@ -51,11 +51,22 @@ body {
 }
 
 body:is(.theme-dark) {
+  --background-base: var(--color-base-00);
   --color-accent: var(--interactive-accent);
   --interactive-accent: var(--accent-ext-shinyfocus);
   --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.075) c h);
   --text-selection: color-mix(in oklch, var(--interactive-accent) 20%, transparent);
-  --text-normal: oklch(0.8491 0.0134 102.47);
+  --text-bold: oklch(0.91 0 0);
+  --text-dim-mix: 78%;
+  --text-normal: color-mix(in srgb, var(--text-bold) var(--text-dim-mix), var(--background-base));
+  --text-muted-mix: 65%;
+  --text-muted: color-mix(in srgb, var(--text-bold) var(--text-muted-mix), var(--background-base));
+  --text-faint-mix: 45%;
+  --text-faint: color-mix(in srgb, var(--text-bold) var(--text-faint-mix), var(--background-base));
+  --text-bold-mix: 86%;
+  --bold-color: color-mix(in srgb, var(--text-bold) var(--text-bold-mix), var(--background-base));
+  --h1-color: var(--bold-color);
+  --h2-color: var(--bold-color);
   --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
   --sidedock-edge-highlight: var(--color-base-00);
   --callout-blank-color: oklch(0.716 0.13 268.406);
@@ -76,11 +87,22 @@ body:is(.theme-dark) {
 }
 
 body:is(.theme-light) {
+  --background-base: var(--color-base-00);
   --color-accent: var(--interactive-accent);
   --interactive-accent: var(--accent-ext-shinyfocus);
   --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.075) c h);
   --text-selection: color-mix(in oklch, var(--interactive-accent) 20%, transparent);
-  --text-normal: oklch(0.3565 0.006 106.7);
+  --text-bold: oklch(0.28 0 0);
+  --text-dim-mix: 78%;
+  --text-normal: color-mix(in srgb, var(--text-bold) var(--text-dim-mix), var(--background-base));
+  --text-muted-mix: 65%;
+  --text-muted: color-mix(in srgb, var(--text-bold) var(--text-muted-mix), var(--background-base));
+  --text-faint-mix: 45%;
+  --text-faint: color-mix(in srgb, var(--text-bold) var(--text-faint-mix), var(--background-base));
+  --text-bold-mix: 86%;
+  --bold-color: color-mix(in srgb, var(--text-bold) var(--text-bold-mix), var(--background-base));
+  --h1-color: var(--bold-color);
+  --h2-color: var(--bold-color);
   --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
   --sidedock-edge-highlight: var(--color-base-00);
   --callout-blank-color: oklch(0.716 0.13 268.406);
