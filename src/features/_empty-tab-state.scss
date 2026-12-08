@@ -21,6 +21,9 @@
 
 .mod-root .empty-state-title {
   font-size: 0;
+  padding: var(--size-4-6);
+  margin: calc(var(--size-4-6) * -1);
+  border-radius: 50%;
 }
 
 @property --empty-glyph-t {
@@ -46,10 +49,10 @@
   --empty-glyph-squash-frequency: 12;
   --empty-glyph-blur: 3px;
   --empty-glyph-fade-rate: 5;
+  --empty-glyph-dur-out: calc(var(--motion-dur-reveal) * 0.5);
 
   --empty-glyph-size: calc(
     var(--empty-glyph-scale)
-    + (var(--empty-glyph-scale-hover) - var(--empty-glyph-scale)) * var(--empty-glyph-hover)
     - var(--empty-glyph-size-offset)
     * (1 + var(--empty-glyph-size-stiffness) * var(--empty-glyph-t))
     * exp(-1 * var(--empty-glyph-size-stiffness) * var(--empty-glyph-t))
@@ -72,13 +75,19 @@
     (var(--empty-glyph-opacity) + (1 - var(--empty-glyph-opacity)) * var(--empty-glyph-hover))
     * min(1, var(--empty-glyph-t) * var(--empty-glyph-fade-rate))
   );
-  transition: --empty-glyph-hover var(--motion-dur-base) var(--motion-ease-out);
+  transform: scale(1);
+  transition:
+    transform var(--empty-glyph-dur-out) var(--motion-ease-in-out),
+    --empty-glyph-hover var(--empty-glyph-dur-out) var(--motion-ease-in-out);
   animation: empty-glyph-pop var(--motion-dur-reveal) linear both;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .mod-root .empty-state-title:hover::after {
     --empty-glyph-hover: 1;
+
+    transform: scale(calc(var(--empty-glyph-scale-hover) / var(--empty-glyph-scale)));
+    transition-duration: var(--motion-dur-base);
   }
 }
 
@@ -97,5 +106,7 @@
     --empty-glyph-size-offset: 0;
     --empty-glyph-squash: 0;
     --empty-glyph-blur: 0px;
+
+    transform: none;
   }
 }
