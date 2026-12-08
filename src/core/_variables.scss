@@ -82,7 +82,7 @@ body:is(.theme-dark) {
   --bold-color: color-mix(in srgb, var(--text-bold) var(--text-bold-mix), var(--background-base));
   --h1-color: var(--bold-color);
   --h2-color: var(--bold-color);
-  --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
+  --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
   --sidedock-edge-highlight: var(--color-base-00);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-primary), var(--callout-blank-color) 8%);
