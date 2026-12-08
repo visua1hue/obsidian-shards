@@ -2200,12 +2200,14 @@ h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
 }
 
 /* EDITOR :: Active Line Indicator */
-.cm-active:not(.HyperMD-quote, .HyperMD-header, .HyperMD-codeblock)::before {
+.workspace-leaf.mod-active .cm-active:not(.HyperMD-quote, .HyperMD-header, .HyperMD-codeblock)::before {
   position: absolute;
   left: -1.125em;
+  width: 3px;
   height: 100%;
   content: "";
-  border-left: 3px solid var(--divider-color);
+  border-radius: var(--radius-s);
+  background-color: var(--background-modifier-hover);
 }
 
 /* FORMAT :: Bold Text */
@@ -2400,7 +2402,7 @@ strong,
   transition: color var(--motion-dur-quick) var(--motion-ease-out);
 }
 
-.HyperMD-codeblock.cm-active:not(.HyperMD-codeblock-begin,
+.workspace-leaf.mod-active .HyperMD-codeblock.cm-active:not(.HyperMD-codeblock-begin,
 .HyperMD-codeblock-end):before {
   color: var(--code-line-number-active);
 }

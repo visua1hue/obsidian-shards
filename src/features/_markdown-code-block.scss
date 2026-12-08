@@ -64,7 +64,7 @@
   transition: color var(--motion-dur-quick) var(--motion-ease-out);
 }
 
-.HyperMD-codeblock.cm-active:not(
+.workspace-leaf.mod-active .HyperMD-codeblock.cm-active:not(
   .HyperMD-codeblock-begin,
   .HyperMD-codeblock-end
 ):before {

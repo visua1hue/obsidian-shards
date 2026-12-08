@@ -1,10 +1,12 @@
 /* EDITOR :: Active Line Indicator */
-.cm-active:not(.HyperMD-quote, .HyperMD-header, .HyperMD-codeblock)::before {
+.workspace-leaf.mod-active .cm-active:not(.HyperMD-quote, .HyperMD-header, .HyperMD-codeblock)::before {
   position: absolute;
   left: -1.125em;
+  width: 3px;
   height: 100%;
   content: "";
-  border-left: 3px solid var(--divider-color);
+  border-radius: var(--radius-s);
+  background-color: var(--background-modifier-hover);
 }
 
 /* FORMAT :: Bold Text */
