@@ -1071,6 +1071,8 @@ body {
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
   padding-inline: var(--size-4-2) var(--size-2-2);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
   animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
