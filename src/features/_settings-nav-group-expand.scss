@@ -1,17 +1,6 @@
 body {
   --nav-section-title-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
   --nav-section-title-gap: 4px;
-
-  /* enter timings derived from one base via calc offsets */
-  --nav-section-dur-base: 180ms;
-  --nav-section-dur-height-enter: var(--nav-section-dur-base);
-  --nav-section-dur-chevron-enter: calc(var(--nav-section-dur-base) + 40ms);
-  --nav-section-dur-content-enter: calc(var(--nav-section-dur-base) + 40ms);
-  --nav-section-stagger-enter: calc(var(--nav-section-dur-height-enter) * 0.5); /* text holds until section ~half open */
-
-  --nav-section-dur-exit: 180ms;
-  --nav-section-dur-content-exit: 110ms;
-  --nav-section-hover-delay: 150ms;
 }
 
 .vertical-tab-header-group-title {

@@ -53,6 +53,10 @@ body:not(.is-mobile) {
     transition:
       margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease),
       clip-path var(--motion-dur-base) var(--motion-ease-smooth);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease);
+    }
   }
 
   .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
@@ -150,7 +154,7 @@ body:not(.is-mobile) {
     &:hover::before,
     &:hover::after {
       transition:
-        opacity calc(var(--motion-dur-quick) * 1.5) linear var(--motion-dur-quick),
+        opacity var(--nav-section-dur-base) linear var(--nav-section-hover-delay),
         background-color var(--motion-dur-base) var(--motion-ease-out);
     }
 

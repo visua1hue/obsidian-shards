@@ -16,6 +16,14 @@ body {
   --motion-ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
   --motion-ease-spring: cubic-bezier(0.32, 0.72, 0, 1.1);
   --motion-ease-spring-gentle: linear(0, 0.02, 0.074, 0.153, 0.249, 0.355, 0.463, 0.571, 0.673, 0.766, 0.85, 0.922, 0.983, 1.031, 1.069, 1.096, 1.114, 1.123, 1.126, 1.124, 1.117, 1.107, 1.095, 1.081, 1.068, 1.054, 1.041, 1.029, 1.019, 1.01, 1.002, 0.996, 0.991, 0.988, 0.986, 0.984, 0.984, 0.984, 0.985, 0.987, 1);
+  --nav-section-dur-base: calc(var(--motion-dur-quick) * 1.5);
+  --nav-section-dur-height-enter: var(--nav-section-dur-base);
+  --nav-section-dur-chevron-enter: var(--motion-dur-base);
+  --nav-section-dur-content-enter: var(--motion-dur-base);
+  --nav-section-stagger-enter: calc(var(--nav-section-dur-height-enter) * 0.5);
+  --nav-section-dur-exit: var(--nav-section-dur-base);
+  --nav-section-dur-content-exit: var(--motion-dur-quick);
+  --nav-section-hover-delay: calc(var(--motion-dur-quick) * 1.25);
   --divider-width: 2px;
   --header-height: 30px;
   --header-fade-height: calc(var(--header-height) + 16px);
@@ -563,15 +571,6 @@ button.mod-cta {
 body {
   --nav-section-title-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
   --nav-section-title-gap: 4px;
-  /* enter timings derived from one base via calc offsets */
-  --nav-section-dur-base: 180ms;
-  --nav-section-dur-height-enter: var(--nav-section-dur-base);
-  --nav-section-dur-chevron-enter: calc(var(--nav-section-dur-base) + 40ms);
-  --nav-section-dur-content-enter: calc(var(--nav-section-dur-base) + 40ms);
-  --nav-section-stagger-enter: calc(var(--nav-section-dur-height-enter) * 0.5); /* text holds until section ~half open */
-  --nav-section-dur-exit: 180ms;
-  --nav-section-dur-content-exit: 110ms;
-  --nav-section-hover-delay: 150ms;
 }
 
 .vertical-tab-header-group-title {
@@ -1535,6 +1534,11 @@ body:not(.is-mobile) .workspace-split.mod-sidedock {
   clip-path: inset(calc(-1 * var(--size-4-4)));
   transition: margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease), clip-path var(--motion-dur-base) var(--motion-ease-smooth);
 }
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-mobile) .workspace-split.mod-sidedock {
+    transition: margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease);
+  }
+}
 @starting-style {
   body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
     clip-path: inset(0 100% 0 0);
@@ -1619,7 +1623,7 @@ body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspac
 body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::after,
 body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::before,
 body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::after {
-  transition: opacity calc(var(--motion-dur-quick) * 1.5) linear var(--motion-dur-quick), background-color var(--motion-dur-base) var(--motion-ease-out);
+  transition: opacity var(--nav-section-dur-base) linear var(--nav-section-hover-delay), background-color var(--motion-dur-base) var(--motion-ease-out);
 }
 body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::after,
 body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before,
