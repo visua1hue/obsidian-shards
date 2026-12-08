@@ -376,7 +376,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 .setting-hotkey {
   background-color: var(--hotkey-background);
   padding: 2px 6px;
-  border: 1px solid var(--divider-color);
+  border: 1px solid var(--workspace-background);
   margin-inline-end: 4px;
 }
 
@@ -469,7 +469,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 
 .checkbox-container.is-enabled.is-enabled {
   background-color: var(--interactive-accent);
-  border-color: var(--divider-color);
+  border-color: var(--workspace-background);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -477,7 +477,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
     border-color: var(--interactive-accent);
   }
   .checkbox-container.is-enabled:hover {
-    box-shadow: 0 0 0 1px var(--divider-color);
+    box-shadow: 0 0 0 1px var(--workspace-background);
   }
 }
 .modal .checkbox-container.checkbox-container:active {
@@ -761,7 +761,7 @@ kbd {
   font-family: var(--hotkey-font);
   font-size: var(--hotkey-font-size);
   padding: 2px 6px;
-  border: 1px solid var(--divider-color);
+  border: 1px solid var(--workspace-background);
   border-radius: var(--hotkey-radius);
   corner-shape: var(--hotkey-corner-shape);
 }
