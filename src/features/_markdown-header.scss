@@ -27,3 +27,15 @@ h5, .markdown-rendered h5, .HyperMD-header-5, .HyperMD-list-line .cm-header-5,
 h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
   color: var(--interactive-accent);
 }
+
+/* HEADINGS :: Stable Line Height */
+.cm-line.HyperMD-header .cm-widgetBuffer {
+  vertical-align: top;
+}
+
+/* HEADINGS :: Formatting Marks */
+.cm-line.HyperMD-header .cm-formatting-header {
+  font-size: var(--font-text-size);
+  font-weight: 500;
+  color: var(--text-faint);
+}

@@ -2201,6 +2201,18 @@ h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
   color: var(--interactive-accent);
 }
 
+/* HEADINGS :: Stable Line Height */
+.cm-line.HyperMD-header .cm-widgetBuffer {
+  vertical-align: top;
+}
+
+/* HEADINGS :: Formatting Marks */
+.cm-line.HyperMD-header .cm-formatting-header {
+  font-size: var(--font-text-size);
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
 /* EDITOR :: Active Line Indicator */
 .workspace-leaf.mod-active .cm-active:not(.HyperMD-quote, .HyperMD-header, .HyperMD-codeblock)::before {
   position: absolute;
