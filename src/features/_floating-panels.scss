@@ -155,7 +155,8 @@ body:not(.is-mobile) {
   }
 
   .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
-  .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
+  .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle,
+  .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
     --knob-dot: color-mix(in srgb, var(--background-primary) 55%, transparent);
     border-width: 0;
     background-color: transparent;
@@ -214,7 +215,8 @@ body:not(.is-mobile) {
     }
   }
 
-  .workspace-split.mod-sidedock > .workspace-leaf-resize-handle {
+  .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
+  .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
     --knob-width: var(--size-4-3);
     --knob-height: var(--size-4-10);
     --knob-dot-x: 0px;
@@ -224,11 +226,24 @@ body:not(.is-mobile) {
     width: var(--size-4-1);
   }
 
-  .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
+  .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle,
+  .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
     --knob-width: var(--size-4-10);
     --knob-height: var(--size-4-3);
     --knob-dot-x: var(--size-2-3);
     --knob-dot-y: 0px;
+  }
+
+  .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
+    inset-inline-end: calc(-1 * var(--size-4-1));
+  }
+
+  .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
+    inset-block-end: calc(-1 * var(--size-4-1));
+    height: var(--size-4-1);
+  }
+
+  .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
     inset-inline-start: calc(50% - var(--knob-width));
     inset-block-end: calc(var(--divider-width) / 2 - var(--sidebar-tabs-unhovered-height, 0px) - var(--size-4-5) / 2);
     width: calc(var(--knob-width) * 2);
