@@ -1575,21 +1575,12 @@ body:not(.is-mobile) .workspace-split.mod-sidedock {
     transition: margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease);
   }
 }
-@starting-style {
-  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-@starting-style {
-  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
-    clip-path: inset(0 0 0 100%);
-  }
-}
 body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
   margin-inline-end: var(--size-4-1);
 }
 @starting-style {
-  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed)[style*="overflow: hidden"] {
+    clip-path: inset(0 100% 0 0);
     margin-inline-end: 0;
   }
 }
@@ -1597,7 +1588,8 @@ body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed
   margin-inline-start: var(--size-4-1);
 }
 @starting-style {
-  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
+  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed)[style*="overflow: hidden"] {
+    clip-path: inset(0 0 0 100%);
     margin-inline-start: 0;
   }
 }
