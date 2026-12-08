@@ -10,10 +10,21 @@ body {
   margin: 2px 0 0 0;
 
   .clickable-icon {
+    --icon-size: calc((var(--icon-xs) + var(--icon-s)) / 2);
+    --icon-stroke: calc(var(--icon-s-stroke-width) * var(--icon-s) / var(--icon-size));
     width: var(--panel-action-width);
     height: var(--panel-action-size);
     padding: 0;
     transition: background-color var(--motion-dur-base) var(--motion-ease-out);
+  }
+
+  .sidebar-toggle-icon-outer {
+    x: 1.5px;
+    width: 21px;
+  }
+
+  .sidebar-toggle-icon-inner {
+    x: 4.5px;
   }
 }
 
