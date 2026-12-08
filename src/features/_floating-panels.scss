@@ -1,11 +1,12 @@
 /* LAYOUT :: Floating Panels */
-$panel-radius: max(0px, calc(var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1)));
 $traffic-light-height: 14px;
 $traffic-light-height-assumed: 16px;
 
 body:not(.is-mobile) {
   --window-radius: 29px;
-  --panel-ring-width: 3px;
+  --panel-radius: max(0px, calc(var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1)));
+  --panel-ring-width: calc(round(3px * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
+  --panel-ring-ratio: tan(atan2(var(--panel-ring-width), var(--panel-radius)));
   --panel-action-top: calc(2 * var(--panel-ring-width));
   --sidedock-motion-duration: 140ms;
   --sidedock-motion-ease: cubic-bezier(0, 0.55, 0.45, 1);
@@ -20,30 +21,27 @@ body:not(.is-mobile) {
   }
 
   .workspace-split:is(.mod-left-split, .mod-right-split) {
-    border-radius: $panel-radius;
+    border-radius: var(--panel-radius);
     corner-shape: squircle;
+    background-color: var(--sidedock-edge-highlight);
 
-    &::after {
+    &::before {
       content: '';
       position: absolute;
-      inset: 0;
-      z-index: 1;
-      border-radius: inherit;
-      corner-shape: inherit;
-      padding: var(--panel-ring-width);
-      background: var(--sidedock-edge-highlight);
-      mask:
-        linear-gradient(#000 0 0) content-box exclude,
-        linear-gradient(#000 0 0);
+      inset: var(--panel-ring-width);
+      z-index: -1;
+      border-radius: var(--panel-radius);
+      corner-shape: superellipse(calc(2.04 + (2.28 + 4.98 * var(--panel-ring-ratio)) * var(--panel-ring-ratio)));
+      background-color: var(--sidedock-background);
       pointer-events: none;
     }
   }
 
   .workspace-split.mod-root {
-    --pane-radius-top-start: $panel-radius;
-    --pane-radius-top-end: $panel-radius;
-    --pane-radius-bottom-start: $panel-radius;
-    --pane-radius-bottom-end: $panel-radius;
+    --pane-radius-top-start: var(--panel-radius);
+    --pane-radius-top-end: var(--panel-radius);
+    --pane-radius-bottom-start: var(--panel-radius);
+    --pane-radius-bottom-end: var(--panel-radius);
 
     .workspace-tabs {
       border-start-start-radius: var(--pane-radius-top-start);
@@ -133,7 +131,7 @@ body:not(.is-mobile) {
     }
   }
 
-  .workspace-split.is-sidedock-collapsed::after {
+  .workspace-split.is-sidedock-collapsed::before {
     display: none;
   }
 

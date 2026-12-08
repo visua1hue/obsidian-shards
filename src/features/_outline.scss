@@ -36,7 +36,8 @@ body:not(.show-sidebar-header-buttons) {
     }
 
     > .workspace-tab-container {
-      box-shadow: 0 calc(-1 * var(--divider-width)) var(--sidebar-tabs-divider-color, var(--divider-color));
+      box-shadow: 0 calc(-1 * (var(--divider-width) + var(--panel-ring-width, 0px))) 0 calc(-1 * var(--panel-ring-width, 0px))
+            var(--sidebar-tabs-divider-color, var(--divider-color));
       transition: translate var(--nav-section-dur-exit) var(--motion-ease-out);
     }
   }
