@@ -19,7 +19,7 @@ body:not(.is-mobile) {
     padding: var(--size-4-1);
   }
 
-  .workspace-split:is(.mod-left-split, .mod-root, .mod-right-split) {
+  .workspace-split:is(.mod-left-split, .mod-right-split) {
     border-radius: $panel-radius;
     corner-shape: squircle;
 
@@ -40,7 +40,53 @@ body:not(.is-mobile) {
   }
 
   .workspace-split.mod-root {
-    background-color: var(--background-primary);
+    --pane-radius-top-start: $panel-radius;
+    --pane-radius-top-end: $panel-radius;
+    --pane-radius-bottom-start: $panel-radius;
+    --pane-radius-bottom-end: $panel-radius;
+
+    .workspace-tabs {
+      border-start-start-radius: var(--pane-radius-top-start);
+      border-start-end-radius: var(--pane-radius-top-end);
+      border-end-start-radius: var(--pane-radius-bottom-start);
+      border-end-end-radius: var(--pane-radius-bottom-end);
+      corner-shape: squircle;
+      background-color: var(--background-primary);
+      overflow: visible;
+    }
+  }
+
+  .workspace-split:is(.mod-root, .mod-root *) {
+    gap: var(--size-4-1);
+    background-color: transparent;
+
+    > :not(:last-child) {
+      overflow: visible;
+    }
+  }
+
+  .workspace-split.mod-vertical:is(.mod-root, .mod-root *) {
+    > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) {
+      --pane-radius-top-start: var(--radius-m);
+      --pane-radius-bottom-start: var(--radius-m);
+    }
+
+    > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) {
+      --pane-radius-top-end: var(--radius-m);
+      --pane-radius-bottom-end: var(--radius-m);
+    }
+  }
+
+  .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) {
+    > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) {
+      --pane-radius-top-start: var(--radius-m);
+      --pane-radius-top-end: var(--radius-m);
+    }
+
+    > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) {
+      --pane-radius-bottom-start: var(--radius-m);
+      --pane-radius-bottom-end: var(--radius-m);
+    }
   }
 
   .workspace .workspace-split.mod-root .workspace-tabs :is(.workspace-tab-header-container, .workspace-leaf, .view-content) {
