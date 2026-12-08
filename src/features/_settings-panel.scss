@@ -16,7 +16,7 @@
 /* SETTINGS :: Vertical Nav Header */
 .modal.mod-settings .vertical-tab-header {
   min-width: 234px;
-  border-inline-end: 2px solid var(--workspace-background);
+  border-inline-end: var(--modal-border-width) solid var(--modal-border-color);
   padding: 0;
   position: relative;
   timeline-scope: --nav-scroll;

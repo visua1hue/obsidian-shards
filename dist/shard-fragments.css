@@ -25,6 +25,9 @@ body {
   --nav-section-dur-content-exit: var(--motion-dur-quick);
   --nav-section-hover-delay: calc(var(--motion-dur-quick) * 1.25);
   --divider-width: 2px;
+  --modal-border-width: calc(round(var(--divider-width) * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
+  --prompt-border-width: var(--modal-border-width);
+  --prompt-border-color: var(--modal-border-color);
   --header-height: 30px;
   --header-fade-height: calc(var(--header-height) + 16px);
   --tab-height: calc(var(--header-height) - 7px);
@@ -90,6 +93,7 @@ body:is(.theme-dark) {
   --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
   --sidedock-edge-highlight: var(--color-base-00);
   --workspace-background: var(--color-base-20);
+  --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-primary), var(--callout-blank-color) 8%);
   --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
@@ -128,6 +132,7 @@ body:is(.theme-light) {
   --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
   --sidedock-edge-highlight: var(--color-base-00);
   --workspace-background: var(--color-base-25);
+  --modal-border-color: var(--workspace-background);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
   --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
@@ -185,7 +190,7 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
 /* SETTINGS :: Vertical Nav Header */
 .modal.mod-settings .vertical-tab-header {
   min-width: 234px;
-  border-inline-end: 2px solid var(--workspace-background);
+  border-inline-end: var(--modal-border-width) solid var(--modal-border-color);
   padding: 0;
   position: relative;
   timeline-scope: --nav-scroll;
@@ -714,22 +719,17 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
 }
 
 .prompt {
-  box-shadow: 0 0 0 1px oklch(100% 0 0deg / 0.03), 0 30px 60px -10px oklch(20% 0.01 260deg / 0.1), 0 60px 120px -20px oklch(20% 0.01 260deg / 0.05);
+  box-shadow: 0 30px 60px -10px oklch(20% 0.01 260deg / 0.1), 0 60px 120px -20px oklch(20% 0.01 260deg / 0.05);
   border-radius: var(--modal-radius);
-  border: var(--divider-width) solid var(--divider-color);
 }
 
-.modal-container :is(.modal.mod-settings, .prompt:is(.omnisearch-modal, :has(.prompt-input:is([placeholder="Type a command..."], [placeholder="Select a command..."])))) {
-  border: 3px solid var(--workspace-background);
+.prompt,
+.modal {
   background-clip: padding-box;
 }
 
 .modal-container {
   --modal-radius: var(--radius-xl);
-}
-
-.modal {
-  border: var(--divider-width) solid var(--divider-color);
 }
 
 .modal-container .prompt .suggestion-item.mod-complex.is-selected .suggestion-hotkey {
