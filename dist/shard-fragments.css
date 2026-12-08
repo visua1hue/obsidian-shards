@@ -1714,22 +1714,15 @@ body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-h
   inset-inline-start: calc(-1 * var(--size-4-1));
 }
 
-@property --traffic-lights-offset-x {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-@property --traffic-lights-offset-y {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
 body.mod-macos:not(.is-mobile, .is-popout-modal) {
-  --traffic-lights-offset-x: calc(var(--traffic-lights-offset-y) - 4px / var(--zoom-factor, 1));
-  --traffic-lights-offset-y: calc(
-    2 * (var(--size-4-1) + var(--panel-action-top)) + var(--panel-action-size)
-    + (2px + var(--border-width)) / var(--zoom-factor, 1)
+  --traffic-lights-offset-x: 40px;
+  --traffic-lights-offset-y: 40px;
+  --window-controls-size: 14px;
+  --window-controls-center: calc(
+    (round(down, var(--traffic-lights-offset-y) * var(--zoom-factor, 1) / 2 - 8px, 1px) + (var(--window-controls-size) - var(--border-width)) / 2)
+    / var(--zoom-factor, 1)
   );
+  --panel-action-top: calc(var(--window-controls-center) - var(--size-4-1) - var(--panel-action-size) / 2);
 }
 
 body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
@@ -1752,7 +1745,7 @@ body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-r
 body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,
 body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-tab-list,
 body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
-  padding-block: var(--panel-action-top) 0;
+  padding-block: var(--panel-action-top) calc(var(--header-height) - var(--panel-action-top) - var(--panel-action-size));
 }
 body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,
 body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {

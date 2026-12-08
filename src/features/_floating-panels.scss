@@ -1,6 +1,4 @@
 /* LAYOUT :: Floating Panels */
-$traffic-light-height: 14px;
-$traffic-light-height-assumed: 16px;
 
 body:not(.is-mobile) {
   --window-radius: 29px;
@@ -255,24 +253,15 @@ body:not(.is-mobile) {
   }
 }
 
-@property --traffic-lights-offset-x {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --traffic-lights-offset-y {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-
 body.mod-macos:not(.is-mobile, .is-popout-modal) {
-  --traffic-lights-offset-x: calc(var(--traffic-lights-offset-y) - 4px / var(--zoom-factor, 1));
-  --traffic-lights-offset-y: calc(
-    2 * (var(--size-4-1) + var(--panel-action-top)) + var(--panel-action-size)
-    + (#{$traffic-light-height-assumed - $traffic-light-height} + var(--border-width)) / var(--zoom-factor, 1)
+  --traffic-lights-offset-x: 40px;
+  --traffic-lights-offset-y: 40px;
+  --window-controls-size: 14px;
+  --window-controls-center: calc(
+    (round(down, var(--traffic-lights-offset-y) * var(--zoom-factor, 1) / 2 - 8px, 1px) + (var(--window-controls-size) - var(--border-width)) / 2)
+    / var(--zoom-factor, 1)
   );
+  --panel-action-top: calc(var(--window-controls-center) - var(--size-4-1) - var(--panel-action-size) / 2);
 }
 
 body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace {
@@ -301,7 +290,7 @@ body:not(.is-mobile) .workspace-tabs.mod-top {
   .workspace-tab-header-container-inner,
   .workspace-tab-header-tab-list,
   .sidebar-toggle-button {
-    padding-block: var(--panel-action-top) 0;
+    padding-block: var(--panel-action-top) calc(var(--header-height) - var(--panel-action-top) - var(--panel-action-size));
   }
 
   .workspace-tab-header-container-inner,
