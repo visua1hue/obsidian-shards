@@ -11,7 +11,7 @@ body:not(.is-mobile) {
 
   .app-container,
   .workspace {
-    background-color: var(--background-secondary);
+    background-color: var(--workspace-background);
   }
 
   .workspace {
@@ -132,7 +132,7 @@ body:not(.is-mobile) {
   }
 
   .workspace-split.mod-left-split {
-    --sidebar-tabs-divider-color: var(--color-base-20);
+    --sidebar-tabs-divider-color: var(--workspace-background);
     background-image: none;
 
     > .workspace-leaf-resize-handle {

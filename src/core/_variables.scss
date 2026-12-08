@@ -93,6 +93,7 @@ body:is(.theme-dark) {
   --h2-color: var(--bold-color);
   --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
   --sidedock-edge-highlight: var(--color-base-00);
+  --workspace-background: var(--color-base-20);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-primary), var(--callout-blank-color) 8%);
 
@@ -131,6 +132,7 @@ body:is(.theme-light) {
   --h2-color: var(--bold-color);
   --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
   --sidedock-edge-highlight: var(--color-base-00);
+  --workspace-background: var(--color-base-25);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
 

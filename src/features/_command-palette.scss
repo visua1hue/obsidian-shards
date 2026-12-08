@@ -33,6 +33,11 @@
   border: var(--divider-width) solid var(--divider-color);
 }
 
+.modal-container :is(.modal.mod-settings, .prompt:is(.omnisearch-modal, :has(.prompt-input:is([placeholder="Type a command..."], [placeholder="Select a command..."])))) {
+  border: 3px solid var(--workspace-background);
+  background-clip: padding-box;
+}
+
 .modal-container {
   --modal-radius: var(--radius-xl);
 }

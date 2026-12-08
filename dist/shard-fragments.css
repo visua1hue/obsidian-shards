@@ -89,6 +89,7 @@ body:is(.theme-dark) {
   --h2-color: var(--bold-color);
   --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
   --sidedock-edge-highlight: var(--color-base-00);
+  --workspace-background: var(--color-base-20);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-primary), var(--callout-blank-color) 8%);
   --code-normal: var(--text-normal);
@@ -125,6 +126,7 @@ body:is(.theme-light) {
   --h2-color: var(--bold-color);
   --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
   --sidedock-edge-highlight: var(--color-base-00);
+  --workspace-background: var(--color-base-25);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
   --code-normal: var(--text-normal);
@@ -181,7 +183,7 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
 /* SETTINGS :: Vertical Nav Header */
 .modal.mod-settings .vertical-tab-header {
   min-width: 234px;
-  border-inline-end: 2px solid var(--divider-color);
+  border-inline-end: 2px solid var(--workspace-background);
   padding: 0;
   position: relative;
   timeline-scope: --nav-scroll;
@@ -713,6 +715,11 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
   box-shadow: 0 0 0 1px oklch(100% 0 0deg / 0.03), 0 30px 60px -10px oklch(20% 0.01 260deg / 0.1), 0 60px 120px -20px oklch(20% 0.01 260deg / 0.05);
   border-radius: var(--modal-radius);
   border: var(--divider-width) solid var(--divider-color);
+}
+
+.modal-container :is(.modal.mod-settings, .prompt:is(.omnisearch-modal, :has(.prompt-input:is([placeholder="Type a command..."], [placeholder="Select a command..."])))) {
+  border: 3px solid var(--workspace-background);
+  background-clip: padding-box;
 }
 
 .modal-container {
@@ -1507,7 +1514,7 @@ body:not(.is-mobile) {
 }
 body:not(.is-mobile) .app-container,
 body:not(.is-mobile) .workspace {
-  background-color: var(--background-secondary);
+  background-color: var(--workspace-background);
 }
 body:not(.is-mobile) .workspace {
   padding: var(--size-4-1);
@@ -1603,7 +1610,7 @@ body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tab-header-contain
   background-color: transparent;
 }
 body:not(.is-mobile) .workspace-split.mod-left-split {
-  --sidebar-tabs-divider-color: var(--color-base-20);
+  --sidebar-tabs-divider-color: var(--workspace-background);
   background-image: none;
 }
 body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
