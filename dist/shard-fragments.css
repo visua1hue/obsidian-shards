@@ -92,6 +92,7 @@ body:is(.theme-dark) {
   --workspace-background: var(--color-base-20);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-primary), var(--callout-blank-color) 8%);
+  --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
   --code-normal: var(--text-normal);
   --code-comment: var(--text-faint);
   --code-function: var(--accent-ext-linear);
@@ -129,6 +130,7 @@ body:is(.theme-light) {
   --workspace-background: var(--color-base-25);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
+  --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
   --code-normal: var(--text-normal);
   --code-comment: var(--text-faint);
   --code-function: var(--accent-ext-linear);
@@ -2238,6 +2240,10 @@ strong,
 
 .callout[data-callout=blank] .callout-icon {
   display: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout[data-callout=blank]) {
+  --embed-block-shadow-hover: inset 0 0 0 1.5px var(--callout-blank-border-hover);
 }
 
 /* EMBED BLOCK :: Ease hover shadow instead of snapping */
