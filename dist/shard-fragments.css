@@ -1156,6 +1156,7 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
 .mod-left-split .workspace-tab-header-inner,
 .mod-right-split .workspace-tab-header-inner {
   flex-grow: 1;
+  justify-content: center;
 }
 .mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu, .mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu:hover, .mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active, .mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active:hover,
 .mod-right-split .workspace-tab-header-container .workspace-tab-header.has-active-menu,
@@ -1190,12 +1191,14 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
   border-bottom: unset;
 }
 .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable .workspace-tab-header-inner {
-  padding: 0 var(--size-2-2);
+  padding: 0;
 }
 
 .workspace-tab-header-tab-list .clickable-icon,
 .workspace-tab-header-new-tab .clickable-icon {
   width: var(--panel-action-width);
+  height: var(--panel-action-size);
+  padding: 0;
   opacity: 0.5;
   transition: opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
 }
@@ -1244,7 +1247,7 @@ body {
 .sidebar-toggle-button .clickable-icon {
   width: var(--panel-action-width);
   height: var(--panel-action-size);
-  padding-inline: 0;
+  padding: 0;
   transition: background-color var(--motion-dur-base) var(--motion-ease-out);
 }
 
@@ -1722,11 +1725,15 @@ body.mod-macos:not(.is-mobile, .is-popout-modal) {
     (round(down, var(--traffic-lights-offset-y) * var(--zoom-factor, 1) / 2 - 8px, 1px) + (var(--window-controls-size) - var(--border-width)) / 2)
     / var(--zoom-factor, 1)
   );
+  --panel-action-size: calc(var(--size-4-5) + var(--size-2-1));
+  --panel-action-width: var(--panel-action-size);
+  --tab-height: var(--panel-action-size);
+  --dynamic-tab-radius: var(--clickable-icon-radius);
   --panel-action-top: calc(var(--window-controls-center) - var(--size-4-1) - var(--panel-action-size) / 2);
 }
 
 body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-  padding-right: var(--size-4-2);
+  padding-right: var(--size-2-3);
 }
 
 .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container::after {
@@ -1739,7 +1746,7 @@ body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-r
 }
 
 .is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
-  padding-inline: var(--frame-left-space) var(--size-4-2);
+  padding-inline: var(--frame-left-space) var(--size-2-3);
 }
 
 body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,

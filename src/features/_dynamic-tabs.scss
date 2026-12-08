@@ -212,6 +212,7 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 
   .workspace-tab-header-inner {
     flex-grow: 1;
+    justify-content: center;
   }
 
   .workspace-tab-header-container {
@@ -251,13 +252,15 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
   }
 
   .workspace-tab-header-container-inner .workspace-tab-header.tappable .workspace-tab-header-inner {
-    padding: 0 var(--size-2-2);
+    padding: 0;
   }
 }
 
 .workspace-tab-header-tab-list .clickable-icon,
 .workspace-tab-header-new-tab .clickable-icon {
   width: var(--panel-action-width);
+  height: var(--panel-action-size);
+  padding: 0;
   opacity: 0.5;
   transition:
     opacity var(--motion-dur-base) var(--motion-ease-out),

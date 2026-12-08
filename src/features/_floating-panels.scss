@@ -261,12 +261,16 @@ body.mod-macos:not(.is-mobile, .is-popout-modal) {
     (round(down, var(--traffic-lights-offset-y) * var(--zoom-factor, 1) / 2 - 8px, 1px) + (var(--window-controls-size) - var(--border-width)) / 2)
     / var(--zoom-factor, 1)
   );
+  --panel-action-size: calc(var(--size-4-5) + var(--size-2-1));
+  --panel-action-width: var(--panel-action-size);
+  --tab-height: var(--panel-action-size);
+  --dynamic-tab-radius: var(--clickable-icon-radius);
   --panel-action-top: calc(var(--window-controls-center) - var(--size-4-1) - var(--panel-action-size) / 2);
 }
 
 body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace {
   .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-    padding-right: var(--size-4-2);
+    padding-right: var(--size-2-3);
   }
 }
 
@@ -283,7 +287,7 @@ body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-r
 }
 
 .is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
-  padding-inline: var(--frame-left-space) var(--size-4-2);
+  padding-inline: var(--frame-left-space) var(--size-2-3);
 }
 
 body:not(.is-mobile) .workspace-tabs.mod-top {

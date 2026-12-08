@@ -12,7 +12,7 @@ body {
   .clickable-icon {
     width: var(--panel-action-width);
     height: var(--panel-action-size);
-    padding-inline: 0;
+    padding: 0;
     transition: background-color var(--motion-dur-base) var(--motion-ease-out);
   }
 }
