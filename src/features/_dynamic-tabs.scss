@@ -137,6 +137,7 @@ body {
       padding-inline: var(--size-4-2) calc(var(--size-2-2) + var(--dynamic-tab-close-zone));
     }
 
+    .workspace-tab-header-status-container,
     .workspace-tab-header-inner-close-button {
       position: absolute;
       inset-inline-end: var(--size-2-2);
