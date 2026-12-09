@@ -1067,7 +1067,7 @@ body {
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
   container-type: normal;
   flex: 0 1 auto;
-  width: calc-size(max-content, min(size, var(--tab-max-width)) + (var(--tab-max-width-active) - min(size, var(--tab-max-width))) * var(--dynamic-tab-active));
+  width: calc-size(max-content, min(size, var(--tab-max-width)) + (min(size, var(--tab-max-width-active)) - min(size, var(--tab-max-width))) * var(--dynamic-tab-active));
   min-width: min(var(--dynamic-tab-min), var(--tab-max-width));
   max-width: none;
   height: var(--tab-height);
@@ -1111,6 +1111,7 @@ body {
   translate: 0 -50%;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] {
+  --dynamic-tab-active: 0;
   min-width: 0;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] .workspace-tab-header-inner {

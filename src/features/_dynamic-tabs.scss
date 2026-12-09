@@ -90,7 +90,7 @@ body {
     width: calc-size(
       max-content,
       min(size, var(--tab-max-width))
-      + (var(--tab-max-width-active) - min(size, var(--tab-max-width))) * var(--dynamic-tab-active)
+      + (min(size, var(--tab-max-width-active)) - min(size, var(--tab-max-width))) * var(--dynamic-tab-active)
     );
     min-width: min(var(--dynamic-tab-min), var(--tab-max-width));
     max-width: none;
@@ -145,6 +145,7 @@ body {
     }
 
     &[style*="flex: 0 0 auto"] {
+      --dynamic-tab-active: 0;
       min-width: 0;
     }
 
