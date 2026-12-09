@@ -4,6 +4,7 @@ body {
   --dynamic-tab-radius: var(--ext-radius-m);
   --dynamic-tab-active-shadow: inset 0 0 0 1.25px oklch(from var(--nav-hover-bg) l 0 h / calc(alpha * 0.5));
   --dynamic-tab-min: 72px;
+  --dynamic-tab-close-zone: calc(var(--size-4-4) + var(--size-2-1));
   --dynamic-tab-bar-narrow: 320px;
   --dynamic-tab-bar-wide: 640px;
   --dynamic-tab-max-narrow: 70px;
@@ -130,7 +131,15 @@ body {
        on .workspace-tab-header itself, so animating transform there drags width along with it.
        Keyframe, not @starting-style: doesn't fire on Obsidian's tab nodes */
     .workspace-tab-header-inner {
-      padding-inline: var(--size-4-2) var(--size-2-2);
+      position: relative;
+      padding-inline: var(--size-4-2) calc(var(--size-2-2) + var(--dynamic-tab-close-zone));
+    }
+
+    .workspace-tab-header-inner-close-button {
+      position: absolute;
+      inset-inline-end: var(--size-2-2);
+      top: 50%;
+      translate: 0 -50%;
     }
 
     &[style*="flex: 0 0 auto"] {
@@ -156,8 +165,12 @@ body {
     }
 
     .workspace-tab-header-inner-title {
+      --dynamic-tab-fade: var(--size-4-3);
+      padding-inline-end: var(--dynamic-tab-fade);
       color: var(--dynamic-tab-label);
+      text-overflow: clip;
       text-rendering: geometricPrecision;
+      mask-image: linear-gradient(to left, transparent, black var(--dynamic-tab-fade));
     }
 
     .workspace-tab-header-inner-close-button {
