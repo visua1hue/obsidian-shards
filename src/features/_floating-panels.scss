@@ -55,6 +55,12 @@ body:not(.is-mobile) {
       background-color: var(--background-primary);
       overflow: visible;
     }
+
+    .workspace-leaf {
+      border-end-start-radius: var(--pane-radius-bottom-start);
+      border-end-end-radius: var(--pane-radius-bottom-end);
+      corner-shape: squircle;
+    }
   }
 
   .workspace-split:is(.mod-root, .mod-root *) {

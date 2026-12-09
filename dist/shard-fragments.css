@@ -1573,6 +1573,11 @@ body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs {
   background-color: var(--background-primary);
   overflow: visible;
 }
+body:not(.is-mobile) .workspace-split.mod-root .workspace-leaf {
+  border-end-start-radius: var(--pane-radius-bottom-start);
+  border-end-end-radius: var(--pane-radius-bottom-end);
+  corner-shape: squircle;
+}
 body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) {
   gap: var(--size-4-1);
   background-color: transparent;
