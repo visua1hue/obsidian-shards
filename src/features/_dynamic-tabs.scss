@@ -127,7 +127,7 @@ body {
       }
     }
 
-    /* Entrance animation targets -inner, not -header: Obsidian puts container-type/flex sizing
+    /* Entrance animation targets -inner, not -header: Obsidian puts flex sizing
        on .workspace-tab-header itself, so animating transform there drags width along with it.
        Keyframe, not @starting-style: doesn't fire on Obsidian's tab nodes */
     .workspace-tab-header-inner {
@@ -148,13 +148,6 @@ body {
 
     &[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
       animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
-    }
-
-    /* Obsidian closes a tab via a placeholder carrying these inline styles; an opening tab uses the opposite pair */
-    &[style$="opacity: 1;"],
-    &[style*="opacity: 0; transition"] {
-      visibility: hidden;
-      animation: tabExitGap 200ms ease-in-out forwards;
     }
 
     .workspace-tab-header-inner,
@@ -200,12 +193,6 @@ body {
   to {
     transform: scale(1) translateY(0);
     opacity: 1;
-  }
-}
-
-@keyframes tabExitGap {
-  to {
-    margin-inline-end: calc(var(--dynamic-tab-gap) * -1);
   }
 }
 

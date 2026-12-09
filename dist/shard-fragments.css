@@ -1094,7 +1094,7 @@ body {
   }
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
-  /* Entrance animation targets -inner, not -header: Obsidian puts container-type/flex sizing
+  /* Entrance animation targets -inner, not -header: Obsidian puts flex sizing
      on .workspace-tab-header itself, so animating transform there drags width along with it.
      Keyframe, not @starting-style: doesn't fire on Obsidian's tab nodes */
 }
@@ -1113,13 +1113,6 @@ body {
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
   animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
-  /* Obsidian closes a tab via a placeholder carrying these inline styles; an opening tab uses the opposite pair */
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style$="opacity: 1;"], .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="opacity: 0; transition"] {
-  visibility: hidden;
-  animation: tabExitGap 200ms ease-in-out forwards;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner,
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-icon,
@@ -1158,11 +1151,6 @@ body {
   to {
     transform: scale(1) translateY(0);
     opacity: 1;
-  }
-}
-@keyframes tabExitGap {
-  to {
-    margin-inline-end: calc(var(--dynamic-tab-gap) * -1);
   }
 }
 /* Tab addon — frameless, sidebar tabs, active title */
