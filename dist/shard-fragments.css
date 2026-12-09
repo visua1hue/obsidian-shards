@@ -1124,12 +1124,13 @@ body {
   transition: color var(--motion-dur-base) var(--motion-ease-out);
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
-  --dynamic-tab-fade: var(--size-4-3);
-  padding-inline-end: var(--dynamic-tab-fade);
+  --dynamic-tab-fade: var(--size-4-6);
+  padding-inline-end: var(--size-4-3);
   color: var(--dynamic-tab-label);
   text-overflow: clip;
   text-rendering: geometricPrecision;
-  mask-image: linear-gradient(to left, transparent, black var(--dynamic-tab-fade));
+  animation: tabTitleFade linear both;
+  animation-timeline: scroll(self inline);
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
   color: var(--dynamic-tab-close);
@@ -1146,6 +1147,11 @@ body {
   }
 }
 
+@keyframes tabTitleFade {
+  from, to {
+    mask-image: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.16) calc(var(--dynamic-tab-fade) * 0.25), rgba(0, 0, 0, 0.5) calc(var(--dynamic-tab-fade) * 0.5), rgba(0, 0, 0, 0.84) calc(var(--dynamic-tab-fade) * 0.75), black var(--dynamic-tab-fade));
+  }
+}
 @keyframes tabBarIn {
   from {
     opacity: 0;
