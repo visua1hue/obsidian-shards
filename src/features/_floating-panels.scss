@@ -19,6 +19,7 @@ body:not(.is-mobile) {
   }
 
   .workspace-split:is(.mod-left-split, .mod-right-split) {
+    --sidebar-tabs-divider-color: var(--workspace-background);
     border-radius: var(--panel-radius);
     corner-shape: squircle;
     background-color: var(--sidedock-edge-highlight);
@@ -32,6 +33,10 @@ body:not(.is-mobile) {
       corner-shape: superellipse(calc(2.04 + (2.28 + 4.98 * var(--panel-ring-ratio)) * var(--panel-ring-ratio)));
       background-color: var(--sidedock-background);
       pointer-events: none;
+    }
+
+    :is(.workspace-leaf, .workspace-sidedock-vault-profile) {
+      background-color: transparent;
     }
   }
 
@@ -132,7 +137,6 @@ body:not(.is-mobile) {
   }
 
   .workspace-split.mod-left-split {
-    --sidebar-tabs-divider-color: var(--workspace-background);
     background-image: none;
 
     > .workspace-leaf-resize-handle {
