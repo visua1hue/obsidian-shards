@@ -1066,9 +1066,9 @@ body {
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
   container-type: normal;
   flex: 0 1 auto;
-  width: auto;
+  width: calc-size(max-content, min(size, var(--tab-max-width)) + (var(--tab-max-width-active) - min(size, var(--tab-max-width))) * var(--dynamic-tab-active));
   min-width: min(var(--dynamic-tab-min), var(--tab-max-width));
-  max-width: calc-size(max-content, var(--tab-max-width) + (min(size, var(--tab-max-width-active)) - var(--tab-max-width)) * var(--dynamic-tab-active));
+  max-width: none;
   height: var(--tab-height);
   padding: 0;
   box-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
