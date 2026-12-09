@@ -1999,8 +1999,40 @@ body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):no
     background-color: var(--nav-hover-bg);
   }
 }
+.workspace-leaf-content[data-type=outline] {
+  --outline-fade-height: var(--size-4-12);
+  --outline-fade-mask: linear-gradient(
+    to top,
+    transparent 0,
+    rgb(0 0 0 / 0.262) calc(var(--outline-fade-height) * 0.19),
+    rgb(0 0 0 / 0.459) calc(var(--outline-fade-height) * 0.34),
+    rgb(0 0 0 / 0.618) calc(var(--outline-fade-height) * 0.47),
+    rgb(0 0 0 / 0.722) calc(var(--outline-fade-height) * 0.565),
+    rgb(0 0 0 / 0.806) calc(var(--outline-fade-height) * 0.65),
+    rgb(0 0 0 / 0.874) calc(var(--outline-fade-height) * 0.73),
+    rgb(0 0 0 / 0.925) calc(var(--outline-fade-height) * 0.802),
+    rgb(0 0 0 / 0.958) calc(var(--outline-fade-height) * 0.861),
+    rgb(0 0 0 / 0.979) calc(var(--outline-fade-height) * 0.91),
+    rgb(0 0 0 / 0.992) calc(var(--outline-fade-height) * 0.952),
+    rgb(0 0 0 / 0.998) calc(var(--outline-fade-height) * 0.982),
+    black var(--outline-fade-height)
+  );
+}
+
 .workspace-leaf-content[data-type=outline] .view-content {
-  padding: var(--size-4-4) calc(var(--size-2-2) + 2px) var(--size-4-6) var(--size-2-2);
+  padding: var(--size-4-4) calc(var(--size-2-2) + 2px) var(--outline-fade-height) var(--size-2-2);
+}
+
+.workspace-leaf-content[data-type=outline]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--panel-ring-width, 0px);
+  inset-block-end: 0;
+  height: var(--outline-fade-height);
+  background-color: var(--sidedock-background);
+  mask-image: linear-gradient(black, black), var(--outline-fade-mask);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .outline .tree-item.is-collapsed > .tree-item-self.tree-item-self.tree-item-self {
