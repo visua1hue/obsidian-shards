@@ -989,6 +989,7 @@ body {
   --dynamic-tab-gap: 8px;
   --dynamic-tab-radius: var(--ext-radius-m);
   --dynamic-tab-active-shadow: inset 0 0 0 1.25px oklch(from var(--nav-hover-bg) l 0 h / calc(alpha * 0.5));
+  --dynamic-tab-min: 72px;
   --dynamic-tab-bar-narrow: 320px;
   --dynamic-tab-bar-wide: 640px;
   --dynamic-tab-max-narrow: 70px;
@@ -997,6 +998,11 @@ body {
   --dynamic-tab-max-active-wide: 200px;
 }
 
+@property --dynamic-tab-active {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .workspace-tabs:not(.mod-stacked) {
   --tab-font-size: var(--font-ui-smaller);
 }
@@ -1056,23 +1062,28 @@ body {
   margin: 0;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  container-type: normal;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: min(var(--dynamic-tab-min), var(--tab-max-width));
+  max-width: calc-size(max-content, var(--tab-max-width) + (min(size, var(--tab-max-width-active)) - var(--tab-max-width)) * var(--dynamic-tab-active));
   height: var(--tab-height);
   padding: 0;
   box-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
   opacity: 0.75;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--motion-dur-base) var(--motion-ease-smooth);
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before, .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner::after {
   display: none;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
-  --tab-max-width: var(--tab-max-width-active);
+  --dynamic-tab-active: 1;
   --dynamic-tab-ink: var(--text-faint);
   --dynamic-tab-label: var(--color-accent);
   box-shadow: var(--dynamic-tab-active-shadow);
   opacity: 1;
-  transition: opacity var(--motion-dur-quick) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), box-shadow var(--motion-dur-base) var(--motion-ease-out);
+  transition: opacity var(--motion-dur-quick) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), box-shadow var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--motion-dur-base) var(--motion-ease-smooth);
 }
 @media (hover: hover) and (pointer: fine) {
   .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover {
@@ -1088,6 +1099,9 @@ body {
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
   padding-inline: var(--size-4-2) var(--size-2-2);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] {
+  min-width: 0;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
   animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
@@ -1111,6 +1125,17 @@ body {
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
   color: var(--dynamic-tab-close);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button {
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-close-button {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 @keyframes tabEnter {

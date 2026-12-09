@@ -3,12 +3,19 @@ body {
   --dynamic-tab-gap: 8px;
   --dynamic-tab-radius: var(--ext-radius-m);
   --dynamic-tab-active-shadow: inset 0 0 0 1.25px oklch(from var(--nav-hover-bg) l 0 h / calc(alpha * 0.5));
+  --dynamic-tab-min: 72px;
   --dynamic-tab-bar-narrow: 320px;
   --dynamic-tab-bar-wide: 640px;
   --dynamic-tab-max-narrow: 70px;
   --dynamic-tab-max-wide: 120px;
   --dynamic-tab-max-active-narrow: 130px;
   --dynamic-tab-max-active-wide: 200px;
+}
+
+@property --dynamic-tab-active {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 
 .workspace-tabs:not(.mod-stacked) {
@@ -75,11 +82,22 @@ body {
   }
 
   .workspace-tab-header {
+    container-type: normal;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: min(var(--dynamic-tab-min), var(--tab-max-width));
+    max-width: calc-size(
+      max-content,
+      var(--tab-max-width)
+      + (min(size, var(--tab-max-width-active)) - var(--tab-max-width)) * var(--dynamic-tab-active)
+    );
     height: var(--tab-height);
     padding: 0;
     box-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
     opacity: 0.75;
-    transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+    transition:
+      opacity var(--motion-dur-base) var(--motion-ease-out),
+      --dynamic-tab-active var(--motion-dur-base) var(--motion-ease-smooth);
 
     &::before,
     &::after,
@@ -88,7 +106,7 @@ body {
     }
 
     &.is-active {
-      --tab-max-width: var(--tab-max-width-active);
+      --dynamic-tab-active: 1;
       --dynamic-tab-ink: var(--text-faint);
       --dynamic-tab-label: var(--color-accent);
       box-shadow: var(--dynamic-tab-active-shadow);
@@ -96,7 +114,8 @@ body {
       transition:
         opacity var(--motion-dur-quick) var(--motion-ease-out),
         background-color var(--motion-dur-base) var(--motion-ease-out),
-        box-shadow var(--motion-dur-base) var(--motion-ease-out);
+        box-shadow var(--motion-dur-base) var(--motion-ease-out),
+        --dynamic-tab-active var(--motion-dur-base) var(--motion-ease-smooth);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -112,6 +131,10 @@ body {
        Keyframe, not @starting-style: doesn't fire on Obsidian's tab nodes */
     .workspace-tab-header-inner {
       padding-inline: var(--size-4-2) var(--size-2-2);
+    }
+
+    &[style*="flex: 0 0 auto"] {
+      min-width: 0;
     }
 
     &[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
@@ -139,6 +162,19 @@ body {
 
     .workspace-tab-header-inner-close-button {
       color: var(--dynamic-tab-close);
+    }
+
+    &:not(.is-active) .workspace-tab-header-inner-close-button {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:not(.is-active):hover .workspace-tab-header-inner-close-button {
+        opacity: 1;
+        pointer-events: auto;
+      }
     }
   }
 }
