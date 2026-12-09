@@ -131,7 +131,7 @@ strong,
 
 /* SCROLL :: Header Fade */
 @scope (body:not(.is-phone) .workspace-split.mod-root) to (.cm-contentContainer) {
-  .workspace-leaf-content::before {
+  .workspace-leaf-content[data-type="markdown"]::before {
     content: "";
     position: absolute;
     width: stretch;
