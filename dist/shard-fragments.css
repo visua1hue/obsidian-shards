@@ -989,6 +989,12 @@ body {
   --dynamic-tab-gap: 8px;
   --dynamic-tab-radius: var(--ext-radius-m);
   --dynamic-tab-active-shadow: inset 0 0 0 1.25px oklch(from var(--nav-hover-bg) l 0 h / calc(alpha * 0.5));
+  --dynamic-tab-bar-narrow: 320px;
+  --dynamic-tab-bar-wide: 640px;
+  --dynamic-tab-max-narrow: 70px;
+  --dynamic-tab-max-wide: 120px;
+  --dynamic-tab-max-active-narrow: 130px;
+  --dynamic-tab-max-active-wide: 200px;
 }
 
 .workspace-tabs:not(.mod-stacked) {
@@ -1010,8 +1016,19 @@ body {
 }
 
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) {
-  --tab-max-width: 120px;
-  --tab-max-width-active: 200px;
+  --dynamic-tab-fluid: clamp(
+    0,
+    (100cqi - var(--dynamic-tab-bar-narrow)) / (var(--dynamic-tab-bar-wide) - var(--dynamic-tab-bar-narrow)),
+    1
+  );
+  --tab-max-width: calc(
+    var(--dynamic-tab-max-narrow)
+    + (var(--dynamic-tab-max-wide) - var(--dynamic-tab-max-narrow)) * var(--dynamic-tab-fluid)
+  );
+  --tab-max-width-active: calc(
+    var(--dynamic-tab-max-active-narrow)
+    + (var(--dynamic-tab-max-active-wide) - var(--dynamic-tab-max-active-narrow)) * var(--dynamic-tab-fluid)
+  );
   --tab-radius: var(--dynamic-tab-radius);
   --tab-radius-active: var(--dynamic-tab-radius);
   --tab-background-active: var(--nav-item-background-active);
@@ -1109,19 +1126,6 @@ body {
 @keyframes tabExitGap {
   to {
     margin-inline-end: calc(var(--dynamic-tab-gap) * -1);
-  }
-}
-/* Narrower panes shrink tabs so more stay visible before native overflow kicks in */
-@container tab-bar (width < 480px) {
-  .workspace-tab-header-container-inner {
-    --tab-max-width: 92px;
-    --tab-max-width-active: 160px;
-  }
-}
-@container tab-bar (width < 320px) {
-  .workspace-tab-header-container-inner {
-    --tab-max-width: 70px;
-    --tab-max-width-active: 130px;
   }
 }
 /* Tab addon — frameless, sidebar tabs, active title */
