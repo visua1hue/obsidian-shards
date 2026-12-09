@@ -100,7 +100,7 @@ body {
     opacity: 0.75;
     transition:
       opacity var(--motion-dur-base) var(--motion-ease-out),
-      --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-in-out);
+      --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
 
     &::before,
     &::after,
@@ -118,7 +118,7 @@ body {
         opacity var(--motion-dur-quick) var(--motion-ease-out),
         background-color var(--motion-dur-base) var(--motion-ease-out),
         box-shadow var(--motion-dur-base) var(--motion-ease-out),
-        --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-in-out);
+        --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
     }
 
     @media (hover: hover) and (pointer: fine) {
