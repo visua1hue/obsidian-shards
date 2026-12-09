@@ -1616,7 +1616,7 @@ body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs {
   background-color: var(--background-primary);
   overflow: visible;
 }
-body:not(.is-mobile) .workspace-split.mod-root .workspace-leaf {
+body:not(.is-mobile) .workspace-split.mod-root .view-content {
   border-end-start-radius: var(--pane-radius-bottom-start);
   border-end-end-radius: var(--pane-radius-bottom-end);
   corner-shape: squircle;
