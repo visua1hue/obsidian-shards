@@ -1062,6 +1062,7 @@ body {
   justify-content: var(--dynamic-tab-align);
   gap: var(--dynamic-tab-gap);
   margin: 0;
+  animation: tabBarIn var(--motion-dur-base) var(--motion-ease-out) var(--motion-dur-quick) backwards;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
   container-type: normal;
@@ -1144,6 +1145,11 @@ body {
   }
 }
 
+@keyframes tabBarIn {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes tabEnter {
   from {
     transform: scale(0.95) translateY(-4px);
