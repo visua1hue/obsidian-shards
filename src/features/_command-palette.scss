@@ -5,22 +5,44 @@
   inset-inline-start: 0;
   width: 100%;
   height: 100%;
+  background-color: transparent;
+}
+
+@property --modal-shown {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+body {
+  transition: --modal-shown var(--motion-dur-base) var(--motion-ease-out);
+}
+
+body:has(> .modal-container) {
+  --modal-shown: 1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--layer-modal) - 1);
   background-color: var(--background-modifier-cover);
-  animation: modal-dim-in var(--motion-dur-base) var(--motion-ease-in-out) both;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-dur-base) var(--motion-ease-in-out);
 }
 
-@keyframes modal-dim-in {
-  from {
-    opacity: 0;
-  }
+body:has(> .modal-container.mod-dim:not(.is-being-dragged))::after {
+  opacity: var(--modal-dim-opacity);
 }
 
-.prompt,
-.modal {
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+.modal-container {
+  --modal-shown: inherit;
 
-  @starting-style {
-    opacity: 0;
+  > :is(.prompt, .modal) {
+    --modal-shown: inherit;
+    opacity: var(--modal-shown);
   }
 }
 
