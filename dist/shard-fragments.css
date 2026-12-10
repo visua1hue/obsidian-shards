@@ -1284,12 +1284,15 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
   text-rendering: geometricPrecision;
 }
 
-.workspace-tab-header-status-icon,
-.workspace-tab-header-inner-close-button {
+.workspace-tab-header-status-icon {
   transform: scale(0.75);
 }
 
 .workspace-tab-header-inner-close-button {
+  --icon-size: var(--size-4-3);
+  width: var(--size-4-4);
+  height: var(--size-4-4);
+  padding: var(--size-2-1);
   transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
 }
 
