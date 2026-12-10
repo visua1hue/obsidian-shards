@@ -1079,7 +1079,7 @@ body {
   padding: 0;
   box-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
   opacity: 0.75;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), box-shadow var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before, .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner::after {
@@ -1123,6 +1123,7 @@ body {
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[style*="flex: 0 0 auto"] {
   --dynamic-tab-active: 1;
   width: calc-size(max-content, max(min(size, var(--tab-max-width-active)), min(var(--dynamic-tab-min), var(--tab-max-width))) * var(--dynamic-tab-enter)) !important;
+  opacity: 1 !important;
   animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] .workspace-tab-header-inner {

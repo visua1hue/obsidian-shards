@@ -106,6 +106,8 @@ body {
     opacity: 0.75;
     transition:
       opacity var(--motion-dur-base) var(--motion-ease-out),
+      background-color var(--motion-dur-base) var(--motion-ease-out),
+      box-shadow var(--motion-dur-base) var(--motion-ease-out),
       --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
 
     &::before,
@@ -163,6 +165,7 @@ body {
         max(min(size, var(--tab-max-width-active)), min(var(--dynamic-tab-min), var(--tab-max-width)))
         * var(--dynamic-tab-enter)
       ) !important;
+      opacity: 1 !important;
       animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
     }
 
