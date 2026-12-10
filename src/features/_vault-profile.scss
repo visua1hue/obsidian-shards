@@ -48,7 +48,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
     background-clip: content-box;
     opacity: 0;
     transition:
-      opacity var(--motion-dur-quick) var(--motion-ease-out),
+      opacity var(--motion-dur-quick) var(--motion-ease-out) var(--nav-section-hover-delay),
       background-color var(--motion-dur-base) var(--motion-ease-out);
   }
 
@@ -75,7 +75,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
     will-change: transform;
     transition:
       scale var(--motion-dur-base) var(--motion-ease-spring),
-      transform var(--motion-dur-quick) var(--motion-ease-out);
+      transform var(--motion-dur-quick) var(--motion-ease-out) var(--nav-section-hover-delay);
   }
 
   .workspace-sidedock-vault-profile:is(:has(> .workspace-drawer-vault-switcher:hover), :focus-within, :has(.has-active-menu))

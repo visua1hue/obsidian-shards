@@ -1657,7 +1657,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-drawer-vault-act
   border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
   background-clip: content-box;
   opacity: 0;
-  transition: opacity var(--motion-dur-quick) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
+  transition: opacity var(--motion-dur-quick) var(--motion-ease-out) var(--nav-section-hover-delay), background-color var(--motion-dur-base) var(--motion-ease-out);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> .workspace-drawer-vault-switcher:hover), :focus-within, :has(.has-active-menu)) .workspace-drawer-vault-actions .clickable-icon {
   opacity: var(--nav-row-dim-opacity);
@@ -1673,7 +1673,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon svg.svg-icon {
   transform: scale(0.9);
   will-change: transform;
-  transition: scale var(--motion-dur-base) var(--motion-ease-spring), transform var(--motion-dur-quick) var(--motion-ease-out);
+  transition: scale var(--motion-dur-base) var(--motion-ease-spring), transform var(--motion-dur-quick) var(--motion-ease-out) var(--nav-section-hover-delay);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> .workspace-drawer-vault-switcher:hover), :focus-within, :has(.has-active-menu)) .workspace-drawer-vault-actions .clickable-icon svg.svg-icon,
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:hover svg.svg-icon {
