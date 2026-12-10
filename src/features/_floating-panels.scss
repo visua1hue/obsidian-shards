@@ -266,6 +266,15 @@ body.mod-macos:not(.is-mobile, .is-popout-modal) {
   --traffic-lights-offset-x: var(--size-4-10);
   --traffic-lights-offset-y: var(--size-4-10);
   --dynamic-tab-radius: var(--clickable-icon-radius);
+  --window-controls-size: 14px;
+  --window-controls-center: calc(
+    (round(down, var(--traffic-lights-offset-y) * var(--zoom-factor, 1) / 2 - 8px, 1px) + (var(--window-controls-size) - var(--border-width)) / 2)
+    / var(--zoom-factor, 1)
+  );
+}
+
+body.mod-macos.is-hidden-frameless:not(.is-fullscreen, .is-mobile, .is-popout-modal) .workspace {
+  padding-top: calc(var(--window-controls-center) - var(--header-height) / 2);
 }
 
 body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace {
