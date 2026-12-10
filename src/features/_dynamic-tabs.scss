@@ -20,6 +20,12 @@ body {
   initial-value: 0;
 }
 
+@property --dynamic-tab-enter {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 .workspace-tabs:not(.mod-stacked) {
   --tab-font-size: var(--font-ui-smaller);
 }
@@ -150,6 +156,16 @@ body {
       min-width: 0;
     }
 
+    &.is-active[style*="flex: 0 0 auto"] {
+      --dynamic-tab-active: 1;
+      width: calc-size(
+        max-content,
+        max(min(size, var(--tab-max-width-active)), min(var(--dynamic-tab-min), var(--tab-max-width)))
+        * var(--dynamic-tab-enter)
+      ) !important;
+      animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
+    }
+
     &[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
       animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
     }
@@ -201,6 +217,12 @@ body {
       rgb(0 0 0 / 0.84) calc(var(--dynamic-tab-fade) * 0.75),
       black var(--dynamic-tab-fade)
     );
+  }
+}
+
+@keyframes tabGrow {
+  from {
+    --dynamic-tab-enter: 0;
   }
 }
 
@@ -361,6 +383,7 @@ body:not(.is-mobile) {
 @media (prefers-reduced-motion: reduce) {
   .workspace-tab-header {
     transition: opacity 0.2s ease !important;
+    animation: none !important;
   }
 
   .workspace-tab-header-inner {

@@ -1005,6 +1005,11 @@ body {
   inherits: false;
   initial-value: 0;
 }
+@property --dynamic-tab-enter {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
 .workspace-tabs:not(.mod-stacked) {
   --tab-font-size: var(--font-ui-smaller);
 }
@@ -1115,6 +1120,11 @@ body {
   --dynamic-tab-active: 0;
   min-width: 0;
 }
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[style*="flex: 0 0 auto"] {
+  --dynamic-tab-active: 1;
+  width: calc-size(max-content, max(min(size, var(--tab-max-width-active)), min(var(--dynamic-tab-min), var(--tab-max-width))) * var(--dynamic-tab-enter)) !important;
+  animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
+}
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
   animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
 }
@@ -1151,6 +1161,11 @@ body {
 @keyframes tabTitleFade {
   from, to {
     mask-image: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.16) calc(var(--dynamic-tab-fade) * 0.25), rgba(0, 0, 0, 0.5) calc(var(--dynamic-tab-fade) * 0.5), rgba(0, 0, 0, 0.84) calc(var(--dynamic-tab-fade) * 0.75), black var(--dynamic-tab-fade));
+  }
+}
+@keyframes tabGrow {
+  from {
+    --dynamic-tab-enter: 0;
   }
 }
 @keyframes tabBarIn {
@@ -1286,6 +1301,7 @@ body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
 @media (prefers-reduced-motion: reduce) {
   .workspace-tab-header {
     transition: opacity 0.2s ease !important;
+    animation: none !important;
   }
   .workspace-tab-header-inner {
     animation: none !important;
