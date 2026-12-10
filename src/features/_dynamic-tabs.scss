@@ -155,21 +155,30 @@ body {
 
     &[style*="flex: 0 0 auto"] {
       --dynamic-tab-active: 0;
+      --dynamic-tab-cap: var(--tab-max-width);
       min-width: 0;
+      width: calc-size(
+        max-content,
+        max(min(size, var(--dynamic-tab-cap)), min(var(--dynamic-tab-min), var(--tab-max-width)))
+        * var(--dynamic-tab-enter)
+      ) !important;
+      margin-inline-start: calc(var(--dynamic-tab-gap) * (var(--dynamic-tab-enter) - 1));
+      animation: tabShrink var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
+
+      &:first-child {
+        margin-inline: 0 calc(var(--dynamic-tab-gap) * (var(--dynamic-tab-enter) - 1));
+      }
     }
 
     &.is-active[style*="flex: 0 0 auto"] {
       --dynamic-tab-active: 1;
-      width: calc-size(
-        max-content,
-        max(min(size, var(--tab-max-width-active)), min(var(--dynamic-tab-min), var(--tab-max-width)))
-        * var(--dynamic-tab-enter)
-      ) !important;
+      --dynamic-tab-cap: var(--tab-max-width-active);
       opacity: 1 !important;
       animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
     }
 
     &.mod-active:not(.is-active)[style*="flex: 0 0 auto"] {
+      --dynamic-tab-cap: var(--tab-max-width-active);
       --dynamic-tab-ink: var(--color-accent);
       --dynamic-tab-label: var(--color-accent);
       --dynamic-tab-close: var(--color-accent);
@@ -256,6 +265,12 @@ body {
 
 @keyframes tabGrow {
   from {
+    --dynamic-tab-enter: 0;
+  }
+}
+
+@keyframes tabShrink {
+  to {
     --dynamic-tab-enter: 0;
   }
 }
