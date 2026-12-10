@@ -31,6 +31,8 @@ body {
   --prompt-border-width: var(--modal-border-width);
   --prompt-border-color: var(--modal-border-color);
   --modal-dim-opacity: 0.85;
+  --modal-dur-enter: var(--motion-dur-quick);
+  --modal-dur-exit: calc(var(--motion-dur-quick) * 0.5);
   --header-height: 30px;
   --header-fade-height: calc(var(--header-height) + 16px);
   --tab-height: calc(var(--header-height) - 7px);

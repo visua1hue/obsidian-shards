@@ -29,6 +29,8 @@ body {
   --prompt-border-width: var(--modal-border-width);
   --prompt-border-color: var(--modal-border-color);
   --modal-dim-opacity: 0.85;
+  --modal-dur-enter: var(--motion-dur-quick);
+  --modal-dur-exit: calc(var(--motion-dur-quick) * 0.5);
   --header-height: 30px;
   --header-fade-height: calc(var(--header-height) + 16px);
   --tab-height: calc(var(--header-height) - 7px);
@@ -708,7 +710,7 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
   initial-value: 0;
 }
 body {
-  transition: --modal-shown var(--motion-dur-base) var(--motion-ease-out);
+  transition: --modal-shown 1ms;
 }
 
 body:has(> .modal-container) {
@@ -723,11 +725,12 @@ body::after {
   background-color: var(--background-modifier-cover);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-in-out);
+  transition: opacity var(--modal-dur-exit) var(--motion-ease-out);
 }
 
 body:has(> .modal-container.mod-dim:not(.is-being-dragged))::after {
   opacity: var(--modal-dim-opacity);
+  transition: opacity var(--modal-dur-enter) var(--motion-ease-out);
 }
 
 .modal-container {
@@ -735,7 +738,12 @@ body:has(> .modal-container.mod-dim:not(.is-being-dragged))::after {
 }
 .modal-container > :is(.prompt, .modal) {
   --modal-shown: inherit;
-  opacity: var(--modal-shown);
+  transition: opacity var(--modal-dur-enter) var(--motion-ease-out);
+}
+@starting-style {
+  .modal-container > :is(.prompt, .modal) {
+    opacity: var(--modal-shown);
+  }
 }
 
 .prompt {
