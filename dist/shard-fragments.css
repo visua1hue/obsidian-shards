@@ -1126,7 +1126,21 @@ body {
   opacity: 1 !important;
   animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
 }
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] {
+  --dynamic-tab-ink: var(--color-accent);
+  --dynamic-tab-label: var(--color-accent);
+  --dynamic-tab-close: var(--color-accent);
+  background-color: var(--tab-background-active);
+  box-shadow: var(--dynamic-tab-active-shadow);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
+  background-color: var(--tab-inner-background-active);
+  animation: tabExit var(--motion-dur-quick) var(--motion-ease-out) forwards;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] .workspace-tab-header-inner-title {
+  font-weight: 500;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
   animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner,
@@ -1182,6 +1196,12 @@ body {
   to {
     transform: scale(1) translateY(0);
     opacity: 1;
+  }
+}
+@keyframes tabExit {
+  to {
+    transform: scale(0.95);
+    opacity: 0;
   }
 }
 /* Tab addon — frameless, sidebar tabs, active title */
