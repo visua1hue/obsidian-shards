@@ -11,7 +11,7 @@ body {
   --dynamic-tab-max-narrow: 70px;
   --dynamic-tab-max-wide: 120px;
   --dynamic-tab-max-active-narrow: 130px;
-  --dynamic-tab-max-active-wide: 200px;
+  --dynamic-tab-max-active-wide: 220px;
 }
 
 @property --dynamic-tab-active {
@@ -199,7 +199,7 @@ body {
 
     .workspace-tab-header-inner-title {
       --dynamic-tab-fade: var(--size-4-6);
-      padding-inline-end: calc(var(--size-4-3) + var(--dynamic-tab-close-zone));
+      padding-inline-end: calc(var(--size-2-2) + var(--dynamic-tab-close-zone));
       color: var(--dynamic-tab-label);
       text-overflow: clip;
       text-rendering: geometricPrecision;
