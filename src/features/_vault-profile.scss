@@ -1,70 +1,130 @@
 /* SIDEDOCK :: Vault Profiles */
-body:not(.is-mobile)
-  .workspace-split.mod-left-split
+body.is-mobile .workspace-drawer-vault-actions .clickable-icon:has(> .svg-icon.help) {
+  display: none;
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split {
   .workspace-sidedock-vault-profile {
-  align-items: center;
-  height: var(--header-height);
-  flex: 0 0 auto;
-  gap: var(--size-4-1);
-  justify-content: space-between;
-  padding: var(--size-2-2) var(--size-2-2);
-  border-top: unset;
-  order: 1;
-}
-
-html body:not(.is-mobile)
-  .workspace-split.mod-left-split
-  .workspace-sidedock-vault-profile
-  .workspace-drawer-vault-switcher {
-  color: unset;
-}
-
-body:not(.is-mobile)
-  .workspace-split.mod-left-split
-  .workspace-sidedock-vault-profile
-  :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-icon) {
-  font-weight: unset;
-  color: var(--text-muted);
-  opacity: var(--nav-row-dim-opacity);
-  transition: var(--nav-row-transition);
-}
-
-.workspace-drawer-vault-switcher {
-  font-weight: var(--nav-weight-strong);
-  background-color: transparent;
-  border-radius: var(--radius-s);
-  transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-}
-
-.workspace-drawer-vault-actions .clickable-icon {
-  opacity: 0;
-  transition:
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  body:not(.is-mobile)
-    .workspace-split.mod-left-split
-    .workspace-sidedock-vault-profile
-    .workspace-drawer-vault-switcher:hover {
-    background-color: var(--nav-hover-bg);
+    align-items: center;
+    height: var(--header-height);
+    flex: 0 0 auto;
+    gap: var(--size-4-1);
+    justify-content: center;
+    padding: var(--size-2-2);
+    border-top: unset;
+    order: 1;
   }
 
-  body:not(.is-mobile)
-    .workspace-split.mod-left-split
-    .workspace-sidedock-vault-profile
-    .workspace-drawer-vault-switcher:hover
-    :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-icon) {
-    opacity: 1;
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+    flex-grow: 0;
+    min-width: 0;
+    color: unset;
+    gap: var(--size-4-1);
+    height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
+    padding-block: 0;
+    padding-inline: var(--size-4-1) var(--size-4-2);
+    border-radius: var(--nav-row-radius);
+    background-color: transparent;
+    transition: background-color var(--motion-dur-base) var(--motion-ease-out);
   }
 
-  body:not(.is-mobile)
-    .workspace-split.mod-left-split
-    .workspace-sidedock-vault-profile
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-actions {
+    display: contents;
+  }
+
+  .workspace-drawer-vault-actions .clickable-icon:has(> .svg-icon.help) {
+    order: -1;
+  }
+
+  .workspace-drawer-vault-actions .clickable-icon {
+    width: var(--panel-action-width);
+    height: var(--panel-action-size);
+    padding: var(--panel-action-inset);
+    border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
+    background-clip: content-box;
+    opacity: 0;
+    transition:
+      opacity var(--motion-dur-quick) var(--motion-ease-out),
+      background-color var(--motion-dur-base) var(--motion-ease-out);
+  }
+
+  .workspace-sidedock-vault-profile:is(:has(> .workspace-drawer-vault-switcher:hover), :focus-within, :has(.has-active-menu))
     .workspace-drawer-vault-actions
-    .clickable-icon:hover {
-    opacity: 1;
-    background-color: var(--nav-hover-bg);
+    .clickable-icon {
+    opacity: var(--nav-row-dim-opacity);
+    transition:
+      opacity var(--motion-dur-base) var(--motion-ease-out),
+      background-color var(--motion-dur-base) var(--motion-ease-out);
+  }
+
+  .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions .clickable-icon) svg.svg-icon {
+    transition: scale var(--motion-dur-base) var(--motion-ease-spring);
+  }
+
+  .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions .clickable-icon):active svg.svg-icon {
+    scale: 0.92;
+    transition: scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
+  }
+
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon svg.svg-icon {
+    transform: scale(0.9);
+    will-change: transform;
+    transition:
+      scale var(--motion-dur-base) var(--motion-ease-spring),
+      transform var(--motion-dur-quick) var(--motion-ease-out);
+  }
+
+  .workspace-sidedock-vault-profile:is(:has(> .workspace-drawer-vault-switcher:hover), :focus-within, :has(.has-active-menu))
+    .workspace-drawer-vault-actions
+    .clickable-icon
+    svg.svg-icon,
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:hover svg.svg-icon {
+    transform: scale(1);
+    transition:
+      scale var(--motion-dur-base) var(--motion-ease-spring),
+      transform var(--motion-dur-base) var(--motion-ease-out);
+  }
+
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:active svg.svg-icon {
+    transition:
+      scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth),
+      transform var(--motion-dur-base) var(--motion-ease-out);
+  }
+
+  :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-icon) {
+    font-weight: unset;
+    color: var(--text-muted);
+    opacity: var(--nav-row-dim-opacity);
+    transition: var(--nav-row-transition);
+  }
+
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher.has-active-menu {
+    background-color: var(--nav-item-background-active);
+
+    :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-icon) {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover {
+      background-color: var(--nav-hover-bg);
+
+      :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-icon) {
+        opacity: 1;
+      }
+    }
+
+    .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:hover {
+      opacity: 1;
+      background-color: var(--nav-hover-bg);
+      transition:
+        opacity var(--motion-dur-base) var(--motion-ease-out),
+        background-color var(--motion-dur-base) var(--motion-ease-out);
+    }
   }
 }
