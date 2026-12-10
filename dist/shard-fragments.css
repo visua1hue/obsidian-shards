@@ -1135,7 +1135,7 @@ body {
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
   position: relative;
-  padding-inline: var(--size-4-2) calc(var(--size-2-2) + var(--dynamic-tab-close-zone));
+  padding-inline: var(--size-4-2) var(--size-2-2);
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-status-container,
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
@@ -1179,12 +1179,19 @@ body {
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
   --dynamic-tab-fade: var(--size-4-6);
-  padding-inline-end: var(--size-4-3);
+  padding-inline-end: calc(var(--size-4-3) + var(--dynamic-tab-close-zone));
   color: var(--dynamic-tab-label);
   text-overflow: clip;
   text-rendering: geometricPrecision;
   animation: tabTitleFade linear both;
   animation-timeline: scroll(self inline);
+  mask-size: calc(100% - var(--dynamic-tab-fade-inset, 0px)) 100%;
+  mask-repeat: no-repeat;
+  transition: color var(--motion-dur-base) var(--motion-ease-out), mask-size var(--motion-dur-base) var(--motion-ease-out);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner:has(.workspace-tab-header-status-icon) .workspace-tab-header-inner-title {
+  --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
   color: var(--dynamic-tab-close);
@@ -1198,6 +1205,9 @@ body {
   .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-close-button {
     opacity: 1;
     pointer-events: auto;
+  }
+  .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
+    --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
   }
 }
 
@@ -1340,11 +1350,11 @@ body:not(.is-mobile) {
   /* Close button — press punch folded into its own bg-color transition */
 }
 body:not(.is-mobile) .workspace-tab-header-inner-close-button {
-  transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), scale var(--motion-dur-base) var(--motion-ease-spring);
+  transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), opacity var(--motion-dur-base) var(--motion-ease-out), scale var(--motion-dur-base) var(--motion-ease-spring);
 }
 body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
   scale: 0.92;
-  transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
+  transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), opacity var(--motion-dur-base) var(--motion-ease-out), scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
 }
 
 @media (prefers-reduced-motion: reduce) {
