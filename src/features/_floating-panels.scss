@@ -5,7 +5,6 @@ body:not(.is-mobile) {
   --panel-radius: max(0px, calc(var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1)));
   --panel-ring-width: calc(round(3px * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
   --panel-ring-ratio: tan(atan2(var(--panel-ring-width), var(--panel-radius)));
-  --panel-action-top: calc(2 * var(--panel-ring-width));
   --sidedock-motion-duration: 140ms;
   --sidedock-motion-ease: cubic-bezier(0, 0.55, 0.45, 1);
 
@@ -264,23 +263,14 @@ body:not(.is-mobile) {
 }
 
 body.mod-macos:not(.is-mobile, .is-popout-modal) {
-  --traffic-lights-offset-x: 40px;
-  --traffic-lights-offset-y: 40px;
-  --window-controls-size: 14px;
-  --window-controls-center: calc(
-    (round(down, var(--traffic-lights-offset-y) * var(--zoom-factor, 1) / 2 - 8px, 1px) + (var(--window-controls-size) - var(--border-width)) / 2)
-    / var(--zoom-factor, 1)
-  );
-  --panel-action-size: calc(var(--size-4-5) + var(--size-2-1));
-  --panel-action-width: var(--panel-action-size);
-  --tab-height: var(--panel-action-size);
+  --traffic-lights-offset-x: var(--size-4-10);
+  --traffic-lights-offset-y: var(--size-4-10);
   --dynamic-tab-radius: var(--clickable-icon-radius);
-  --panel-action-top: calc(var(--window-controls-center) - var(--size-4-1) - var(--panel-action-size) / 2);
 }
 
 body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace {
   .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-    padding-right: var(--size-2-3);
+    padding-right: var(--size-4-2);
   }
 }
 
@@ -297,22 +287,5 @@ body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-r
 }
 
 .is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
-  padding-inline: var(--frame-left-space) var(--size-2-3);
-}
-
-body:not(.is-mobile) .workspace-tabs.mod-top {
-  .workspace-tab-header-container-inner,
-  .workspace-tab-header-tab-list,
-  .sidebar-toggle-button {
-    padding-block: var(--panel-action-top) calc(var(--header-height) - var(--panel-action-top) - var(--panel-action-size));
-  }
-
-  .workspace-tab-header-container-inner,
-  .sidebar-toggle-button {
-    margin-block: 0 !important;
-  }
-
-  .sidebar-toggle-button {
-    height: var(--header-height);
-  }
+  padding-inline: var(--frame-left-space) var(--size-4-2);
 }

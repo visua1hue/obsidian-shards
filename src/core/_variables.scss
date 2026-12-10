@@ -33,9 +33,9 @@ body {
   --modal-dim-opacity: 0.85;
   --modal-dur-enter: var(--motion-dur-quick);
   --modal-dur-exit: calc(var(--motion-dur-quick) * 0.5);
-  --header-height: 30px;
+  --header-height: var(--size-4-8, 32px);
   --header-fade-height: calc(var(--header-height) + 16px);
-  --tab-height: calc(var(--header-height) - 7px);
+  --tab-height: var(--panel-action-size);
   --tab-outline-width: var(--divider-width);
   --titlebar-background: var(--titlebar-background-focused);
   --ext-radius-l: 12px;

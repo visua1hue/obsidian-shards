@@ -31,9 +31,9 @@ body {
   --modal-dim-opacity: 0.85;
   --modal-dur-enter: var(--motion-dur-quick);
   --modal-dur-exit: calc(var(--motion-dur-quick) * 0.5);
-  --header-height: 30px;
+  --header-height: var(--size-4-8, 32px);
   --header-fade-height: calc(var(--header-height) + 16px);
-  --tab-height: calc(var(--header-height) - 7px);
+  --tab-height: var(--panel-action-size);
   --tab-outline-width: var(--divider-width);
   --titlebar-background: var(--titlebar-background-focused);
   --ext-radius-l: 12px;
@@ -1096,6 +1096,7 @@ body {
   justify-content: var(--dynamic-tab-align);
   gap: var(--dynamic-tab-gap);
   margin: 0;
+  padding-block: 0;
   animation: tabBarIn var(--motion-dur-base) var(--motion-ease-out) var(--motion-dur-quick) backwards;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
@@ -1307,8 +1308,8 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
 }
 .mod-left-split,
 .mod-right-split {
-  --tab-radius: var(--clickable-icon-radius);
-  --tab-radius-active: var(--clickable-icon-radius);
+  --tab-radius: var(--panel-action-radius);
+  --tab-radius-active: var(--panel-action-radius);
 }
 .mod-left-split .workspace-tab-header,
 .mod-right-split .workspace-tab-header {
@@ -1319,6 +1320,12 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
 .mod-right-split .workspace-tab-header-inner {
   flex-grow: 1;
   justify-content: center;
+}
+.mod-left-split .workspace-tab-header-container .workspace-tab-header,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header {
+  padding: var(--panel-action-inset);
+  border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
+  background-clip: content-box;
 }
 .mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu, .mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu:hover, .mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active, .mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active:hover,
 .mod-right-split .workspace-tab-header-container .workspace-tab-header.has-active-menu,
@@ -1344,23 +1351,28 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
 }
 .mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner,
 .mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner {
-  padding: 2px 0 5px;
-  margin: 2px 0 0 0 !important;
+  align-items: center;
+  padding-block: 0;
+  margin: 0 !important;
   gap: 3px;
 }
 
 .mod-left-split .workspace-tabs.mod-top .workspace-tab-header-container {
   border-bottom: unset;
 }
-.mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable .workspace-tab-header-inner {
-  padding: 0;
+
+.workspace-tab-header-tab-list,
+.workspace-tab-header-new-tab {
+  padding-block: 0;
 }
 
 .workspace-tab-header-tab-list .clickable-icon,
 .workspace-tab-header-new-tab .clickable-icon {
   width: var(--panel-action-width);
   height: var(--panel-action-size);
-  padding: 0;
+  padding: var(--panel-action-inset);
+  border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
+  background-clip: content-box;
   opacity: 0.5;
   transition: opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
 }
@@ -1399,20 +1411,23 @@ body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
 /* SIDEDOCK :: Panel Actions */
 body {
   --panel-action-size: var(--size-4-6);
-  --panel-action-width: calc(var(--panel-action-size) + var(--size-2-1));
+  --panel-action-width: var(--panel-action-size);
+  --panel-action-inset: calc(var(--size-2-1) / 2);
+  --panel-action-radius: var(--size-2-3);
 }
 
 .sidebar-toggle-button {
   align-items: center;
-  padding: 3px 0 5px;
-  margin: 2px 0 0 0;
+  height: var(--header-height);
+  padding: 0;
+  margin: 0;
 }
 .sidebar-toggle-button .clickable-icon {
-  --icon-size: calc((var(--icon-xs) + var(--icon-s)) / 2);
-  --icon-stroke: calc(var(--icon-s-stroke-width) * var(--icon-s) / var(--icon-size));
   width: var(--panel-action-width);
   height: var(--panel-action-size);
-  padding: 0;
+  padding: var(--panel-action-inset);
+  border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
+  background-clip: content-box;
   transition: background-color var(--motion-dur-base) var(--motion-ease-out);
 }
 .sidebar-toggle-button .sidebar-toggle-icon-outer {
@@ -1673,7 +1688,6 @@ body:not(.is-mobile) {
   --panel-radius: max(0px, calc(var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1)));
   --panel-ring-width: calc(round(3px * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
   --panel-ring-ratio: tan(atan2(var(--panel-ring-width), var(--panel-radius)));
-  --panel-action-top: calc(2 * var(--panel-ring-width));
   --sidedock-motion-duration: 140ms;
   --sidedock-motion-ease: cubic-bezier(0, 0.55, 0.45, 1);
 }
@@ -1898,22 +1912,13 @@ body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-h
 }
 
 body.mod-macos:not(.is-mobile, .is-popout-modal) {
-  --traffic-lights-offset-x: 40px;
-  --traffic-lights-offset-y: 40px;
-  --window-controls-size: 14px;
-  --window-controls-center: calc(
-    (round(down, var(--traffic-lights-offset-y) * var(--zoom-factor, 1) / 2 - 8px, 1px) + (var(--window-controls-size) - var(--border-width)) / 2)
-    / var(--zoom-factor, 1)
-  );
-  --panel-action-size: calc(var(--size-4-5) + var(--size-2-1));
-  --panel-action-width: var(--panel-action-size);
-  --tab-height: var(--panel-action-size);
+  --traffic-lights-offset-x: var(--size-4-10);
+  --traffic-lights-offset-y: var(--size-4-10);
   --dynamic-tab-radius: var(--clickable-icon-radius);
-  --panel-action-top: calc(var(--window-controls-center) - var(--size-4-1) - var(--panel-action-size) / 2);
 }
 
 body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-  padding-right: var(--size-2-3);
+  padding-right: var(--size-4-2);
 }
 
 .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container::after {
@@ -1926,20 +1931,7 @@ body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-r
 }
 
 .is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
-  padding-inline: var(--frame-left-space) var(--size-2-3);
-}
-
-body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,
-body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-tab-list,
-body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
-  padding-block: var(--panel-action-top) calc(var(--header-height) - var(--panel-action-top) - var(--panel-action-size));
-}
-body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container-inner,
-body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
-  margin-block: 0 !important;
-}
-body:not(.is-mobile) .workspace-tabs.mod-top .sidebar-toggle-button {
-  height: var(--header-height);
+  padding-inline: var(--frame-left-space) var(--size-4-2);
 }
 
 /*

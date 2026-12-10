@@ -88,6 +88,7 @@ body {
     justify-content: var(--dynamic-tab-align);
     gap: var(--dynamic-tab-gap);
     margin: 0;
+    padding-block: 0;
     animation: tabBarIn var(--motion-dur-base) var(--motion-ease-out) var(--motion-dur-quick) backwards;
   }
 
@@ -363,8 +364,8 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 
 .mod-left-split,
 .mod-right-split {
-  --tab-radius: var(--clickable-icon-radius);
-  --tab-radius-active: var(--clickable-icon-radius);
+  --tab-radius: var(--panel-action-radius);
+  --tab-radius-active: var(--panel-action-radius);
 
   .workspace-tab-header {
     width: var(--panel-action-width);
@@ -378,6 +379,10 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 
   .workspace-tab-header-container {
     .workspace-tab-header {
+      padding: var(--panel-action-inset);
+      border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
+      background-clip: content-box;
+
       &.has-active-menu,
       &.is-active {
         &,
@@ -400,8 +405,9 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 
     /* spacing for every sidebar tab bar, collapsible or not */
     .workspace-tab-header-container-inner {
-      padding: 2px 0 5px;
-      margin: 2px 0 0 0 !important;
+      align-items: center;
+      padding-block: 0;
+      margin: 0 !important;
       gap: 3px;
     }
   }
@@ -411,17 +417,20 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
   .workspace-tabs.mod-top .workspace-tab-header-container {
     border-bottom: unset;
   }
+}
 
-  .workspace-tab-header-container-inner .workspace-tab-header.tappable .workspace-tab-header-inner {
-    padding: 0;
-  }
+.workspace-tab-header-tab-list,
+.workspace-tab-header-new-tab {
+  padding-block: 0;
 }
 
 .workspace-tab-header-tab-list .clickable-icon,
 .workspace-tab-header-new-tab .clickable-icon {
   width: var(--panel-action-width);
   height: var(--panel-action-size);
-  padding: 0;
+  padding: var(--panel-action-inset);
+  border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
+  background-clip: content-box;
   opacity: 0.5;
   transition:
     opacity var(--motion-dur-base) var(--motion-ease-out),

@@ -1,20 +1,23 @@
 /* SIDEDOCK :: Panel Actions */
 body {
   --panel-action-size: var(--size-4-6);
-  --panel-action-width: calc(var(--panel-action-size) + var(--size-2-1));
+  --panel-action-width: var(--panel-action-size);
+  --panel-action-inset: calc(var(--size-2-1) / 2);
+  --panel-action-radius: var(--size-2-3);
 }
 
 .sidebar-toggle-button {
   align-items: center;
-  padding: 3px 0 5px;
-  margin: 2px 0 0 0;
+  height: var(--header-height);
+  padding: 0;
+  margin: 0;
 
   .clickable-icon {
-    --icon-size: calc((var(--icon-xs) + var(--icon-s)) / 2);
-    --icon-stroke: calc(var(--icon-s-stroke-width) * var(--icon-s) / var(--icon-size));
     width: var(--panel-action-width);
     height: var(--panel-action-size);
-    padding: 0;
+    padding: var(--panel-action-inset);
+    border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
+    background-clip: content-box;
     transition: background-color var(--motion-dur-base) var(--motion-ease-out);
   }
 
