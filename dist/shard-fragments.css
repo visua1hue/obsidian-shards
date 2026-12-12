@@ -1635,7 +1635,7 @@ body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):no
 
 .tree-item-children {
   margin-inline-start: calc(var(--nav-item-children-margin-start, var(--nav-item-children-margin-left)) - 1px);
-  border-inline-start: 2px solid var(--indentation-guide-color);
+  border-inline-start: 2px solid var(--surface-line);
 }
 
 /* Prevent filename trim while renaming */
@@ -1648,8 +1648,19 @@ body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):no
   padding: var(--size-4-4) var(--size-2-3) var(--size-4-6) var(--size-2-2);
 }
 
+.tree-item-self .collapse-icon {
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+}
+
+.tree-item-self .collapse-icon.is-collapsed {
+  opacity: calc(var(--nav-row-dim-opacity) * 0.7);
+}
+
 .collapse-icon svg.svg-icon {
-  color: var(--text-faint);
+  width: calc(var(--icon-xs) * 2 / 3);
+  height: calc(var(--icon-xs) * 2 / 3);
+  stroke-width: calc(var(--icon-xs-stroke-width) * 1.875);
+  color: var(--icon-color);
   transition: transform 320ms var(--motion-ease-spring), color var(--motion-dur-base) var(--motion-ease-out);
 }
 
@@ -1657,6 +1668,11 @@ body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):no
   color: unset;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  body:not(.is-grabbing) .tree-item-self:hover .collapse-icon svg.svg-icon {
+    color: var(--text-normal);
+  }
+}
 .collapse-icon.is-collapsed svg.svg-icon {
   transition: transform 100ms ease-in-out, color var(--motion-dur-base) var(--motion-ease-out);
 }
