@@ -1,0 +1,105 @@
+/* LAYOUT :: Pane Focus Ring */
+
+body:not(.is-mobile) {
+  --motion-ease-spring-critical: linear(0, 0.012, 0.044, 0.089, 0.142, 0.2, 0.261, 0.321, 0.38, 0.437, 0.491, 0.542, 0.589, 0.632, 0.671, 0.708, 0.74, 0.77, 0.796, 0.82, 0.841, 0.86, 0.877, 0.892, 0.905, 0.917, 0.928, 0.937, 0.945, 0.952, 0.958, 0.963, 0.968, 0.972, 0.976, 0.979, 0.982, 0.984, 0.986, 0.988, 1);
+  --pane-focus-color: var(--interactive-accent-hover);
+  --pane-focus-width: 1.25px;
+  --pane-focus-stroke: calc(round(down, var(--pane-focus-width) * var(--zoom-factor, 1), 0.5px) / var(--zoom-factor, 1));
+  --pane-focus-dur: 260ms;
+  --pane-focus-ease: var(--motion-ease-spring-critical);
+  --pane-focus-blur-opacity: 0.5;
+
+  .workspace-split.mod-root .workspace-tabs.mod-active {
+    anchor-name: --pane-focus;
+  }
+
+  .workspace-split.mod-root {
+    --pane-focus-radius-top-start: var(--panel-radius);
+    --pane-focus-radius-top-end: var(--panel-radius);
+    --pane-focus-radius-bottom-start: var(--panel-radius);
+    --pane-focus-radius-bottom-end: var(--panel-radius);
+
+    &.mod-vertical:has(
+      > .workspace-tabs.mod-active:not(:nth-child(1 of .workspace-tabs, .workspace-split)),
+      > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) .workspace-tabs.mod-active
+    ),
+    &:has(
+      .workspace-split.mod-vertical > .workspace-tabs.mod-active:not(:nth-child(1 of .workspace-tabs, .workspace-split)),
+      .workspace-split.mod-vertical > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) .workspace-tabs.mod-active
+    ) {
+      --pane-focus-radius-top-start: var(--radius-m);
+      --pane-focus-radius-bottom-start: var(--radius-m);
+    }
+
+    &.mod-vertical:has(
+      > .workspace-tabs.mod-active:not(:nth-last-child(1 of .workspace-tabs, .workspace-split)),
+      > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) .workspace-tabs.mod-active
+    ),
+    &:has(
+      .workspace-split.mod-vertical > .workspace-tabs.mod-active:not(:nth-last-child(1 of .workspace-tabs, .workspace-split)),
+      .workspace-split.mod-vertical > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) .workspace-tabs.mod-active
+    ) {
+      --pane-focus-radius-top-end: var(--radius-m);
+      --pane-focus-radius-bottom-end: var(--radius-m);
+    }
+
+    &.mod-horizontal:has(
+      > .workspace-tabs.mod-active:not(:nth-child(1 of .workspace-tabs, .workspace-split)),
+      > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) .workspace-tabs.mod-active
+    ),
+    &:has(
+      .workspace-split.mod-horizontal > .workspace-tabs.mod-active:not(:nth-child(1 of .workspace-tabs, .workspace-split)),
+      .workspace-split.mod-horizontal > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) .workspace-tabs.mod-active
+    ) {
+      --pane-focus-radius-top-start: var(--radius-m);
+      --pane-focus-radius-top-end: var(--radius-m);
+    }
+
+    &.mod-horizontal:has(
+      > .workspace-tabs.mod-active:not(:nth-last-child(1 of .workspace-tabs, .workspace-split)),
+      > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) .workspace-tabs.mod-active
+    ),
+    &:has(
+      .workspace-split.mod-horizontal > .workspace-tabs.mod-active:not(:nth-last-child(1 of .workspace-tabs, .workspace-split)),
+      .workspace-split.mod-horizontal > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) .workspace-tabs.mod-active
+    ) {
+      --pane-focus-radius-bottom-start: var(--radius-m);
+      --pane-focus-radius-bottom-end: var(--radius-m);
+    }
+
+    &:has(.workspace-tabs.mod-active):has(:is(.workspace-tabs, .workspace-split) ~ :is(.workspace-tabs, .workspace-split))::after {
+      content: '';
+      position: absolute;
+      position-anchor: --pane-focus;
+      --pane-focus-spread: calc(var(--pane-focus-stroke) / 2);
+      inset:
+        calc(anchor(top) - var(--pane-focus-spread))
+        calc(anchor(right) - var(--pane-focus-spread))
+        calc(anchor(bottom) - var(--pane-focus-spread))
+        calc(anchor(left) - var(--pane-focus-spread));
+      z-index: 1;
+      border: var(--pane-focus-stroke) solid var(--pane-focus-color);
+      border-start-start-radius: calc(var(--pane-focus-radius-top-start) + var(--pane-focus-spread));
+      border-start-end-radius: calc(var(--pane-focus-radius-top-end) + var(--pane-focus-spread));
+      border-end-start-radius: calc(var(--pane-focus-radius-bottom-start) + var(--pane-focus-spread));
+      border-end-end-radius: calc(var(--pane-focus-radius-bottom-end) + var(--pane-focus-spread));
+      corner-shape: squircle;
+      pointer-events: none;
+      transition-property: inset, border-radius, opacity;
+      transition-duration: var(--pane-focus-dur);
+      transition-timing-function: var(--pane-focus-ease);
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: opacity;
+      }
+    }
+  }
+
+  &:not(.is-focused) .workspace-split.mod-root::after {
+    opacity: var(--pane-focus-blur-opacity);
+  }
+}

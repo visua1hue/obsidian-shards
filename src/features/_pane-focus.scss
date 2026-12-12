@@ -1,0 +1,33 @@
+/* LAYOUT :: Pane Focus */
+
+body:not(.is-mobile) {
+  --pane-dim-color: var(--background-primary);
+  --pane-dim-strength: 0.35;
+  --pane-dim-enter: 100ms;
+  --pane-dim-exit: 60ms;
+
+  .workspace-split.mod-root .workspace-tabs {
+    > .workspace-tab-container {
+      isolation: isolate;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: var(--header-height) 0 0;
+      z-index: 1;
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+      corner-shape: inherit;
+      background-color: var(--pane-dim-color);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--pane-dim-exit) var(--motion-ease-out);
+    }
+  }
+
+  .workspace-split.mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-active)::after {
+    opacity: var(--pane-dim-strength);
+    transition-duration: var(--pane-dim-enter);
+  }
+}

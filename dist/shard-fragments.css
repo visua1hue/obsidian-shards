@@ -1081,6 +1081,7 @@ body {
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked).mod-active .workspace-tab-header.is-active {
   --dynamic-tab-ink: var(--color-accent);
+  --dynamic-tab-label: var(--color-accent);
   --dynamic-tab-close: var(--color-accent);
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) {
@@ -1118,7 +1119,7 @@ body {
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
   --dynamic-tab-active: 1;
   --dynamic-tab-ink: var(--text-faint);
-  --dynamic-tab-label: var(--color-accent);
+  --dynamic-tab-label: var(--text-normal);
   box-shadow: var(--dynamic-tab-active-shadow);
   opacity: 1;
   transition: opacity var(--motion-dur-quick) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), box-shadow var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
@@ -1223,6 +1224,11 @@ body {
   .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
     --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
   }
+}
+
+.workspace .workspace-split.mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-stacked, .mod-active) {
+  --tab-background-active: transparent;
+  --dynamic-tab-active-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
 }
 
 @keyframes tabTitleFade {
@@ -2038,6 +2044,34 @@ body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-ha
 }
 body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-handle {
   inset-inline-start: calc(-1 * var(--size-4-1));
+}
+
+/* LAYOUT :: Pane Focus */
+body:not(.is-mobile) {
+  --pane-dim-color: var(--background-primary);
+  --pane-dim-strength: 0.35;
+  --pane-dim-enter: 100ms;
+  --pane-dim-exit: 60ms;
+}
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
+  isolation: isolate;
+}
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs::after {
+  content: "";
+  position: absolute;
+  inset: var(--header-height) 0 0;
+  z-index: 1;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  corner-shape: inherit;
+  background-color: var(--pane-dim-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--pane-dim-exit) var(--motion-ease-out);
+}
+body:not(.is-mobile) .workspace-split.mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-active)::after {
+  opacity: var(--pane-dim-strength);
+  transition-duration: var(--pane-dim-enter);
 }
 
 /*
