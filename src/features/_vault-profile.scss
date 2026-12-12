@@ -44,7 +44,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
   .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon {
     --icon-size: var(--icon-s);
     height: 100%;
-    padding: 0 var(--size-2-3) 0 0;
+    padding: 0 calc(var(--size-2-3) + (var(--icon-s) - var(--icon-xs)) / 2 + var(--icon-xs) * 6 / 24 - var(--icon-s) * 2 / 24) 0 0;
     border-radius: 0;
     background-color: transparent;
   }
