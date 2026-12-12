@@ -46,6 +46,7 @@ body {
   --nav-item-background-active: var(--nav-active-bg);
   --nav-item-background-hover: var(--nav-hover-bg);
   --nav-row-padding-y: 4px;
+  --nav-row-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
   --nav-row-gap: 1px;
   --nav-row-inset: 15px;
   --nav-row-radius: var(--ext-radius-m);
