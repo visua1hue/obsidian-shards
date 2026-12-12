@@ -1,0 +1,86 @@
+/* LAYOUT :: Panes */
+
+body:not(.is-mobile) {
+  --sidedock-motion-duration: 140ms;
+  --sidedock-motion-ease: cubic-bezier(0, 0.55, 0.45, 1);
+
+  .app-container,
+  .workspace {
+    background-color: var(--workspace-background);
+  }
+
+  .workspace {
+    padding: var(--size-4-1);
+  }
+
+  .workspace-split:is(.mod-root, .mod-root *) {
+    gap: var(--size-4-1);
+    background-color: transparent;
+
+    > :not(:last-child) {
+      overflow: visible;
+    }
+  }
+
+  .workspace-split.mod-sidedock {
+    z-index: 2;
+    clip-path: inset(calc(-1 * var(--size-4-4)));
+    transition:
+      margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease),
+      clip-path var(--motion-dur-base) var(--motion-ease-smooth);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+    margin-inline-end: var(--size-4-1);
+
+    &[style*='overflow: hidden'] {
+      @starting-style {
+        clip-path: inset(0 100% 0 0);
+        margin-inline-end: 0;
+      }
+    }
+  }
+
+  .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
+    margin-inline-start: var(--size-4-1);
+
+    &[style*='overflow: hidden'] {
+      @starting-style {
+        clip-path: inset(0 0 0 100%);
+        margin-inline-start: 0;
+      }
+    }
+  }
+}
+
+body.mod-macos:not(.is-mobile, .is-popout-modal) {
+  --traffic-lights-offset-x: var(--size-4-10);
+  --traffic-lights-offset-y: var(--size-4-10);
+  --dynamic-tab-radius: var(--clickable-icon-radius);
+}
+
+body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace {
+  .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+    padding-right: var(--size-4-2);
+  }
+}
+
+.mod-left-split .workspace-tabs.mod-top-left-space {
+  .workspace-tab-header-container::after {
+    content: '';
+    order: -1;
+    flex-grow: 1;
+  }
+
+  .workspace-tab-header-spacer {
+    flex-grow: 2;
+  }
+}
+
+.is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-inline: var(--frame-left-space) var(--size-4-2);
+}

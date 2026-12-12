@@ -33,7 +33,7 @@ body {
   --modal-dim-opacity: 0.85;
   --modal-dur-enter: var(--motion-dur-quick);
   --modal-dur-exit: calc(var(--motion-dur-quick) * 0.5);
-  --header-height: var(--size-4-8, 32px);
+  --header-height: calc(var(--size-4-6) + var(--size-4-1));
   --header-fade-height: calc(var(--header-height) + 16px);
   --tab-height: var(--panel-action-size);
   --tab-outline-width: var(--divider-width);
@@ -98,7 +98,7 @@ body:is(.theme-dark) {
   --h1-color: var(--bold-color);
   --h2-color: var(--bold-color);
   --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
-  --sidedock-edge-highlight: var(--color-base-00);
+  --pane-frame-color: var(--color-base-00);
   --workspace-background: var(--color-base-20);
   --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
   --callout-blank-color: oklch(0.716 0.13 268.406);
@@ -139,7 +139,7 @@ body:is(.theme-light) {
   --h1-color: var(--bold-color);
   --h2-color: var(--bold-color);
   --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
-  --sidedock-edge-highlight: var(--color-base-00);
+  --pane-frame-color: var(--color-base-00);
   --workspace-background: var(--color-base-25);
   --modal-border-color: var(--workspace-background);
   --callout-blank-color: oklch(0.716 0.13 268.406);

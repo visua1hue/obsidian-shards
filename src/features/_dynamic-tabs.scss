@@ -362,63 +362,6 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
   }
 }
 
-.mod-left-split,
-.mod-right-split {
-  --tab-radius: var(--panel-action-radius);
-  --tab-radius-active: var(--panel-action-radius);
-
-  .workspace-tab-header {
-    width: var(--panel-action-width);
-    height: var(--panel-action-size);
-  }
-
-  .workspace-tab-header-inner {
-    flex-grow: 1;
-    justify-content: center;
-  }
-
-  .workspace-tab-header-container {
-    .workspace-tab-header {
-      padding: var(--panel-action-inset);
-      border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
-      background-clip: content-box;
-
-      &.has-active-menu,
-      &.is-active {
-        &,
-        &:hover {
-          background-color: var(--nav-item-background-active);
-          transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-        }
-      }
-
-      &:not(.is-active) .workspace-tab-header-inner {
-        transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        &:not(.is-active):hover .workspace-tab-header-inner {
-          background-color: var(--nav-hover-bg);
-        }
-      }
-    }
-
-    /* spacing for every sidebar tab bar, collapsible or not */
-    .workspace-tab-header-container-inner {
-      align-items: center;
-      padding-block: 0;
-      margin: 0 !important;
-      gap: 3px;
-    }
-  }
-}
-
-.mod-left-split {
-  .workspace-tabs.mod-top .workspace-tab-header-container {
-    border-bottom: unset;
-  }
-}
-
 .workspace-tab-header-tab-list,
 .workspace-tab-header-new-tab {
   padding-block: 0;

@@ -10,10 +10,10 @@
 @use '../features/dynamic-tabs';
 @use '../features/panel-actions';
 @use '../features/file-explorer';
-@use '../features/sidebar-panels';
 @use '../features/vault-profile';
-@use '../features/sidebar-edge';
-@use '../features/floating-panels';
+@use '../features/pane-layout';
+@use '../features/pane-frame';
+@use '../features/pane-resize';
 @use '../features/custom-svg';
 @use '../features/outline';
 @use '../features/unique-checkbox';
