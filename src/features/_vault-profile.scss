@@ -18,7 +18,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
   .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
     height: var(--nav-row-height);
     background-color: var(--nav-hover-bg);
-    transition: background-color var(--motion-dur-base) var(--motion-ease-out);
+    transition: var(--nav-row-transition);
   }
 
   .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
@@ -92,6 +92,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
     .workspace-drawer-vault-name {
       color: var(--nav-item-color-hover);
       opacity: 1;
+      transition: var(--nav-row-transition-in);
     }
 
     :is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon) {
@@ -115,6 +116,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
   .workspace-sidedock-vault-profile:has(> .workspace-drawer-vault-actions:hover) {
     .workspace-drawer-vault-name {
       color: var(--nav-item-color);
+      transition: var(--nav-row-transition);
     }
 
     :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-icon) {
@@ -124,6 +126,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
     .workspace-drawer-vault-actions .clickable-icon {
       --vault-reveal-stagger: 0s;
       opacity: 1;
+      transition: var(--nav-row-transition-in);
     }
   }
 

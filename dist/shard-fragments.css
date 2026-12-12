@@ -1242,6 +1242,7 @@ body {
   .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-close-button {
     opacity: 1;
     pointer-events: auto;
+    transition: var(--nav-row-transition-in), scale var(--motion-dur-base) var(--motion-ease-spring);
   }
   .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
     --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
@@ -1322,7 +1323,7 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
 }
 
 .workspace-tab-header-inner-close-button {
-  transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1345,14 +1346,19 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
   height: var(--nav-row-height);
   padding: 0;
   border-radius: var(--nav-row-radius);
-  opacity: 0.5;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
+  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
+  transition: var(--nav-row-transition);
+}
+.workspace-tab-header-tab-list .clickable-icon svg.svg-icon,
+.workspace-tab-header-new-tab .clickable-icon svg.svg-icon {
+  --icon-opacity: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   .workspace-tab-header-tab-list .clickable-icon:hover,
   .workspace-tab-header-new-tab .clickable-icon:hover {
     opacity: 1;
     background-color: var(--nav-hover-bg);
+    transition: var(--nav-row-transition-in);
   }
 }
 
@@ -1360,11 +1366,16 @@ body:not(.is-mobile) {
   /* Close button — press punch folded into its own bg-color transition */
 }
 body:not(.is-mobile) .workspace-tab-header-inner-close-button {
-  transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), opacity var(--motion-dur-base) var(--motion-ease-out), scale var(--motion-dur-base) var(--motion-ease-spring);
+  transition: var(--nav-row-transition), scale var(--motion-dur-base) var(--motion-ease-spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  body:not(.is-mobile) .workspace-tab-header-inner-close-button:hover {
+    transition: var(--nav-row-transition-in), scale var(--motion-dur-base) var(--motion-ease-spring);
+  }
 }
 body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
   scale: 0.92;
-  transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), opacity var(--motion-dur-base) var(--motion-ease-out), scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
+  transition: var(--nav-row-transition-in), scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1393,11 +1404,12 @@ body {
   margin: 0;
 }
 .sidebar-toggle-button .clickable-icon {
+  --icon-opacity: 1;
   width: var(--nav-row-height);
   height: var(--nav-row-height);
   padding: 0;
   border-radius: var(--nav-row-radius);
-  transition: background-color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 .sidebar-toggle-button .sidebar-toggle-icon-outer {
   x: 2px;
@@ -1414,7 +1426,7 @@ body {
 }
 
 .sidebar-toggle-icon-inner {
-  transition: width var(--motion-dur-base) var(--motion-ease-out);
+  transition: width var(--motion-dur-base) var(--motion-ease-smooth);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1507,7 +1519,7 @@ body:not(.is-mobile) .sidebar-toggle-button .clickable-icon:active svg.svg-icon 
   inset-block: calc(50% - var(--nav-row-height) / 2);
   border-radius: var(--nav-row-radius);
   background-color: var(--nav-hover-bg);
-  transition: background-color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 .mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner:has(.has-active-menu)::before,
 .mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner:has(.has-active-menu)::before {
@@ -1575,33 +1587,40 @@ body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):no
   }
 }
 :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header {
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
+}
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  --icon-opacity: 1;
+}
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-icon {
+  transition: var(--nav-row-transition);
 }
 :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:not(.is-active) {
-  opacity: var(--nav-row-dim-opacity);
+  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
   box-shadow: none;
 }
 
-.workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left {
-  opacity: 0.5;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
-}
-
+.workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left,
 .sidebar-toggle-button.mod-right {
-  opacity: 0.5;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .mod-left-split .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
   .mod-right-split .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
-  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left:hover,
-  .sidebar-toggle-button.mod-right:hover {
+  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left:has(.clickable-icon:hover),
+  .sidebar-toggle-button.mod-right:has(.clickable-icon:hover) {
     opacity: 1;
+    transition: var(--nav-row-transition-in);
   }
-  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left:hover .clickable-icon,
-  .sidebar-toggle-button.mod-right:hover .clickable-icon {
+  :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner-icon {
+    transition: var(--nav-row-transition-in);
+  }
+  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left .clickable-icon:hover,
+  .sidebar-toggle-button.mod-right .clickable-icon:hover {
     background-color: var(--nav-hover-bg);
+    transition: var(--nav-row-transition-in);
   }
 }
 /* FEXP :: Adjustments */
@@ -1721,7 +1740,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
   height: var(--nav-row-height);
   background-color: var(--nav-hover-bg);
-  transition: background-color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
   flex-grow: 0;
@@ -1782,6 +1801,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) .workspace-drawer-vault-name {
   color: var(--nav-item-color-hover);
   opacity: 1;
+  transition: var(--nav-row-transition-in);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) :is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon) {
   --vault-reveal-stagger: 0s;
@@ -1797,6 +1817,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-name {
   color: var(--nav-item-color);
+  transition: var(--nav-row-transition);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .workspace-drawer-vault-actions:hover) :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-icon) {
   opacity: var(--nav-row-dim-opacity);
@@ -1804,6 +1825,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-actions .clickable-icon {
   --vault-reveal-stagger: 0s;
   opacity: 1;
+  transition: var(--nav-row-transition-in);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .has-active-menu) :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
   background-color: var(--nav-item-background-active);
