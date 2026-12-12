@@ -10,18 +10,19 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
   $hidden: ':is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon)';
 
   #{$profile} {
+    --vault-row-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
     align-items: center;
-    height: var(--header-height);
+    height: calc(var(--vault-row-height) + 2 * var(--size-2-1));
     flex: 0 0 auto;
     gap: 0;
     justify-content: center;
-    padding: var(--size-2-2);
+    padding: 0 var(--size-2-2);
     border-top: unset;
     order: 1;
   }
 
   #{$profile} #{$halves} {
-    height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
+    height: var(--vault-row-height);
     background-color: transparent;
     transition: background-color var(--motion-dur-base) var(--motion-ease-out);
   }

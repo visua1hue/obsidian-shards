@@ -1559,6 +1559,7 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
 
 .tree-item-self.is-active {
   opacity: 1;
+  --vault-row-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
   transition: var(--nav-row-transition);
 }
 
@@ -1621,16 +1622,16 @@ body.is-mobile .workspace-drawer-vault-actions .clickable-icon:has(> .svg-icon.h
 
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
   align-items: center;
-  height: var(--header-height);
+  height: calc(var(--vault-row-height) + 2 * var(--size-2-1));
   flex: 0 0 auto;
   gap: 0;
   justify-content: center;
-  padding: var(--size-2-2);
+  padding: 0 var(--size-2-2);
   border-top: unset;
   order: 1;
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
-  height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
+  height: var(--vault-row-height);
   background-color: transparent;
   transition: background-color var(--motion-dur-base) var(--motion-ease-out);
 }
