@@ -31,7 +31,7 @@ body {
   --modal-dim-opacity: 0.85;
   --modal-dur-enter: var(--motion-dur-quick);
   --modal-dur-exit: calc(var(--motion-dur-quick) * 0.5);
-  --header-height: calc(var(--size-4-6) + var(--size-4-1));
+  --header-height: var(--size-4-9);
   --header-fade-height: calc(var(--header-height) + 16px);
   --tab-height: var(--panel-action-size);
   --tab-outline-width: var(--divider-width);
@@ -1686,7 +1686,7 @@ body.is-mobile .workspace-drawer-vault-actions .clickable-icon:has(> .svg-icon.h
 
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
   align-items: center;
-  height: calc(var(--nav-row-height) + 2 * var(--size-2-1));
+  height: var(--header-height);
   flex: 0 0 auto;
   gap: 0;
   justify-content: center;
