@@ -2614,28 +2614,39 @@ strong,
 }
 
 .markdown-source-view.mod-cm6 .code-block-flair {
+  --code-copy-frame: calc(var(--size-4-2) + var(--size-2-1));
+  --code-copy-stroke: 1.5px;
+  --code-copy-size: var(--size-4-5);
+  --code-copy-gap: var(--size-2-3);
+  --code-copy-inset: calc((100% - var(--code-copy-frame)) / 2);
   position: absolute;
-  right: 6px;
-  top: 6px;
+  right: var(--code-copy-gap);
+  top: var(--code-copy-gap);
   z-index: 1;
-  display: inline-block;
-  padding: var(--size-2-1) var(--size-2-3);
+  display: block;
+  width: var(--code-copy-size);
+  height: var(--code-copy-size);
+  padding: 0;
   border-radius: 5px;
-  font-family: var(--font-interface);
-  font-size: 0;
-  color: var(--text-faint);
+  overflow: hidden;
+  white-space: nowrap;
+  text-indent: 100%;
+  color: var(--code-line-number);
   cursor: var(--cursor);
   transition: color var(--motion-dur-base) var(--motion-ease-out);
 }
 .markdown-source-view.mod-cm6 .code-block-flair:hover {
-  color: var(--text-muted);
+  color: var(--code-line-number-active);
 }
 .markdown-source-view.mod-cm6 .code-block-flair svg {
   display: none;
 }
 .markdown-source-view.mod-cm6 .code-block-flair:after {
-  content: attr(aria-label);
-  font-size: 11px;
+  content: "";
+  position: absolute;
+  inset: var(--code-copy-inset);
+  border: var(--code-copy-stroke) solid currentColor;
+  mask-image: conic-gradient(black 0 25%, transparent 0 50%, black 0 75%, transparent 0);
 }
 
 .HyperMD-codeblock-begin {
