@@ -1686,13 +1686,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon) svg.svg-icon {
   transform: scale(0.9);
-  transition: scale var(--motion-dur-base) var(--motion-ease-spring), transform var(--nav-section-dur-base) var(--motion-ease-smooth) var(--vault-exit-stagger, 0s);
-}
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher-icon svg.svg-icon {
-  transform-origin: right center;
-}
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon svg.svg-icon {
-  transform-origin: left center;
+  transition: scale var(--motion-dur-base) var(--motion-ease-smooth), transform var(--nav-section-dur-base) var(--motion-ease-smooth) var(--vault-exit-stagger, 0s);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
   background-color: var(--nav-hover-bg);
@@ -1711,7 +1705,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) :is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon) svg.svg-icon {
   transform: scale(1);
-  transition: scale var(--motion-dur-base) var(--motion-ease-spring), transform var(--motion-dur-base) var(--motion-ease-smooth) var(--vault-reveal-stagger);
+  transition: scale var(--motion-dur-base) var(--motion-ease-smooth), transform var(--motion-dur-base) var(--motion-ease-smooth) var(--vault-reveal-stagger);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-name {
   color: var(--nav-item-color);
