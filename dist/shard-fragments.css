@@ -842,7 +842,7 @@ body:not(.is-mobile) .prompt .suggestion-item {
 
 .suggestion-item.is-selected {
   color: var(--text-normal);
-  background-color: hsl(from var(--divider-color) h s l/0.5);
+  background-color: var(--nav-active-bg);
 }
 
 .suggestion-item,
