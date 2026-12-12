@@ -171,7 +171,8 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
   display: none;
 }
 
-.mod-sidedock .workspace-leaf-content > :is(.nav-header, .view-content > .nav-header) {
+.mod-sidedock .workspace-leaf-content > .nav-header,
+.mod-sidedock .workspace-leaf-content > .view-content > .nav-header {
   display: none;
 }
 
@@ -1005,7 +1006,8 @@ body:not(.is-mobile) .prompt .suggestion-item {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mod-root .empty-state-title::after {
+  .mod-root .empty-state-title::after,
+  .mod-root .empty-state-title:hover::after {
     --empty-glyph-size-offset: 0;
     --empty-glyph-squash: 0;
     --empty-glyph-blur: 0px;
@@ -2177,18 +2179,7 @@ body:not(.is-mobile) .workspace-split.mod-root:has(.workspace-tabs.mod-active) .
 
 .workspace-leaf-content[data-type=outline] .view-content {
   padding: var(--size-4-4) calc(var(--size-2-2) + 2px) var(--outline-fade-height) var(--size-2-2);
-}
-
-.workspace-leaf-content[data-type=outline]::after {
-  content: "";
-  position: absolute;
-  inset-inline: var(--pane-frame-width, 0px);
-  inset-block-end: 0;
-  height: var(--outline-fade-height);
-  background-color: var(--sidedock-background);
-  mask-image: linear-gradient(black, black), var(--outline-fade-mask);
-  mask-composite: exclude;
-  pointer-events: none;
+  mask-image: var(--outline-fade-mask);
 }
 
 .outline .tree-item.is-collapsed > .tree-item-self.tree-item-self.tree-item-self {

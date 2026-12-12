@@ -21,18 +21,7 @@
 
 .workspace-leaf-content[data-type="outline"] .view-content {
   padding: var(--size-4-4) calc(var(--size-2-2) + 2px) var(--outline-fade-height) var(--size-2-2);
-}
-
-.workspace-leaf-content[data-type="outline"]::after {
-  content: '';
-  position: absolute;
-  inset-inline: var(--pane-frame-width, 0px);
-  inset-block-end: 0;
-  height: var(--outline-fade-height);
-  background-color: var(--sidedock-background);
-  mask-image: linear-gradient(black, black), var(--outline-fade-mask);
-  mask-composite: exclude;
-  pointer-events: none;
+  mask-image: var(--outline-fade-mask);
 }
 
 .outline

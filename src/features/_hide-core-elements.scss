@@ -15,6 +15,7 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
   display: none;
 }
 
-.mod-sidedock .workspace-leaf-content > :is(.nav-header, .view-content > .nav-header) {
+.mod-sidedock .workspace-leaf-content > .nav-header,
+.mod-sidedock .workspace-leaf-content > .view-content > .nav-header {
   display: none;
 }
