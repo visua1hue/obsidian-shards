@@ -78,7 +78,22 @@ body {
 }
 
 body:is(.theme-dark) {
+  /* Default Dark Palette */
+  --color-base-00: #1c1c1c;
+  --color-base-05: #212121;
+  --color-base-10: #232323;
+  --color-base-20: #282828;
+  --color-base-25: #2e2e2e;
+  --color-base-30: #333333;
+  --color-base-35: #3f3f3f;
+  --color-base-40: #555555;
+  --color-base-50: #666666;
   --background-base: var(--color-base-00);
+  --workspace-background: var(--color-base-20);
+  --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
+  --pane-frame-color: var(--color-base-00);
+  --surface-line: var(--workspace-background);
+  --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
   --color-accent: var(--interactive-accent);
   --interactive-accent: var(--accent-ext-shinyfocus);
   --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.075) c h);
@@ -94,11 +109,6 @@ body:is(.theme-dark) {
   --bold-color: color-mix(in srgb, var(--text-bold) var(--text-bold-mix), var(--background-base));
   --h1-color: var(--bold-color);
   --h2-color: var(--bold-color);
-  --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
-  --pane-frame-color: var(--color-base-00);
-  --workspace-background: var(--color-base-20);
-  --surface-line: var(--workspace-background);
-  --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
   --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
@@ -119,6 +129,11 @@ body:is(.theme-dark) {
 
 body:is(.theme-light) {
   --background-base: var(--color-base-00);
+  --workspace-background: var(--color-base-20);
+  --sidedock-background: var(--color-base-05);
+  --pane-frame-color: var(--color-base-00);
+  --surface-line: var(--color-base-25);
+  --modal-border-color: var(--surface-line);
   --color-accent: var(--interactive-accent);
   --interactive-accent: var(--accent-ext-shinyfocus);
   --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.075) c h);
@@ -134,11 +149,6 @@ body:is(.theme-light) {
   --bold-color: color-mix(in srgb, var(--text-bold) var(--text-bold-mix), var(--background-base));
   --h1-color: var(--bold-color);
   --h2-color: var(--bold-color);
-  --sidedock-background: var(--color-base-05);
-  --pane-frame-color: var(--color-base-00);
-  --workspace-background: var(--color-base-20);
-  --surface-line: var(--color-base-25);
-  --modal-border-color: var(--surface-line);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
   --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
