@@ -2713,10 +2713,11 @@ strong,
   text-indent: 100%;
   color: var(--code-line-number);
   cursor: var(--cursor);
-  transition: color var(--motion-dur-base) var(--motion-ease-out);
+  transition: color var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
 }
 .markdown-source-view.mod-cm6 .code-block-flair:hover {
   color: var(--code-line-number-active);
+  background-color: var(--nav-hover-bg);
 }
 .markdown-source-view.mod-cm6 .code-block-flair svg {
   display: none;
