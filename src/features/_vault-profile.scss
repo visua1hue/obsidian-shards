@@ -87,7 +87,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
     transform: scale(0.9);
     transition:
       scale var(--motion-dur-base) var(--motion-ease-spring),
-      rotate var(--motion-dur-base) var(--motion-ease-smooth),
       transform var(--nav-section-dur-base) var(--motion-ease-smooth) var(--vault-exit-stagger, 0s);
   }
 
@@ -123,7 +122,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
       transform: scale(1);
       transition:
         scale var(--motion-dur-base) var(--motion-ease-spring),
-        rotate var(--motion-dur-base) var(--motion-ease-smooth),
         transform var(--motion-dur-base) var(--motion-ease-smooth) var(--vault-reveal-stagger);
     }
   }
@@ -151,14 +149,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
     scale: 0.92;
     transition:
       scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth),
-      transform var(--motion-dur-base) var(--motion-ease-out);
-  }
-
-  #{$profile} .workspace-drawer-vault-actions .clickable-icon:active svg.svg-icon {
-    rotate: 30deg;
-    transition:
-      scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth),
-      rotate var(--motion-dur-base) var(--motion-ease-smooth),
       transform var(--motion-dur-base) var(--motion-ease-out);
   }
 }
