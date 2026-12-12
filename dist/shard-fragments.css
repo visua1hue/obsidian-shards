@@ -51,14 +51,16 @@ body {
   --nav-row-radius: var(--ext-radius-m);
   --nav-weight-strong: 450;
   --nav-row-dim-opacity: 0.5;
+  --nav-row-dur-out: calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3);
+  --nav-row-dur-in: calc(var(--motion-dur-quick) * 1.25);
   --nav-row-transition:
-    color calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3) var(--motion-ease-standard),
-    opacity calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3) var(--motion-ease-standard),
-    background-color calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3) var(--motion-ease-standard);
+    color var(--nav-row-dur-out) var(--motion-ease-standard),
+    opacity var(--nav-row-dur-out) var(--motion-ease-standard),
+    background-color var(--nav-row-dur-out) var(--motion-ease-standard);
   --nav-row-transition-in:
-    color calc(var(--motion-dur-quick) * 1.25) var(--motion-ease-standard),
-    opacity calc(var(--motion-dur-quick) * 1.25) var(--motion-ease-standard),
-    background-color calc(var(--motion-dur-quick) * 1.25) var(--motion-ease-standard);
+    color var(--nav-row-dur-in) var(--motion-ease-standard),
+    opacity var(--nav-row-dur-in) var(--motion-ease-standard),
+    background-color var(--nav-row-dur-in) var(--motion-ease-standard);
   --code-radius: var(--radius-m);
   --code-gutter-gap: 1.5ch;
   --code-gutter-width: calc(var(--size-4-2) + 2ch + var(--code-gutter-gap));
@@ -1744,6 +1746,14 @@ body.is-mobile .workspace-drawer-vault-actions .clickable-icon:has(> .svg-icon.h
 }
 
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+  --vault-action-pad: calc(var(--size-2-3) + (var(--icon-s) - var(--icon-xs)) / 2 + var(--icon-xs) * 6 / 24 - var(--icon-s) * 2 / 24);
+  --vault-rest-pad: var(--size-4-3);
+  --vault-clip-start: calc(var(--size-2-3) * 2 + var(--icon-s) - var(--vault-rest-pad));
+  --vault-clip-end: calc(var(--size-2-3) + var(--icon-s) + var(--vault-action-pad) - var(--vault-rest-pad));
+  --vault-reveal-stagger: calc(var(--motion-dur-quick) / 3);
+  position: relative;
+  isolation: isolate;
+  anchor-scope: --vault-switcher, --vault-actions;
   align-items: center;
   height: var(--header-height);
   flex: 0 0 auto;
@@ -1753,24 +1763,39 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
   border-top: unset;
   order: 1;
 }
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: anchor(--vault-switcher top);
+  bottom: anchor(--vault-switcher bottom);
+  left: anchor(--vault-switcher left);
+  right: anchor(--vault-actions right);
+  background-color: var(--nav-hover-bg);
+  clip-path: inset(0 var(--vault-clip-end) 0 var(--vault-clip-start) round var(--nav-row-radius));
+  transition: clip-path var(--nav-row-dur-out) var(--motion-ease-standard), background-color var(--nav-row-dur-out) var(--motion-ease-standard);
+  pointer-events: none;
+}
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
   height: var(--nav-row-height);
-  background-color: var(--nav-hover-bg);
-  transition: var(--nav-row-transition);
+  background-color: transparent;
+}
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover {
+  background-color: transparent;
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  anchor-name: --vault-switcher;
   flex-grow: 0;
   min-width: 0;
   color: unset;
   gap: var(--size-2-3);
   padding-block: 0;
   padding-inline: var(--size-2-3);
-  border-radius: var(--nav-row-radius) 0 0 var(--nav-row-radius);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions {
+  anchor-name: --vault-actions;
   display: flex;
   align-items: center;
-  border-radius: 0 var(--nav-row-radius) var(--nav-row-radius) 0;
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-drawer-vault-actions .clickable-icon:has(> .svg-icon.help) {
   display: none;
@@ -1778,13 +1803,12 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-drawer-vault-act
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon {
   --icon-size: var(--icon-s);
   height: 100%;
-  padding: 0 calc(var(--size-2-3) + (var(--icon-s) - var(--icon-xs)) / 2 + var(--icon-xs) * 6 / 24 - var(--icon-s) * 2 / 24) 0 0;
+  padding: 0 var(--vault-action-pad) 0 0;
   border-radius: 0;
   background-color: transparent;
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher-icon {
   --icon-size: var(--icon-xs);
-  --vault-exit-stagger: calc(var(--motion-dur-quick) / 3);
   flex-shrink: 0;
   justify-content: center;
   width: var(--icon-s);
@@ -1805,14 +1829,14 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon) {
   opacity: 0;
-  transition: opacity var(--nav-section-dur-base) var(--motion-ease-smooth) var(--vault-exit-stagger, 0s);
+  transition: opacity var(--nav-row-dur-in) var(--motion-ease-standard);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon) svg.svg-icon {
-  transform: scale(0.9);
-  transition: scale var(--motion-dur-base) var(--motion-ease-smooth), transform var(--nav-section-dur-base) var(--motion-ease-smooth) var(--vault-exit-stagger, 0s);
+  transition: scale var(--motion-dur-base) var(--motion-ease-smooth);
 }
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
-  background-color: var(--nav-hover-bg);
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu))::before {
+  clip-path: inset(0 round var(--nav-row-radius));
+  transition: clip-path var(--motion-dur-base) var(--motion-ease-out), background-color var(--nav-row-dur-in) var(--motion-ease-standard);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) .workspace-drawer-vault-name {
   color: var(--nav-item-color-hover);
@@ -1820,35 +1844,29 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
   transition: var(--nav-row-transition-in);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) :is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon) {
-  --vault-reveal-stagger: 0s;
   opacity: var(--nav-row-dim-opacity);
-  transition: opacity var(--motion-dur-base) var(--motion-ease-smooth) var(--vault-reveal-stagger);
-}
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) .workspace-drawer-vault-actions .clickable-icon {
-  --vault-reveal-stagger: calc(var(--motion-dur-quick) / 3);
-}
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:is(:has(> :hover), :focus-within, :has(.has-active-menu)) :is(.workspace-drawer-vault-switcher-icon, .workspace-drawer-vault-actions .clickable-icon) svg.svg-icon {
-  transform: scale(1);
-  transition: scale var(--motion-dur-base) var(--motion-ease-smooth), transform var(--motion-dur-base) var(--motion-ease-smooth) var(--vault-reveal-stagger);
+  transition: opacity var(--nav-section-dur-base) var(--motion-ease-out) var(--vault-reveal-stagger);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-name {
   color: var(--nav-item-color);
+  opacity: var(--nav-row-dim-opacity);
   transition: var(--nav-row-transition);
 }
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .workspace-drawer-vault-actions:hover) :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-icon) {
-  opacity: var(--nav-row-dim-opacity);
-}
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-actions .clickable-icon {
-  --vault-reveal-stagger: 0s;
   opacity: 1;
   transition: var(--nav-row-transition-in);
 }
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .has-active-menu) :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile:has(> .has-active-menu)::before {
   background-color: var(--nav-item-background-active);
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions .clickable-icon):active svg.svg-icon {
   scale: 0.92;
-  transition: scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth), transform var(--motion-dur-base) var(--motion-ease-out);
+  transition: scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile::before {
+    transition: none !important;
+  }
 }
 
 @keyframes vault-name-overflow-fade {

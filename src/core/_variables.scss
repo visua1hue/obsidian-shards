@@ -53,14 +53,16 @@ body {
   --nav-row-radius: var(--ext-radius-m);
   --nav-weight-strong: 450;
   --nav-row-dim-opacity: 0.5;
+  --nav-row-dur-out: calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3);
+  --nav-row-dur-in: calc(var(--motion-dur-quick) * 1.25);
   --nav-row-transition:
-    color calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3) var(--motion-ease-standard),
-    opacity calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3) var(--motion-ease-standard),
-    background-color calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3) var(--motion-ease-standard);
+    color var(--nav-row-dur-out) var(--motion-ease-standard),
+    opacity var(--nav-row-dur-out) var(--motion-ease-standard),
+    background-color var(--nav-row-dur-out) var(--motion-ease-standard);
   --nav-row-transition-in:
-    color calc(var(--motion-dur-quick) * 1.25) var(--motion-ease-standard),
-    opacity calc(var(--motion-dur-quick) * 1.25) var(--motion-ease-standard),
-    background-color calc(var(--motion-dur-quick) * 1.25) var(--motion-ease-standard);
+    color var(--nav-row-dur-in) var(--motion-ease-standard),
+    opacity var(--nav-row-dur-in) var(--motion-ease-standard),
+    background-color var(--nav-row-dur-in) var(--motion-ease-standard);
   --code-radius: var(--radius-m);
   --code-gutter-gap: 1.5ch;
   --code-gutter-width: calc(var(--size-4-2) + 2ch + var(--code-gutter-gap));
