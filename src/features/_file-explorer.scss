@@ -65,6 +65,7 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
   body:not(.is-grabbing) .tree-item-self.is-clickable:not(.is-active):not(.nav-folder-title):hover {
     opacity: 1;
     background-color: var(--nav-hover-bg);
+    transition: var(--nav-row-transition-in);
   }
 
   body:not(.is-grabbing) .nav-folder-title:not(.is-active):hover {

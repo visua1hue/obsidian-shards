@@ -134,6 +134,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   .horizontal-tab-nav-item:not(.is-active):hover,
   .vertical-tab-nav-item:not(.is-active):hover {
     background-color: color-mix(in oklch, var(--background-modifier-hover) calc(var(--nav-hover-pct) * 1.5), transparent);
+    transition: var(--nav-row-transition-in);
   }
 }
 
