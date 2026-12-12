@@ -375,11 +375,10 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 
 .workspace-tab-header-tab-list .clickable-icon,
 .workspace-tab-header-new-tab .clickable-icon {
-  width: var(--panel-action-width);
-  height: var(--panel-action-size);
-  padding: var(--panel-action-inset);
-  border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
-  background-clip: content-box;
+  width: var(--nav-row-height);
+  height: var(--nav-row-height);
+  padding: 0;
+  border-radius: var(--nav-row-radius);
   opacity: 0.5;
   transition:
     opacity var(--motion-dur-base) var(--motion-ease-out),
