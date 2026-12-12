@@ -1,8 +1,6 @@
 /* SIDEDOCK :: Panel Actions */
 body {
   --panel-action-size: var(--size-4-6);
-  --panel-action-width: var(--panel-action-size);
-  --panel-action-inset: calc(var(--size-2-1) / 2);
   --panel-action-radius: var(--size-2-3);
 }
 
@@ -95,10 +93,12 @@ body:not(.is-mobile) {
 .mod-right-split {
   --tab-radius: var(--panel-action-radius);
   --tab-radius-active: var(--panel-action-radius);
+  --tab-background-hover: transparent;
+  --tab-inner-background-hover: transparent;
 
   .workspace-tab-header {
-    width: var(--panel-action-width);
-    height: var(--panel-action-size);
+    width: var(--nav-row-height);
+    height: var(--nav-row-height);
   }
 
   .workspace-tab-header-inner {
@@ -108,35 +108,40 @@ body:not(.is-mobile) {
 
   .workspace-tab-header-container {
     .workspace-tab-header {
-      padding: var(--panel-action-inset);
-      border-radius: calc(var(--panel-action-radius) + var(--panel-action-inset));
-      background-clip: content-box;
+      padding: 0;
 
-      &.has-active-menu,
-      &.is-active {
+      &.is-active,
+      &.has-active-menu {
         &,
         &:hover {
-          background-color: var(--nav-item-background-active);
-          transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-        }
-      }
-
-      &:not(.is-active) .workspace-tab-header-inner {
-        transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        &:not(.is-active):hover .workspace-tab-header-inner {
-          background-color: var(--nav-hover-bg);
+          background-color: transparent;
         }
       }
     }
 
     .workspace-tab-header-container-inner {
+      position: relative;
+      isolation: isolate;
       align-items: center;
       padding-block: 0;
+      padding-inline: calc(var(--size-2-3) + (var(--icon-s) - var(--icon-xs)) / 2 + var(--icon-xs) * 6 / 24 - var(--icon-s) * 2 / 24 - (var(--nav-row-height) - var(--icon-s)) / 2);
       margin: 0 !important;
-      gap: 3px;
+      gap: 0;
+
+      &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset-inline: 0;
+        inset-block: calc(50% - var(--nav-row-height) / 2);
+        border-radius: var(--nav-row-radius);
+        background-color: var(--nav-hover-bg);
+        transition: background-color var(--motion-dur-base) var(--motion-ease-out);
+      }
+
+      &:has(.has-active-menu)::before {
+        background-color: var(--nav-item-background-active);
+      }
     }
   }
 }
@@ -223,11 +228,13 @@ body:not(.show-sidebar-header-buttons) {
   }
 }
 
-.mod-left-split .workspace-tab-header-container .workspace-tab-header:not(.is-active),
-.mod-right-split .workspace-tab-header-container .workspace-tab-header:not(.is-active) {
-  opacity: 0.5;
-  box-shadow: none;
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header {
   transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+
+  &:not(.is-active) {
+    opacity: var(--nav-row-dim-opacity);
+    box-shadow: none;
+  }
 }
 
 .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left {
