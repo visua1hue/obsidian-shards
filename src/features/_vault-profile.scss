@@ -17,7 +17,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
 
   .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-vault-actions) {
     height: var(--nav-row-height);
-    background-color: transparent;
+    background-color: var(--nav-hover-bg);
     transition: background-color var(--motion-dur-base) var(--motion-ease-out);
   }
 
