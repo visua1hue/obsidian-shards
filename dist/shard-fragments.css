@@ -96,6 +96,7 @@ body:is(.theme-dark) {
   --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
   --pane-frame-color: var(--color-base-00);
   --workspace-background: var(--color-base-20);
+  --surface-line: var(--workspace-background);
   --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
@@ -132,10 +133,11 @@ body:is(.theme-light) {
   --bold-color: color-mix(in srgb, var(--text-bold) var(--text-bold-mix), var(--background-base));
   --h1-color: var(--bold-color);
   --h2-color: var(--bold-color);
-  --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
+  --sidedock-background: var(--color-base-05);
   --pane-frame-color: var(--color-base-00);
-  --workspace-background: var(--color-base-25);
-  --modal-border-color: var(--workspace-background);
+  --workspace-background: var(--color-base-20);
+  --surface-line: var(--color-base-25);
+  --modal-border-color: var(--surface-line);
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
   --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
@@ -380,7 +382,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 .setting-hotkey {
   background-color: var(--hotkey-background);
   padding: 2px 6px;
-  border: 1px solid var(--workspace-background);
+  border: 1px solid var(--surface-line);
   margin-inline-end: 4px;
 }
 
@@ -473,7 +475,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 
 .checkbox-container.is-enabled.is-enabled {
   background-color: var(--interactive-accent);
-  border-color: var(--workspace-background);
+  border-color: var(--surface-line);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -481,7 +483,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
     border-color: var(--interactive-accent);
   }
   .checkbox-container.is-enabled:hover {
-    box-shadow: 0 0 0 1px var(--workspace-background);
+    box-shadow: 0 0 0 1px var(--surface-line);
   }
 }
 .modal .checkbox-container.checkbox-container:active {
@@ -790,7 +792,7 @@ kbd {
   font-family: var(--hotkey-font);
   font-size: var(--hotkey-font-size);
   padding: 2px 6px;
-  border: 1px solid var(--workspace-background);
+  border: 1px solid var(--surface-line);
   border-radius: var(--hotkey-radius);
   corner-shape: var(--hotkey-corner-shape);
 }
