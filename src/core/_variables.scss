@@ -75,8 +75,6 @@ body {
   --input-shadow-focus: 0 0 6px 2px oklch(from var(--divider-color) l c h / 0.35);
   --input-transition: box-shadow var(--motion-dur-base) var(--motion-ease-out);
   --embed-block-shadow-hover: inset 0 0 0 1.5px var(--background-modifier-hover);
-  --checkbox-border-color: var(--text-muted);
-  --checkbox-radius: 25%;
   --link-color: var(--interactive-accent);
   --link-color-hover: var(--interactive-accent-hover);
   --link-external-color: var(--accent-ext-things-base);
