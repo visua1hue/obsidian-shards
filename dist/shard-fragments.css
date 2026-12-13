@@ -209,6 +209,976 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
   display: none;
 }
 
+/* LAYOUT :: Panes */
+body:not(.is-mobile) {
+  --sidedock-motion-duration: 140ms;
+  --sidedock-motion-ease: cubic-bezier(0, 0.55, 0.45, 1);
+}
+body:not(.is-mobile) .app-container,
+body:not(.is-mobile) .workspace {
+  background-color: var(--workspace-background);
+}
+body:not(.is-mobile) .workspace {
+  padding: var(--size-4-1);
+}
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) {
+  gap: var(--size-4-1);
+  background-color: transparent;
+}
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > :not(:last-child) {
+  overflow: visible;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock {
+  z-index: 2;
+  clip-path: inset(calc(-1 * var(--size-4-4)));
+  transition: margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease), clip-path var(--motion-dur-base) var(--motion-ease-smooth);
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-mobile) .workspace-split.mod-sidedock {
+    transition: none;
+  }
+}
+body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+  margin-inline-end: var(--size-4-1);
+}
+@starting-style {
+  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed)[style*="overflow: hidden"] {
+    clip-path: inset(0 100% 0 0);
+    margin-inline-end: 0;
+  }
+}
+body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
+  margin-inline-start: var(--size-4-1);
+}
+@starting-style {
+  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed)[style*="overflow: hidden"] {
+    clip-path: inset(0 0 0 100%);
+    margin-inline-start: 0;
+  }
+}
+
+body.mod-macos:not(.is-mobile, .is-popout-modal) {
+  --traffic-lights-offset-x: var(--size-4-10);
+  --traffic-lights-offset-y: var(--size-4-10);
+  --dynamic-tab-radius: var(--clickable-icon-radius);
+}
+
+body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  padding-right: var(--size-4-2);
+}
+
+.mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container::after {
+  content: "";
+  order: -1;
+  flex-grow: 1;
+}
+.mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-spacer {
+  flex-grow: 2;
+}
+
+.is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-inline: var(--frame-left-space) var(--size-4-2);
+}
+
+/* LAYOUT :: Pane Frame */
+.workspace-split:is(.mod-left-split, .mod-right-split) {
+  --background-secondary: var(--sidedock-background);
+  --tab-container-background: var(--sidedock-background);
+  --sidebar-tab-container-background: var(--sidedock-background);
+  --titlebar-background: var(--sidedock-background);
+}
+
+body:not(.is-mobile) {
+  --window-radius: 29px;
+  --panel-radius: max(0px, calc(var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1)));
+  --pane-frame-width: calc(round(3px * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
+  --pane-frame-ratio: tan(atan2(var(--pane-frame-width), var(--panel-radius)));
+}
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) {
+  --sidebar-tabs-divider-color: var(--workspace-background);
+  border-radius: var(--panel-radius);
+  corner-shape: squircle;
+  background-color: var(--pane-frame-color);
+}
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split)::before {
+  content: "";
+  position: absolute;
+  inset: var(--pane-frame-width);
+  z-index: -1;
+  border-radius: var(--panel-radius);
+  corner-shape: superellipse(calc(2.04 + (2.28 + 4.98 * var(--pane-frame-ratio)) * var(--pane-frame-ratio)));
+  background-color: var(--sidedock-background);
+  pointer-events: none;
+}
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) :is(.workspace-leaf, .workspace-sidedock-vault-profile) {
+  background-color: transparent;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tab-header-container {
+  background-color: transparent;
+}
+body:not(.is-mobile) .workspace-split.mod-root {
+  --pane-radius-top-start: var(--panel-radius);
+  --pane-radius-top-end: var(--panel-radius);
+  --pane-radius-bottom-start: var(--panel-radius);
+  --pane-radius-bottom-end: var(--panel-radius);
+}
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs {
+  border-start-start-radius: var(--pane-radius-top-start);
+  border-start-end-radius: var(--pane-radius-top-end);
+  border-end-start-radius: var(--pane-radius-bottom-start);
+  border-end-end-radius: var(--pane-radius-bottom-end);
+  corner-shape: squircle;
+  background-color: var(--background-primary);
+  overflow: visible;
+}
+body:not(.is-mobile) .workspace-split.mod-root .view-content {
+  border-end-start-radius: var(--pane-radius-bottom-start);
+  border-end-end-radius: var(--pane-radius-bottom-end);
+  corner-shape: squircle;
+}
+body:not(.is-mobile) .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) {
+  --pane-radius-top-start: var(--radius-m);
+  --pane-radius-bottom-start: var(--radius-m);
+}
+body:not(.is-mobile) .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) {
+  --pane-radius-top-end: var(--radius-m);
+  --pane-radius-bottom-end: var(--radius-m);
+}
+body:not(.is-mobile) .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) {
+  --pane-radius-top-start: var(--radius-m);
+  --pane-radius-top-end: var(--radius-m);
+}
+body:not(.is-mobile) .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) {
+  --pane-radius-bottom-start: var(--radius-m);
+  --pane-radius-bottom-end: var(--radius-m);
+}
+body:not(.is-mobile) .workspace .workspace-split.mod-root .workspace-tabs :is(.workspace-tab-header-container, .workspace-leaf, .view-content) {
+  background-color: transparent;
+}
+
+/* LAYOUT :: Pane Resize */
+body:not(.is-mobile) .workspace-leaf-resize-handle {
+  border-color: transparent;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
+  --knob-dot: color-mix(in srgb, var(--background-primary) 55%, transparent);
+  border-width: 0;
+  background-color: transparent;
+  overflow: visible;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::after,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle::before,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity var(--nav-section-dur-content-exit) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::before,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle::before {
+  width: var(--knob-width);
+  height: var(--knob-height);
+  border-radius: var(--input-radius);
+  corner-shape: var(--corner-shape);
+  background-color: var(--background-modifier-border);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::after,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle::after {
+  width: calc(var(--size-2-1) * 1.5);
+  height: calc(var(--size-2-1) * 1.5);
+  border-radius: 50%;
+  background-color: var(--knob-dot);
+  box-shadow: calc(-1 * var(--knob-dot-x)) calc(-1 * var(--knob-dot-y)) var(--knob-dot), var(--knob-dot-x) var(--knob-dot-y) var(--knob-dot);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:is(:hover, .is-active)::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:is(:hover, .is-active)::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:is(:hover, .is-active)::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:is(:hover, .is-active)::after,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle:is(:hover, .is-active)::before,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle:is(:hover, .is-active)::after {
+  opacity: 1;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::after,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle:hover::before,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle:hover::after {
+  transition: opacity var(--nav-section-dur-base) linear var(--nav-section-hover-delay), background-color var(--motion-dur-base) var(--motion-ease-out);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::after,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::after,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle.is-active::before,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle.is-active::after {
+  transition-delay: 0s;
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before,
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before,
+body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle.is-active::before {
+  background-color: var(--background-modifier-border-hover);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
+  --knob-width: var(--size-4-3);
+  --knob-height: var(--size-4-10);
+  --knob-dot-x: 0px;
+  --knob-dot-y: var(--size-2-3);
+  inset-block: 0;
+  height: auto;
+  width: var(--size-4-1);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
+  --knob-width: var(--size-4-10);
+  --knob-height: var(--size-4-3);
+  --knob-dot-x: var(--size-2-3);
+  --knob-dot-y: 0px;
+}
+body:not(.is-mobile) .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
+  inset-inline-end: calc(-1 * var(--size-4-1));
+}
+body:not(.is-mobile) .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
+  inset-block-end: calc(-1 * var(--size-4-1));
+  height: var(--size-4-1);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
+  inset-inline-start: calc(50% - var(--knob-width));
+  inset-block-end: calc(var(--divider-width) / 2 - var(--sidebar-tabs-unhovered-height, 0px) - var(--size-4-5) / 2);
+  width: calc(var(--knob-width) * 2);
+  height: var(--size-4-5);
+}
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs:not(:last-child) {
+  overflow: visible;
+}
+body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
+  inset-inline-end: calc(-1 * var(--size-4-1));
+}
+body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+  inset-inline-start: calc(-1 * var(--size-4-1));
+}
+
+/* LAYOUT :: Pane Focus */
+body:not(.is-mobile) {
+  --pane-dim-color: var(--background-primary);
+  --pane-dim-strength: 0.35;
+  --pane-dim-enter: 100ms;
+  --pane-dim-exit: 60ms;
+}
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
+  isolation: isolate;
+}
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs::after {
+  content: "";
+  position: absolute;
+  inset: var(--header-height) 0 0;
+  z-index: 1;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  corner-shape: inherit;
+  background-color: var(--pane-dim-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--pane-dim-exit) var(--motion-ease-out);
+}
+body:not(.is-mobile) .workspace-split.mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-active)::after {
+  opacity: var(--pane-dim-strength);
+  transition-duration: var(--pane-dim-enter);
+}
+
+/* SIDEDOCK :: Panel Actions */
+body {
+  --panel-action-size: var(--size-4-6);
+  --panel-action-radius: var(--size-2-3);
+}
+
+.sidebar-toggle-button {
+  align-items: center;
+  height: var(--header-height);
+  padding: 0;
+  margin: 0;
+}
+.sidebar-toggle-button .clickable-icon {
+  --icon-opacity: 1;
+  width: var(--nav-row-height);
+  height: var(--nav-row-height);
+  padding: 0;
+  border-radius: var(--nav-row-radius);
+  transition: var(--nav-row-transition);
+}
+.sidebar-toggle-button .sidebar-toggle-icon-outer {
+  x: 2px;
+  y: 2.25px;
+  width: 20px;
+  height: 19.5px;
+  rx: 5px;
+  stroke-width: calc(var(--icon-s-stroke-width) * 0.9);
+}
+.sidebar-toggle-button .sidebar-toggle-icon-inner {
+  x: 5px;
+  y: 5.25px;
+  height: 13.5px;
+}
+
+.sidebar-toggle-icon-inner {
+  transition: width var(--motion-dur-base) var(--motion-ease-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .workspace:not(.is-left-sidedock-open) .sidebar-toggle-button.mod-left .clickable-icon:hover {
+    --sidebar-left-toggle-inner-width: var(--sidebar-left-toggle-inner-width-open);
+  }
+  .workspace.is-left-sidedock-open .sidebar-toggle-button.mod-left .clickable-icon:hover {
+    --sidebar-left-toggle-inner-width-open: var(--sidebar-left-toggle-inner-width);
+  }
+  .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right .clickable-icon:hover {
+    --sidebar-right-toggle-inner-width: var(--sidebar-right-toggle-inner-width-open);
+  }
+  .workspace.is-right-sidedock-open .sidebar-toggle-button.mod-right .clickable-icon:hover {
+    --sidebar-right-toggle-inner-width-open: var(--sidebar-right-toggle-inner-width);
+  }
+}
+body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .sidebar-toggle-button.mod-right {
+  position: relative;
+  padding-inline-end: 0;
+  background-color: transparent;
+}
+
+body:not(.is-mobile) .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable svg.svg-icon,
+body:not(.is-mobile) .mod-right-split .workspace-tab-header-container-inner .workspace-tab-header.tappable svg.svg-icon,
+body:not(.is-mobile) .side-dock-ribbon-action svg.svg-icon,
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon svg.svg-icon {
+  transition: scale var(--motion-dur-base) var(--motion-ease-spring);
+}
+body:not(.is-mobile) .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable:active svg.svg-icon,
+body:not(.is-mobile) .mod-right-split .workspace-tab-header-container-inner .workspace-tab-header.tappable:active svg.svg-icon,
+body:not(.is-mobile) .side-dock-ribbon-action:active svg.svg-icon,
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon:active svg.svg-icon {
+  scale: 0.92;
+  opacity: 1;
+  transition: scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-tab-header.tappable svg.svg-icon,
+  .side-dock-ribbon-action svg.svg-icon,
+  .sidebar-toggle-button .clickable-icon svg.svg-icon {
+    transition: none !important;
+    scale: 1 !important;
+  }
+}
+.mod-left-split,
+.mod-right-split {
+  --tab-radius: var(--panel-action-radius);
+  --tab-radius-active: var(--panel-action-radius);
+  --tab-background-hover: transparent;
+  --tab-inner-background-hover: transparent;
+}
+.mod-left-split .workspace-tab-header,
+.mod-right-split .workspace-tab-header {
+  width: var(--nav-row-height);
+  height: var(--nav-row-height);
+}
+.mod-left-split .workspace-tab-header-inner,
+.mod-right-split .workspace-tab-header-inner {
+  flex-grow: 1;
+  justify-content: center;
+}
+.mod-left-split .workspace-tab-header-container .workspace-tab-header,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header {
+  padding: 0;
+}
+.mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active, .mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active:hover, .mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu, .mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu:hover,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header.is-active,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header.is-active:hover,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header.has-active-menu,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header.has-active-menu:hover {
+  background-color: transparent;
+}
+.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  padding-block: 0;
+  padding-inline: calc(var(--sidebar-edge-padding) - (var(--nav-row-height) - var(--icon-s)) / 2);
+  margin: 0 !important;
+  gap: 0;
+}
+.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner::before,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block: calc(50% - var(--nav-row-height) / 2);
+  border-radius: var(--nav-row-radius);
+  background-color: var(--nav-hover-bg);
+  transition: var(--nav-row-transition);
+}
+.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner:has(.has-active-menu)::before,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner:has(.has-active-menu)::before {
+  background-color: var(--nav-item-background-active);
+}
+
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header-container {
+  border-bottom: unset;
+}
+
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header.is-active {
+  --icon-color: var(--nav-item-color-hover);
+  --icon-color-hover: var(--nav-item-color-hover);
+  --tab-text-color-focused-active-current: var(--nav-item-color-hover);
+}
+
+body:not(.show-sidebar-header-buttons) {
+  --sidebar-tabs-unhovered-height: 8px;
+  --sidebar-tabs-reveal-offset: calc(var(--header-height) + var(--divider-width) - var(--sidebar-tabs-unhovered-height));
+  --sidebar-tabs-enter-delay: calc(var(--nav-section-hover-delay) + var(--nav-section-stagger-enter));
+}
+body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-header-container {
+  z-index: 1;
+  align-items: flex-start;
+  height: var(--sidebar-tabs-unhovered-height);
+  overflow: visible;
+  border-bottom-color: transparent;
+}
+body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-header-container::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  height: var(--sidebar-tabs-unhovered-height);
+}
+body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-header-container .workspace-tab-header-container-inner {
+  height: var(--header-height);
+  overflow: visible;
+  opacity: 0;
+  clip-path: inset(0 0 var(--sidebar-tabs-reveal-offset) 0);
+  transition: opacity var(--nav-section-dur-content-exit) var(--motion-ease-out), clip-path var(--nav-section-dur-exit) var(--motion-ease-out);
+}
+body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-container {
+  box-shadow: 0 calc(-1 * (var(--divider-width) + var(--pane-frame-width, 0px))) 0 calc(-1 * var(--pane-frame-width, 0px)) var(--sidebar-tabs-divider-color, var(--divider-color));
+  transition: translate var(--nav-section-dur-exit) var(--motion-ease-out);
+}
+body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):not(:has(.workspace-leaf-resize-handle.is-active)) .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container:hover) > .workspace-tab-header-container::after {
+  height: var(--header-height);
+}
+body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):not(:has(.workspace-leaf-resize-handle.is-active)) .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container:hover) > .workspace-tab-header-container .workspace-tab-header-container-inner {
+  opacity: 1;
+  clip-path: inset(0);
+  transition: opacity var(--nav-section-dur-content-enter) linear var(--sidebar-tabs-enter-delay), clip-path var(--nav-section-dur-height-enter) var(--motion-ease-smooth) var(--nav-section-hover-delay);
+}
+body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):not(:has(.workspace-leaf-resize-handle.is-active)) .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container:hover) > .workspace-tab-container {
+  translate: 0 var(--sidebar-tabs-reveal-offset);
+  transition: translate var(--nav-section-dur-height-enter) var(--motion-ease-smooth) var(--nav-section-hover-delay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) .workspace-tab-header-container-inner,
+  :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-container {
+    transition: none !important;
+  }
+}
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header {
+  transition: var(--nav-row-transition);
+}
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  --icon-opacity: 1;
+}
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-icon {
+  transition: var(--nav-row-transition);
+}
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:not(.is-active) {
+  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
+  box-shadow: none;
+}
+
+.workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left,
+.sidebar-toggle-button.mod-right {
+  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
+  transition: var(--nav-row-transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mod-left-split .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
+  .mod-right-split .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
+  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left:has(.clickable-icon:hover),
+  .sidebar-toggle-button.mod-right:has(.clickable-icon:hover) {
+    opacity: 1;
+    transition: var(--nav-row-transition-in);
+  }
+  :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner-icon {
+    transition: var(--nav-row-transition-in);
+  }
+  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left .clickable-icon:hover,
+  .sidebar-toggle-button.mod-right .clickable-icon:hover {
+    background-color: var(--nav-hover-bg);
+    transition: var(--nav-row-transition-in);
+  }
+}
+body {
+  --dynamic-tab-align: center;
+  --dynamic-tab-gap: 8px;
+  --dynamic-tab-radius: var(--ext-radius-m);
+  --dynamic-tab-active-shadow: inset 0 0 0 1.25px oklch(from var(--nav-hover-bg) l 0 h / calc(alpha * 0.5));
+  --dynamic-tab-min: 72px;
+  --dynamic-tab-resize-dur: 200ms;
+  --dynamic-tab-reveal-from: 0.6;
+  --dynamic-tab-close-zone: calc(var(--size-4-4) + var(--size-2-1));
+  --dynamic-tab-bar-narrow: 320px;
+  --dynamic-tab-bar-wide: 640px;
+  --dynamic-tab-max-narrow: 70px;
+  --dynamic-tab-max-wide: 120px;
+  --dynamic-tab-max-active-narrow: 130px;
+  --dynamic-tab-max-active-wide: 220px;
+}
+
+@property --dynamic-tab-active {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --dynamic-tab-enter {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+.workspace-tabs:not(.mod-stacked) {
+  --tab-font-size: var(--font-ui-smaller);
+}
+
+/* Prevent tab jumping by hiding spacer; center new-tab button absolutely */
+.workspace-split.mod-vertical .workspace-tab-header-spacer {
+  display: none;
+}
+.workspace-split.mod-vertical:not(.mod-left-split):not(.mod-right-split) .workspace-tab-header-container {
+  border-bottom: unset;
+}
+.workspace-split.mod-vertical .workspace-tab-header-new-tab {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) {
+  --dynamic-tab-fluid: clamp(
+    0,
+    (100cqi - var(--dynamic-tab-bar-narrow)) / (var(--dynamic-tab-bar-wide) - var(--dynamic-tab-bar-narrow)),
+    1
+  );
+  --tab-max-width: calc(
+    var(--dynamic-tab-max-narrow)
+    + (var(--dynamic-tab-max-wide) - var(--dynamic-tab-max-narrow)) * var(--dynamic-tab-fluid)
+  );
+  --tab-max-width-active: calc(
+    var(--dynamic-tab-max-active-narrow)
+    + (var(--dynamic-tab-max-active-wide) - var(--dynamic-tab-max-active-narrow)) * var(--dynamic-tab-fluid)
+  );
+  --tab-radius: var(--dynamic-tab-radius);
+  --tab-radius-active: var(--dynamic-tab-radius);
+  --tab-background-active: var(--nav-item-background-active);
+  --tab-inner-background-hover: transparent;
+  --dynamic-tab-ink: var(--text-muted);
+  --dynamic-tab-label: var(--text-faint);
+  --dynamic-tab-close: var(--text-faint);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked).mod-active .workspace-tab-header.is-active {
+  --dynamic-tab-ink: var(--color-accent);
+  --dynamic-tab-label: var(--color-accent);
+  --dynamic-tab-close: var(--color-accent);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) {
+  /* Tab bar establishes a query context so max-width can adapt to available space */
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container {
+  container: tab-bar/inline-size;
+  background-color: var(--background-primary);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: var(--dynamic-tab-align);
+  gap: var(--dynamic-tab-gap);
+  margin: 0;
+  padding-block: 0;
+  animation: tabBarIn var(--motion-dur-base) var(--motion-ease-out) var(--motion-dur-quick) backwards;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  container-type: normal;
+  flex: 0 1 auto;
+  width: calc-size(max-content, min(size, var(--tab-max-width)) + (min(size, var(--tab-max-width-active)) - min(size, var(--tab-max-width))) * var(--dynamic-tab-active));
+  min-width: min(var(--dynamic-tab-min), var(--tab-max-width));
+  max-width: none;
+  height: var(--tab-height);
+  padding: 0;
+  box-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
+  opacity: 0.75;
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), box-shadow var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before, .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner::after {
+  display: none;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  --dynamic-tab-active: 1;
+  --dynamic-tab-ink: var(--text-faint);
+  --dynamic-tab-label: var(--text-normal);
+  box-shadow: var(--dynamic-tab-active-shadow);
+  opacity: 1;
+  transition: opacity var(--motion-dur-quick) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), box-shadow var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover {
+    --dynamic-tab-label: var(--text-normal);
+    --dynamic-tab-close: var(--text-normal);
+    opacity: 1;
+  }
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  /* Entrance animation targets -inner, not -header: Obsidian puts flex sizing
+     on .workspace-tab-header itself, so animating transform there drags width along with it.
+     Keyframe, not @starting-style: doesn't fire on Obsidian's tab nodes */
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+  position: relative;
+  padding-inline: var(--size-4-2) var(--size-2-2);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-status-container,
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
+  position: absolute;
+  inset-inline-end: var(--size-2-2);
+  top: 50%;
+  translate: 0 -50%;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] {
+  --dynamic-tab-active: 0;
+  --dynamic-tab-cap: var(--tab-max-width);
+  min-width: 0;
+  width: calc-size(max-content, max(min(size, var(--dynamic-tab-cap)), min(var(--dynamic-tab-min), var(--tab-max-width))) * var(--dynamic-tab-enter)) !important;
+  margin-inline-start: calc(var(--dynamic-tab-gap) * (var(--dynamic-tab-enter) - 1));
+  animation: tabShrink var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"]:first-child {
+  margin-inline: 0 calc(var(--dynamic-tab-gap) * (var(--dynamic-tab-enter) - 1));
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[style*="flex: 0 0 auto"] {
+  --dynamic-tab-active: 1;
+  --dynamic-tab-cap: var(--tab-max-width-active);
+  opacity: 1 !important;
+  animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] {
+  --dynamic-tab-cap: var(--tab-max-width-active);
+  --dynamic-tab-ink: var(--color-accent);
+  --dynamic-tab-label: var(--color-accent);
+  --dynamic-tab-close: var(--color-accent);
+  background-color: var(--tab-background-active);
+  box-shadow: var(--dynamic-tab-active-shadow);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
+  background-color: var(--tab-inner-background-active);
+  animation: tabExit var(--motion-dur-quick) var(--motion-ease-out) forwards;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] .workspace-tab-header-inner-title {
+  font-weight: 500;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
+  animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner,
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-icon,
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
+  color: var(--dynamic-tab-ink);
+  transition: color var(--motion-dur-base) var(--motion-ease-out);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
+  --dynamic-tab-fade: var(--size-4-6);
+  padding-inline-end: calc(var(--size-2-2) + var(--dynamic-tab-close-zone));
+  color: var(--dynamic-tab-label);
+  text-overflow: clip;
+  text-rendering: geometricPrecision;
+  animation: tabTitleFade linear both;
+  animation-timeline: scroll(self inline);
+  mask-size: calc(100% - var(--dynamic-tab-fade-inset, 0px)) 100%;
+  mask-repeat: no-repeat;
+  transition: color var(--motion-dur-base) var(--motion-ease-out), mask-size var(--motion-dur-base) var(--motion-ease-out);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner:has(.workspace-tab-header-status-icon) .workspace-tab-header-inner-title {
+  --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  animation: tabTitleFade linear both, tabTitleReveal var(--dynamic-tab-resize-dur) var(--motion-ease-in-out) backwards;
+  animation-timeline: scroll(self inline), auto;
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
+  color: var(--dynamic-tab-close);
+}
+.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button {
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-close-button {
+    opacity: 1;
+    pointer-events: auto;
+    transition: var(--nav-row-transition-in), scale var(--motion-dur-base) var(--motion-ease-spring);
+  }
+  .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
+    --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
+  }
+}
+
+.workspace .workspace-split.mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-stacked, .mod-active) {
+  --tab-background-active: transparent;
+  --dynamic-tab-active-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
+}
+
+@keyframes tabTitleFade {
+  from, to {
+    mask-image: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.16) calc(var(--dynamic-tab-fade) * 0.25), rgba(0, 0, 0, 0.5) calc(var(--dynamic-tab-fade) * 0.5), rgba(0, 0, 0, 0.84) calc(var(--dynamic-tab-fade) * 0.75), black var(--dynamic-tab-fade));
+  }
+}
+@keyframes tabTitleReveal {
+  from {
+    opacity: var(--dynamic-tab-reveal-from);
+  }
+}
+@keyframes tabGrow {
+  from {
+    --dynamic-tab-enter: 0;
+  }
+}
+@keyframes tabShrink {
+  to {
+    --dynamic-tab-enter: 0;
+  }
+}
+@keyframes tabBarIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tabEnter {
+  from {
+    transform: scale(0.95) translateY(-4px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes tabExit {
+  to {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+/* Tab addon — frameless, sidebar tabs, active title */
+.is-hidden-frameless:not(.is-fullscreen) .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  background-color: var(--background-primary);
+  border-bottom: unset;
+}
+
+body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspace-tab-header-container {
+  background-color: unset;
+}
+
+.workspace-tabs.mod-active .workspace-tab-header.is-active :is(.workspace-tab-header-inner-icon, .workspace-tab-header-inner-title) {
+  transition: color var(--motion-dur-base) var(--motion-ease-out);
+}
+
+.is-active .workspace-tab-header-inner-title {
+  font-weight: 500;
+  text-rendering: geometricPrecision;
+}
+
+.workspace-tab-header-status-icon,
+.workspace-tab-header-inner-close-button {
+  --icon-size: var(--size-4-3);
+  width: var(--size-4-4);
+  height: var(--size-4-4);
+  padding: var(--size-2-1);
+}
+
+.workspace-tab-header-inner-close-button {
+  transition: var(--nav-row-transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .workspace-tab-header-inner-close-button:hover {
+    background-color: var(--nav-hover-bg);
+  }
+  /* overrides core's stronger undiluted --background-modifier-hover here */
+  .workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
+    background-color: var(--nav-hover-bg);
+  }
+}
+.workspace-tab-header-tab-list,
+.workspace-tab-header-new-tab {
+  padding-block: 0;
+}
+
+.workspace-tab-header-tab-list .clickable-icon,
+.workspace-tab-header-new-tab .clickable-icon {
+  width: var(--nav-row-height);
+  height: var(--nav-row-height);
+  padding: 0;
+  border-radius: var(--nav-row-radius);
+  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
+  transition: var(--nav-row-transition);
+}
+.workspace-tab-header-tab-list .clickable-icon svg.svg-icon,
+.workspace-tab-header-new-tab .clickable-icon svg.svg-icon {
+  --icon-opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace-tab-header-tab-list .clickable-icon:hover,
+  .workspace-tab-header-new-tab .clickable-icon:hover {
+    opacity: 1;
+    background-color: var(--nav-hover-bg);
+    transition: var(--nav-row-transition-in);
+  }
+}
+
+body:not(.is-mobile) {
+  /* Close button — press punch folded into its own bg-color transition */
+}
+body:not(.is-mobile) .workspace-tab-header-inner-close-button {
+  transition: var(--nav-row-transition), scale var(--motion-dur-base) var(--motion-ease-spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  body:not(.is-mobile) .workspace-tab-header-inner-close-button:hover {
+    transition: var(--nav-row-transition-in), scale var(--motion-dur-base) var(--motion-ease-spring);
+  }
+}
+body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
+  scale: 0.92;
+  transition: var(--nav-row-transition-in), scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-tab-header {
+    transition: opacity 0.2s ease !important;
+    animation: none !important;
+  }
+  .workspace-tab-header-inner {
+    animation: none !important;
+  }
+  .workspace-tab-header-inner-close-button {
+    transition: none !important;
+    scale: 1 !important;
+  }
+}
+/* TAB :: Empty State (New tab) */
+.workspace-tab-header[aria-label="No file"] {
+  visibility: hidden;
+}
+
+.workspace-tab-header[data-type=empty] {
+  visibility: hidden;
+}
+
+.mod-root .workspace-tab-header-new-tab {
+  visibility: hidden;
+}
+
+.workspace-tab-header[data-type=empty]:not(:only-child) {
+  font-style: italic;
+}
+
+.empty-state-action {
+  display: none;
+}
+
+.mod-root .empty-state-title {
+  font-size: 0;
+  padding: var(--size-4-6);
+  margin: calc(var(--size-4-6) * -1);
+  border-radius: 50%;
+}
+
+@property --empty-glyph-t {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --empty-glyph-hover {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.mod-root .empty-state-title::after {
+  --empty-glyph-scale: 0.96;
+  --empty-glyph-scale-hover: 1.02;
+  --empty-glyph-opacity: 0.9;
+  --empty-glyph-size-offset: 0.2;
+  --empty-glyph-size-stiffness: 7;
+  --empty-glyph-squash: 0.75;
+  --empty-glyph-squash-damping: 6;
+  --empty-glyph-squash-frequency: 12;
+  --empty-glyph-blur: 3px;
+  --empty-glyph-fade-rate: 5;
+  --empty-glyph-dur-out: calc(var(--motion-dur-reveal) * 0.5);
+  --empty-glyph-size: calc(
+    var(--empty-glyph-scale)
+    - var(--empty-glyph-size-offset)
+    * (1 + var(--empty-glyph-size-stiffness) * var(--empty-glyph-t))
+    * exp(-1 * var(--empty-glyph-size-stiffness) * var(--empty-glyph-t))
+  );
+  --empty-glyph-squash-now: calc(
+    var(--empty-glyph-squash)
+    * exp(-1 * var(--empty-glyph-squash-damping) * var(--empty-glyph-t))
+    * cos(var(--empty-glyph-squash-frequency) * var(--empty-glyph-t))
+  );
+  content: "✦";
+  display: inline-block;
+  font-size: calc(2rem * var(--zoom-factor, 1));
+  color: var(--text-faint);
+  scale: calc(var(--empty-glyph-size) * (1 + var(--empty-glyph-squash-now))) calc(var(--empty-glyph-size) * (1 - var(--empty-glyph-squash-now)));
+  filter: blur(calc(var(--empty-glyph-blur) * pow(1 - var(--empty-glyph-t), 3)));
+  opacity: calc((var(--empty-glyph-opacity) + (1 - var(--empty-glyph-opacity)) * var(--empty-glyph-hover)) * min(1, var(--empty-glyph-t) * var(--empty-glyph-fade-rate)));
+  transform: scale(1);
+  transition: transform var(--empty-glyph-dur-out) var(--motion-ease-in-out), --empty-glyph-hover var(--empty-glyph-dur-out) var(--motion-ease-in-out);
+  animation: empty-glyph-pop var(--motion-dur-reveal) linear both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mod-root .empty-state-title:hover::after {
+    --empty-glyph-hover: 1;
+    transform: scale(calc(var(--empty-glyph-scale-hover) / var(--empty-glyph-scale)));
+    transition-duration: var(--motion-dur-base);
+  }
+}
+@keyframes empty-glyph-pop {
+  from {
+    --empty-glyph-t: 0;
+  }
+  to {
+    --empty-glyph-t: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mod-root .empty-state-title::after,
+  .mod-root .empty-state-title:hover::after {
+    --empty-glyph-size-offset: 0;
+    --empty-glyph-squash: 0;
+    --empty-glyph-blur: 0px;
+    transform: none;
+  }
+}
 .modal.mod-settings {
   --modal-radius: var(--radius-xl);
   --button-radius: var(--ext-radius-l);
@@ -716,20 +1686,6 @@ body:not(.is-phone) .vertical-tab-header-group-items {
     transition: none !important;
   }
 }
-/* INPUTS :: Focus Glow */
-textarea:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-.multi-select-container:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-input.metadata-input-text:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-input[type=date]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-input[type=datetime-local]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-input[type=text]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-input[type=search]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-input[type=email]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-input[type=password]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
-input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible) {
-  box-shadow: var(--input-shadow-focus);
-}
-
 /* COMMAND PALETTE :: Adjustments */
 .modal-bg {
   position: absolute;
@@ -927,6 +1883,20 @@ body:not(.is-mobile) .prompt .suggestion-item {
   border: unset !important;
 }
 
+/* INPUTS :: Focus Glow */
+textarea:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+.multi-select-container:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input.metadata-input-text:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=date]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=datetime-local]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=text]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=search]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=email]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=password]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible),
+input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible) {
+  box-shadow: var(--input-shadow-focus);
+}
+
 .notice-container {
   --notice-spacing: 10px;
   padding: var(--notice-spacing);
@@ -952,692 +1922,86 @@ body:not(.is-mobile) .prompt .suggestion-item {
   opacity: 0.8;
 }
 
-/* TAB :: Empty State (New tab) */
-.workspace-tab-header[aria-label="No file"] {
-  visibility: hidden;
-}
+/*
+   - Obsidian MOD :: Remove shadow
+   - Obsidian CORE :: File Explorer
+   - Obsidian CORE :: Command palette command (pinned)
+   - Obsidian CORE :: Outline
 
-.workspace-tab-header[data-type=empty] {
-  visibility: hidden;
-}
+   Obsidian Docs:
+   https://docs.obsidian.md/Reference/CSS+variables/Foundations/Icons
 
-.mod-root .workspace-tab-header-new-tab {
-  visibility: hidden;
-}
+   SVG Sources:
+   https://icones.js.org/
+   https://lucide.dev/icons/
 
-.workspace-tab-header[data-type=empty]:not(:only-child) {
-  font-style: italic;
+   SVG Converter:
+   https://yoksel.github.io/url-encoder/
+*/
+/* Obsidian CORE :: File Explorer */
+.workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:first-child {
+  d: path("M6.47 17.66C7.02 17.88 7.42 18.01 7.42 18.01C8.56 18.39 9.68 18.48 9.74 18.49C10.81 18.59 11.90 18.58 12.98 18.47C15.02 18.26 16.63 17.62 17.77 16.58C18.40 16.02 18.89 15.33 19.21 14.57C16.27 14.43 14.28 13.33 14.28 13.33C14.28 13.33 18.78 13.20 20.08 11.93C20.68 11.34 21.15 10.44 21.33 9.29C21.45 8.44 21.47 7.63 21.50 6.84C21.56 5.60 21.60 4.43 21.92 3.70C22.01 3.51 22.02 3.30 21.97 3.09C21.39 3.21 20.99 3.30 20.99 3.30C20.99 3.30 20.99 3.30 20.99 3.30C10.58 4.75 7.32 12.34 6.48 17.69ZM5.84 22.00C5.84 21.94 5.88 20.16 6.48 17.69");
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-
-.empty-state-action {
-  display: none;
+.theme-light .workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:first-child {
+  fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='black' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='.04'/%3E%3C/linearGradient%3E%3C/svg%3E#g") currentColor;
 }
-
-.mod-root .empty-state-title {
-  font-size: 0;
-  padding: var(--size-4-6);
-  margin: calc(var(--size-4-6) * -1);
-  border-radius: 50%;
+.theme-dark .workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:first-child {
+  fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='white' stop-opacity='.09'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='.04'/%3E%3C/linearGradient%3E%3C/svg%3E#g") currentColor;
 }
-
-@property --empty-glyph-t {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-@property --empty-glyph-hover {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-.mod-root .empty-state-title::after {
-  --empty-glyph-scale: 0.96;
-  --empty-glyph-scale-hover: 1.02;
-  --empty-glyph-opacity: 0.9;
-  --empty-glyph-size-offset: 0.2;
-  --empty-glyph-size-stiffness: 7;
-  --empty-glyph-squash: 0.75;
-  --empty-glyph-squash-damping: 6;
-  --empty-glyph-squash-frequency: 12;
-  --empty-glyph-blur: 3px;
-  --empty-glyph-fade-rate: 5;
-  --empty-glyph-dur-out: calc(var(--motion-dur-reveal) * 0.5);
-  --empty-glyph-size: calc(
-    var(--empty-glyph-scale)
-    - var(--empty-glyph-size-offset)
-    * (1 + var(--empty-glyph-size-stiffness) * var(--empty-glyph-t))
-    * exp(-1 * var(--empty-glyph-size-stiffness) * var(--empty-glyph-t))
-  );
-  --empty-glyph-squash-now: calc(
-    var(--empty-glyph-squash)
-    * exp(-1 * var(--empty-glyph-squash-damping) * var(--empty-glyph-t))
-    * cos(var(--empty-glyph-squash-frequency) * var(--empty-glyph-t))
-  );
-  content: "✦";
-  display: inline-block;
-  font-size: calc(2rem * var(--zoom-factor, 1));
-  color: var(--text-faint);
-  scale: calc(var(--empty-glyph-size) * (1 + var(--empty-glyph-squash-now))) calc(var(--empty-glyph-size) * (1 - var(--empty-glyph-squash-now)));
-  filter: blur(calc(var(--empty-glyph-blur) * pow(1 - var(--empty-glyph-t), 3)));
-  opacity: calc((var(--empty-glyph-opacity) + (1 - var(--empty-glyph-opacity)) * var(--empty-glyph-hover)) * min(1, var(--empty-glyph-t) * var(--empty-glyph-fade-rate)));
-  transform: scale(1);
-  transition: transform var(--empty-glyph-dur-out) var(--motion-ease-in-out), --empty-glyph-hover var(--empty-glyph-dur-out) var(--motion-ease-in-out);
-  animation: empty-glyph-pop var(--motion-dur-reveal) linear both;
+.workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:last-child {
+  d: path("M4.55 2.57C4.55 2.09 4.64 2.00 5.12 2.00L5.97 2.00C6.45 2.00 6.54 2.09 6.54 2.57L6.54 4.55L8.52 4.55C9.01 4.55 9.09 4.64 9.09 5.12L9.09 5.97C9.09 6.45 9.01 6.54 8.52 6.54L6.54 6.54L6.54 8.52C6.54 9.01 6.45 9.09 5.97 9.09L5.12 9.09C4.64 9.09 4.55 9.01 4.55 8.52L4.55 6.54L2.57 6.54C2.09 6.54 2.00 6.45 2.00 5.97L2.00 5.12C2.00 4.64 2.09 4.55 2.57 4.55L4.55 4.55Z");
+  fill: currentColor;
+  stroke: none;
+  transform-origin: 5.55px 5.55px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .mod-root .empty-state-title:hover::after {
-    --empty-glyph-hover: 1;
-    transform: scale(calc(var(--empty-glyph-scale-hover) / var(--empty-glyph-scale)));
-    transition-duration: var(--motion-dur-base);
+  .workspace-tab-header[data-type=file-explorer]:hover .workspace-tab-header-inner-icon svg path:first-child {
+    animation: feather-squash 380ms;
   }
-}
-@keyframes empty-glyph-pop {
-  from {
-    --empty-glyph-t: 0;
+  .workspace-tab-header[data-type=file-explorer]:hover .workspace-tab-header-inner-icon svg path:last-child {
+    animation: sprout-pop 400ms var(--motion-ease-spring-gentle) 90ms backwards;
   }
-  to {
-    --empty-glyph-t: 1;
+  .workspace-tab-header[data-type=file-explorer]:active .workspace-tab-header-inner-icon svg path {
+    animation-play-state: paused;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mod-root .empty-state-title::after,
-  .mod-root .empty-state-title:hover::after {
-    --empty-glyph-size-offset: 0;
-    --empty-glyph-squash: 0;
-    --empty-glyph-blur: 0px;
-    transform: none;
-  }
-}
-body {
-  --dynamic-tab-align: center;
-  --dynamic-tab-gap: 8px;
-  --dynamic-tab-radius: var(--ext-radius-m);
-  --dynamic-tab-active-shadow: inset 0 0 0 1.25px oklch(from var(--nav-hover-bg) l 0 h / calc(alpha * 0.5));
-  --dynamic-tab-min: 72px;
-  --dynamic-tab-resize-dur: 200ms;
-  --dynamic-tab-reveal-from: 0.6;
-  --dynamic-tab-close-zone: calc(var(--size-4-4) + var(--size-2-1));
-  --dynamic-tab-bar-narrow: 320px;
-  --dynamic-tab-bar-wide: 640px;
-  --dynamic-tab-max-narrow: 70px;
-  --dynamic-tab-max-wide: 120px;
-  --dynamic-tab-max-active-narrow: 130px;
-  --dynamic-tab-max-active-wide: 220px;
-}
-
-@property --dynamic-tab-active {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-@property --dynamic-tab-enter {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-.workspace-tabs:not(.mod-stacked) {
-  --tab-font-size: var(--font-ui-smaller);
-}
-
-/* Prevent tab jumping by hiding spacer; center new-tab button absolutely */
-.workspace-split.mod-vertical .workspace-tab-header-spacer {
-  display: none;
-}
-.workspace-split.mod-vertical:not(.mod-left-split):not(.mod-right-split) .workspace-tab-header-container {
-  border-bottom: unset;
-}
-.workspace-split.mod-vertical .workspace-tab-header-new-tab {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) {
-  --dynamic-tab-fluid: clamp(
-    0,
-    (100cqi - var(--dynamic-tab-bar-narrow)) / (var(--dynamic-tab-bar-wide) - var(--dynamic-tab-bar-narrow)),
-    1
-  );
-  --tab-max-width: calc(
-    var(--dynamic-tab-max-narrow)
-    + (var(--dynamic-tab-max-wide) - var(--dynamic-tab-max-narrow)) * var(--dynamic-tab-fluid)
-  );
-  --tab-max-width-active: calc(
-    var(--dynamic-tab-max-active-narrow)
-    + (var(--dynamic-tab-max-active-wide) - var(--dynamic-tab-max-active-narrow)) * var(--dynamic-tab-fluid)
-  );
-  --tab-radius: var(--dynamic-tab-radius);
-  --tab-radius-active: var(--dynamic-tab-radius);
-  --tab-background-active: var(--nav-item-background-active);
-  --tab-inner-background-hover: transparent;
-  --dynamic-tab-ink: var(--text-muted);
-  --dynamic-tab-label: var(--text-faint);
-  --dynamic-tab-close: var(--text-faint);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked).mod-active .workspace-tab-header.is-active {
-  --dynamic-tab-ink: var(--color-accent);
-  --dynamic-tab-label: var(--color-accent);
-  --dynamic-tab-close: var(--color-accent);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) {
-  /* Tab bar establishes a query context so max-width can adapt to available space */
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container {
-  container: tab-bar/inline-size;
-  background-color: var(--background-primary);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
-  flex: 1 1 0;
-  align-items: center;
-  justify-content: var(--dynamic-tab-align);
-  gap: var(--dynamic-tab-gap);
-  margin: 0;
-  padding-block: 0;
-  animation: tabBarIn var(--motion-dur-base) var(--motion-ease-out) var(--motion-dur-quick) backwards;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
-  container-type: normal;
-  flex: 0 1 auto;
-  width: calc-size(max-content, min(size, var(--tab-max-width)) + (min(size, var(--tab-max-width-active)) - min(size, var(--tab-max-width))) * var(--dynamic-tab-active));
-  min-width: min(var(--dynamic-tab-min), var(--tab-max-width));
-  max-width: none;
-  height: var(--tab-height);
-  padding: 0;
-  box-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
-  opacity: 0.75;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), box-shadow var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before, .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner::after {
-  display: none;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
-  --dynamic-tab-active: 1;
-  --dynamic-tab-ink: var(--text-faint);
-  --dynamic-tab-label: var(--text-normal);
-  box-shadow: var(--dynamic-tab-active-shadow);
-  opacity: 1;
-  transition: opacity var(--motion-dur-quick) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out), box-shadow var(--motion-dur-base) var(--motion-ease-out), --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover {
-    --dynamic-tab-label: var(--text-normal);
-    --dynamic-tab-close: var(--text-normal);
-    opacity: 1;
-  }
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
-  /* Entrance animation targets -inner, not -header: Obsidian puts flex sizing
-     on .workspace-tab-header itself, so animating transform there drags width along with it.
-     Keyframe, not @starting-style: doesn't fire on Obsidian's tab nodes */
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
-  position: relative;
-  padding-inline: var(--size-4-2) var(--size-2-2);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-status-container,
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
-  position: absolute;
-  inset-inline-end: var(--size-2-2);
-  top: 50%;
-  translate: 0 -50%;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"] {
-  --dynamic-tab-active: 0;
-  --dynamic-tab-cap: var(--tab-max-width);
-  min-width: 0;
-  width: calc-size(max-content, max(min(size, var(--dynamic-tab-cap)), min(var(--dynamic-tab-min), var(--tab-max-width))) * var(--dynamic-tab-enter)) !important;
-  margin-inline-start: calc(var(--dynamic-tab-gap) * (var(--dynamic-tab-enter) - 1));
-  animation: tabShrink var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header[style*="flex: 0 0 auto"]:first-child {
-  margin-inline: 0 calc(var(--dynamic-tab-gap) * (var(--dynamic-tab-enter) - 1));
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[style*="flex: 0 0 auto"] {
-  --dynamic-tab-active: 1;
-  --dynamic-tab-cap: var(--tab-max-width-active);
-  opacity: 1 !important;
-  animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] {
-  --dynamic-tab-cap: var(--tab-max-width-active);
-  --dynamic-tab-ink: var(--color-accent);
-  --dynamic-tab-label: var(--color-accent);
-  --dynamic-tab-close: var(--color-accent);
-  background-color: var(--tab-background-active);
-  box-shadow: var(--dynamic-tab-active-shadow);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
-  background-color: var(--tab-inner-background-active);
-  animation: tabExit var(--motion-dur-quick) var(--motion-ease-out) forwards;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] .workspace-tab-header-inner-title {
-  font-weight: 500;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
-  animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner,
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-icon,
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
-  color: var(--dynamic-tab-ink);
-  transition: color var(--motion-dur-base) var(--motion-ease-out);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-title {
-  --dynamic-tab-fade: var(--size-4-6);
-  padding-inline-end: calc(var(--size-2-2) + var(--dynamic-tab-close-zone));
-  color: var(--dynamic-tab-label);
-  text-overflow: clip;
-  text-rendering: geometricPrecision;
-  animation: tabTitleFade linear both;
-  animation-timeline: scroll(self inline);
-  mask-size: calc(100% - var(--dynamic-tab-fade-inset, 0px)) 100%;
-  mask-repeat: no-repeat;
-  transition: color var(--motion-dur-base) var(--motion-ease-out), mask-size var(--motion-dur-base) var(--motion-ease-out);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title,
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner:has(.workspace-tab-header-status-icon) .workspace-tab-header-inner-title {
-  --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
-  animation: tabTitleFade linear both, tabTitleReveal var(--dynamic-tab-resize-dur) var(--motion-ease-in-out) backwards;
-  animation-timeline: scroll(self inline), auto;
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner-close-button {
-  color: var(--dynamic-tab-close);
-}
-.workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button {
-  display: flex;
-  opacity: 0;
-  pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-close-button {
-    opacity: 1;
-    pointer-events: auto;
-    transition: var(--nav-row-transition-in), scale var(--motion-dur-base) var(--motion-ease-spring);
-  }
-  .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
-    --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
-  }
-}
-
-.workspace .workspace-split.mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-stacked, .mod-active) {
-  --tab-background-active: transparent;
-  --dynamic-tab-active-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
-}
-
-@keyframes tabTitleFade {
-  from, to {
-    mask-image: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.16) calc(var(--dynamic-tab-fade) * 0.25), rgba(0, 0, 0, 0.5) calc(var(--dynamic-tab-fade) * 0.5), rgba(0, 0, 0, 0.84) calc(var(--dynamic-tab-fade) * 0.75), black var(--dynamic-tab-fade));
-  }
-}
-@keyframes tabTitleReveal {
-  from {
-    opacity: var(--dynamic-tab-reveal-from);
-  }
-}
-@keyframes tabGrow {
-  from {
-    --dynamic-tab-enter: 0;
-  }
-}
-@keyframes tabShrink {
-  to {
-    --dynamic-tab-enter: 0;
-  }
-}
-@keyframes tabBarIn {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes tabEnter {
-  from {
-    transform: scale(0.95) translateY(-4px);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-  }
-}
-@keyframes tabExit {
-  to {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-}
-/* Tab addon — frameless, sidebar tabs, active title */
-.is-hidden-frameless:not(.is-fullscreen) .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-  background-color: var(--background-primary);
-  border-bottom: unset;
-}
-
-body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspace-tab-header-container {
-  background-color: unset;
-}
-
-.workspace-tabs.mod-active .workspace-tab-header.is-active :is(.workspace-tab-header-inner-icon, .workspace-tab-header-inner-title) {
-  transition: color var(--motion-dur-base) var(--motion-ease-out);
-}
-
-.is-active .workspace-tab-header-inner-title {
-  font-weight: 500;
-  text-rendering: geometricPrecision;
-}
-
-.workspace-tab-header-status-icon,
-.workspace-tab-header-inner-close-button {
-  --icon-size: var(--size-4-3);
-  width: var(--size-4-4);
-  height: var(--size-4-4);
-  padding: var(--size-2-1);
-}
-
-.workspace-tab-header-inner-close-button {
-  transition: var(--nav-row-transition);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .workspace-tab-header-inner-close-button:hover {
-    background-color: var(--nav-hover-bg);
-  }
-  /* overrides core's stronger undiluted --background-modifier-hover here */
-  .workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
-    background-color: var(--nav-hover-bg);
-  }
-}
-.workspace-tab-header-tab-list,
-.workspace-tab-header-new-tab {
-  padding-block: 0;
-}
-
-.workspace-tab-header-tab-list .clickable-icon,
-.workspace-tab-header-new-tab .clickable-icon {
-  width: var(--nav-row-height);
-  height: var(--nav-row-height);
-  padding: 0;
-  border-radius: var(--nav-row-radius);
-  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
-  transition: var(--nav-row-transition);
-}
-.workspace-tab-header-tab-list .clickable-icon svg.svg-icon,
-.workspace-tab-header-new-tab .clickable-icon svg.svg-icon {
-  --icon-opacity: 1;
-}
-@media (hover: hover) and (pointer: fine) {
-  .workspace-tab-header-tab-list .clickable-icon:hover,
-  .workspace-tab-header-new-tab .clickable-icon:hover {
-    opacity: 1;
-    background-color: var(--nav-hover-bg);
-    transition: var(--nav-row-transition-in);
-  }
-}
-
-body:not(.is-mobile) {
-  /* Close button — press punch folded into its own bg-color transition */
-}
-body:not(.is-mobile) .workspace-tab-header-inner-close-button {
-  transition: var(--nav-row-transition), scale var(--motion-dur-base) var(--motion-ease-spring);
-}
-@media (hover: hover) and (pointer: fine) {
-  body:not(.is-mobile) .workspace-tab-header-inner-close-button:hover {
-    transition: var(--nav-row-transition-in), scale var(--motion-dur-base) var(--motion-ease-spring);
-  }
-}
-body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
-  scale: 0.92;
-  transition: var(--nav-row-transition-in), scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .workspace-tab-header {
-    transition: opacity 0.2s ease !important;
+  .workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path {
     animation: none !important;
   }
-  .workspace-tab-header-inner {
-    animation: none !important;
+}
+@keyframes feather-squash {
+  0% {
+    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
   }
-  .workspace-tab-header-inner-close-button {
-    transition: none !important;
-    scale: 1 !important;
-  }
-}
-/* SIDEDOCK :: Panel Actions */
-body {
-  --panel-action-size: var(--size-4-6);
-  --panel-action-radius: var(--size-2-3);
-}
-
-.sidebar-toggle-button {
-  align-items: center;
-  height: var(--header-height);
-  padding: 0;
-  margin: 0;
-}
-.sidebar-toggle-button .clickable-icon {
-  --icon-opacity: 1;
-  width: var(--nav-row-height);
-  height: var(--nav-row-height);
-  padding: 0;
-  border-radius: var(--nav-row-radius);
-  transition: var(--nav-row-transition);
-}
-.sidebar-toggle-button .sidebar-toggle-icon-outer {
-  x: 2px;
-  y: 2.25px;
-  width: 20px;
-  height: 19.5px;
-  rx: 5px;
-  stroke-width: calc(var(--icon-s-stroke-width) * 0.9);
-}
-.sidebar-toggle-button .sidebar-toggle-icon-inner {
-  x: 5px;
-  y: 5.25px;
-  height: 13.5px;
-}
-
-.sidebar-toggle-icon-inner {
-  transition: width var(--motion-dur-base) var(--motion-ease-smooth);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .workspace:not(.is-left-sidedock-open) .sidebar-toggle-button.mod-left .clickable-icon:hover {
-    --sidebar-left-toggle-inner-width: var(--sidebar-left-toggle-inner-width-open);
-  }
-  .workspace.is-left-sidedock-open .sidebar-toggle-button.mod-left .clickable-icon:hover {
-    --sidebar-left-toggle-inner-width-open: var(--sidebar-left-toggle-inner-width);
-  }
-  .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right .clickable-icon:hover {
-    --sidebar-right-toggle-inner-width: var(--sidebar-right-toggle-inner-width-open);
-  }
-  .workspace.is-right-sidedock-open .sidebar-toggle-button.mod-right .clickable-icon:hover {
-    --sidebar-right-toggle-inner-width-open: var(--sidebar-right-toggle-inner-width);
+  30% {
+    d: path("M6.11 17.85C6.68 18.10 7.10 18.26 7.10 18.26C8.28 18.70 9.40 18.87 9.47 18.88C10.57 19.04 11.65 19.11 12.73 19.08C14.78 19.00 16.36 18.50 17.45 17.57C18.04 17.06 18.49 16.43 18.77 15.70C15.79 15.38 13.71 14.17 13.71 14.17C13.71 14.17 18.24 14.34 19.47 13.20C20.02 12.68 20.45 11.83 20.54 10.73C20.62 9.91 20.57 9.12 20.55 8.35C20.52 7.15 20.50 6.03 20.77 5.35C20.84 5.16 20.85 4.95 20.78 4.74C20.19 4.83 19.81 4.88 19.81 4.88C19.81 4.88 19.81 4.88 19.81 4.88C9.40 5.59 6.61 12.74 6.12 17.88ZM5.77 22.02C5.77 21.97 5.69 20.23 6.12 17.88");
+    animation-timing-function: linear(0, 0.008, 0.031, 0.065, 0.108, 0.156, 0.208, 0.262, 0.317, 0.372, 0.426, 0.479, 0.529, 0.576, 0.621, 0.662, 0.701, 0.736, 0.769, 0.799, 0.825, 0.85, 0.871, 0.891, 0.908, 0.923, 0.936, 0.948, 0.958, 0.966, 0.974, 0.98, 0.986, 0.99, 0.994, 0.997, 0.999, 1.001, 1.003, 1.004, 1);
   }
 }
-body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .sidebar-toggle-button.mod-right {
-  position: relative;
-  padding-inline-end: 0;
-  background-color: transparent;
-}
-
-body:not(.is-mobile) .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable svg.svg-icon,
-body:not(.is-mobile) .mod-right-split .workspace-tab-header-container-inner .workspace-tab-header.tappable svg.svg-icon,
-body:not(.is-mobile) .side-dock-ribbon-action svg.svg-icon,
-body:not(.is-mobile) .sidebar-toggle-button .clickable-icon svg.svg-icon {
-  transition: scale var(--motion-dur-base) var(--motion-ease-spring);
-}
-body:not(.is-mobile) .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable:active svg.svg-icon,
-body:not(.is-mobile) .mod-right-split .workspace-tab-header-container-inner .workspace-tab-header.tappable:active svg.svg-icon,
-body:not(.is-mobile) .side-dock-ribbon-action:active svg.svg-icon,
-body:not(.is-mobile) .sidebar-toggle-button .clickable-icon:active svg.svg-icon {
-  scale: 0.92;
-  opacity: 1;
-  transition: scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .workspace-tab-header.tappable svg.svg-icon,
-  .side-dock-ribbon-action svg.svg-icon,
-  .sidebar-toggle-button .clickable-icon svg.svg-icon {
-    transition: none !important;
-    scale: 1 !important;
+@keyframes sprout-pop {
+  from {
+    scale: 0;
   }
 }
-.mod-left-split,
-.mod-right-split {
-  --tab-radius: var(--panel-action-radius);
-  --tab-radius-active: var(--panel-action-radius);
-  --tab-background-hover: transparent;
-  --tab-inner-background-hover: transparent;
-}
-.mod-left-split .workspace-tab-header,
-.mod-right-split .workspace-tab-header {
-  width: var(--nav-row-height);
-  height: var(--nav-row-height);
-}
-.mod-left-split .workspace-tab-header-inner,
-.mod-right-split .workspace-tab-header-inner {
-  flex-grow: 1;
-  justify-content: center;
-}
-.mod-left-split .workspace-tab-header-container .workspace-tab-header,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header {
-  padding: 0;
-}
-.mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active, .mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active:hover, .mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu, .mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu:hover,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header.is-active,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header.is-active:hover,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header.has-active-menu,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header.has-active-menu:hover {
-  background-color: transparent;
-}
-.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner {
-  position: relative;
-  isolation: isolate;
-  align-items: center;
-  padding-block: 0;
-  padding-inline: calc(var(--sidebar-edge-padding) - (var(--nav-row-height) - var(--icon-s)) / 2);
-  margin: 0 !important;
-  gap: 0;
-}
-.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner::before,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset-inline: 0;
-  inset-block: calc(50% - var(--nav-row-height) / 2);
-  border-radius: var(--nav-row-radius);
-  background-color: var(--nav-hover-bg);
-  transition: var(--nav-row-transition);
-}
-.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner:has(.has-active-menu)::before,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner:has(.has-active-menu)::before {
-  background-color: var(--nav-item-background-active);
+/* Obsidian CORE :: Command palette command (pinned) */
+.suggestion-item.mod-complex .suggestion-flair svg {
+  background-color: currentColor;
+  color: var(--interactive-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23888888' d='M10.154 14H7.169q-.407 0-.59-.355q-.18-.355.054-.682l5.629-8.153q.153-.216.38-.286q.227-.07.48.022q.251.092.365.304q.113.212.082.463L12.865 11h3.587q.42 0 .595.383q.176.382-.095.71l-6.264 7.503q-.16.19-.386.242t-.448-.046q-.221-.098-.338-.297q-.116-.199-.085-.45z'/%3E%3C/svg%3E");
 }
 
-.mod-left-split .workspace-tabs.mod-top .workspace-tab-header-container {
-  border-bottom: unset;
+/* Obsidian CORE :: Outline */
+.workspace-tab-header[data-type=outline] .workspace-tab-header-inner-icon svg {
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h8'/%3E%3Cpath d='M3 12h8'/%3E%3Cpath d='M3 19h8'/%3E%3Cpath d='m15 8 3-3 3 3'/%3E%3Cpath d='m15 16 3 3 3-3'/%3E%3C/svg%3E");
 }
 
-.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header.is-active {
-  --icon-color: var(--nav-item-color-hover);
-  --icon-color-hover: var(--nav-item-color-hover);
-  --tab-text-color-focused-active-current: var(--nav-item-color-hover);
-}
-
-body:not(.show-sidebar-header-buttons) {
-  --sidebar-tabs-unhovered-height: 8px;
-  --sidebar-tabs-reveal-offset: calc(var(--header-height) + var(--divider-width) - var(--sidebar-tabs-unhovered-height));
-  --sidebar-tabs-enter-delay: calc(var(--nav-section-hover-delay) + var(--nav-section-stagger-enter));
-}
-body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-header-container {
-  z-index: 1;
-  align-items: flex-start;
-  height: var(--sidebar-tabs-unhovered-height);
-  overflow: visible;
-  border-bottom-color: transparent;
-}
-body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-header-container::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset-inline: 0;
-  inset-block-start: 100%;
-  height: var(--sidebar-tabs-unhovered-height);
-}
-body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-header-container .workspace-tab-header-container-inner {
-  height: var(--header-height);
-  overflow: visible;
-  opacity: 0;
-  clip-path: inset(0 0 var(--sidebar-tabs-reveal-offset) 0);
-  transition: opacity var(--nav-section-dur-content-exit) var(--motion-ease-out), clip-path var(--nav-section-dur-exit) var(--motion-ease-out);
-}
-body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-container {
-  box-shadow: 0 calc(-1 * (var(--divider-width) + var(--pane-frame-width, 0px))) 0 calc(-1 * var(--pane-frame-width, 0px)) var(--sidebar-tabs-divider-color, var(--divider-color));
-  transition: translate var(--nav-section-dur-exit) var(--motion-ease-out);
-}
-body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):not(:has(.workspace-leaf-resize-handle.is-active)) .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container:hover) > .workspace-tab-header-container::after {
-  height: var(--header-height);
-}
-body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):not(:has(.workspace-leaf-resize-handle.is-active)) .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container:hover) > .workspace-tab-header-container .workspace-tab-header-container-inner {
-  opacity: 1;
-  clip-path: inset(0);
-  transition: opacity var(--nav-section-dur-content-enter) linear var(--sidebar-tabs-enter-delay), clip-path var(--nav-section-dur-height-enter) var(--motion-ease-smooth) var(--nav-section-hover-delay);
-}
-body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):not(:has(.workspace-leaf-resize-handle.is-active)) .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container:hover) > .workspace-tab-container {
-  translate: 0 var(--sidebar-tabs-reveal-offset);
-  transition: translate var(--nav-section-dur-height-enter) var(--motion-ease-smooth) var(--nav-section-hover-delay);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) .workspace-tab-header-container-inner,
-  :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-container {
-    transition: none !important;
-  }
-}
-:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header {
-  transition: var(--nav-row-transition);
-}
-:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
-  --icon-opacity: 1;
-}
-:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-icon {
-  transition: var(--nav-row-transition);
-}
-:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:not(.is-active) {
-  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
-  box-shadow: none;
-}
-
-.workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left,
-.sidebar-toggle-button.mod-right {
-  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
-  transition: var(--nav-row-transition);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .mod-left-split .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
-  .mod-right-split .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
-  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left:has(.clickable-icon:hover),
-  .sidebar-toggle-button.mod-right:has(.clickable-icon:hover) {
-    opacity: 1;
-    transition: var(--nav-row-transition-in);
-  }
-  :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner-icon {
-    transition: var(--nav-row-transition-in);
-  }
-  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left .clickable-icon:hover,
-  .sidebar-toggle-button.mod-right .clickable-icon:hover {
-    background-color: var(--nav-hover-bg);
-    transition: var(--nav-row-transition-in);
-  }
-}
 /* FEXP :: Adjustments */
 .tree-item-self,
 .tree-item-self.mod-collapsible {
@@ -1887,370 +2251,6 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
     mask-image: linear-gradient(to right, #000 calc(100% - var(--size-4-5)), transparent);
   }
 }
-/* LAYOUT :: Panes */
-body:not(.is-mobile) {
-  --sidedock-motion-duration: 140ms;
-  --sidedock-motion-ease: cubic-bezier(0, 0.55, 0.45, 1);
-}
-body:not(.is-mobile) .app-container,
-body:not(.is-mobile) .workspace {
-  background-color: var(--workspace-background);
-}
-body:not(.is-mobile) .workspace {
-  padding: var(--size-4-1);
-}
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) {
-  gap: var(--size-4-1);
-  background-color: transparent;
-}
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > :not(:last-child) {
-  overflow: visible;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock {
-  z-index: 2;
-  clip-path: inset(calc(-1 * var(--size-4-4)));
-  transition: margin-inline var(--sidedock-motion-duration) var(--sidedock-motion-ease), clip-path var(--motion-dur-base) var(--motion-ease-smooth);
-}
-@media (prefers-reduced-motion: reduce) {
-  body:not(.is-mobile) .workspace-split.mod-sidedock {
-    transition: none;
-  }
-}
-body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
-  margin-inline-end: var(--size-4-1);
-}
-@starting-style {
-  body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed)[style*="overflow: hidden"] {
-    clip-path: inset(0 100% 0 0);
-    margin-inline-end: 0;
-  }
-}
-body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
-  margin-inline-start: var(--size-4-1);
-}
-@starting-style {
-  body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed)[style*="overflow: hidden"] {
-    clip-path: inset(0 0 0 100%);
-    margin-inline-start: 0;
-  }
-}
-
-body.mod-macos:not(.is-mobile, .is-popout-modal) {
-  --traffic-lights-offset-x: var(--size-4-10);
-  --traffic-lights-offset-y: var(--size-4-10);
-  --dynamic-tab-radius: var(--clickable-icon-radius);
-}
-
-body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile):not(.mod-rtl) .workspace .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-  padding-right: var(--size-4-2);
-}
-
-.mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container::after {
-  content: "";
-  order: -1;
-  flex-grow: 1;
-}
-.mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-spacer {
-  flex-grow: 2;
-}
-
-.is-hidden-frameless:not(.is-fullscreen) .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
-  padding-inline: var(--frame-left-space) var(--size-4-2);
-}
-
-/* LAYOUT :: Pane Frame */
-.workspace-split:is(.mod-left-split, .mod-right-split) {
-  --background-secondary: var(--sidedock-background);
-  --tab-container-background: var(--sidedock-background);
-  --sidebar-tab-container-background: var(--sidedock-background);
-  --titlebar-background: var(--sidedock-background);
-}
-
-body:not(.is-mobile) {
-  --window-radius: 29px;
-  --panel-radius: max(0px, calc(var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1)));
-  --pane-frame-width: calc(round(3px * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
-  --pane-frame-ratio: tan(atan2(var(--pane-frame-width), var(--panel-radius)));
-}
-body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) {
-  --sidebar-tabs-divider-color: var(--workspace-background);
-  border-radius: var(--panel-radius);
-  corner-shape: squircle;
-  background-color: var(--pane-frame-color);
-}
-body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split)::before {
-  content: "";
-  position: absolute;
-  inset: var(--pane-frame-width);
-  z-index: -1;
-  border-radius: var(--panel-radius);
-  corner-shape: superellipse(calc(2.04 + (2.28 + 4.98 * var(--pane-frame-ratio)) * var(--pane-frame-ratio)));
-  background-color: var(--sidedock-background);
-  pointer-events: none;
-}
-body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) :is(.workspace-leaf, .workspace-sidedock-vault-profile) {
-  background-color: transparent;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tab-header-container {
-  background-color: transparent;
-}
-body:not(.is-mobile) .workspace-split.mod-root {
-  --pane-radius-top-start: var(--panel-radius);
-  --pane-radius-top-end: var(--panel-radius);
-  --pane-radius-bottom-start: var(--panel-radius);
-  --pane-radius-bottom-end: var(--panel-radius);
-}
-body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs {
-  border-start-start-radius: var(--pane-radius-top-start);
-  border-start-end-radius: var(--pane-radius-top-end);
-  border-end-start-radius: var(--pane-radius-bottom-start);
-  border-end-end-radius: var(--pane-radius-bottom-end);
-  corner-shape: squircle;
-  background-color: var(--background-primary);
-  overflow: visible;
-}
-body:not(.is-mobile) .workspace-split.mod-root .view-content {
-  border-end-start-radius: var(--pane-radius-bottom-start);
-  border-end-end-radius: var(--pane-radius-bottom-end);
-  corner-shape: squircle;
-}
-body:not(.is-mobile) .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) {
-  --pane-radius-top-start: var(--radius-m);
-  --pane-radius-bottom-start: var(--radius-m);
-}
-body:not(.is-mobile) .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) {
-  --pane-radius-top-end: var(--radius-m);
-  --pane-radius-bottom-end: var(--radius-m);
-}
-body:not(.is-mobile) .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) {
-  --pane-radius-top-start: var(--radius-m);
-  --pane-radius-top-end: var(--radius-m);
-}
-body:not(.is-mobile) .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) {
-  --pane-radius-bottom-start: var(--radius-m);
-  --pane-radius-bottom-end: var(--radius-m);
-}
-body:not(.is-mobile) .workspace .workspace-split.mod-root .workspace-tabs :is(.workspace-tab-header-container, .workspace-leaf, .view-content) {
-  background-color: transparent;
-}
-
-/* LAYOUT :: Pane Resize */
-body:not(.is-mobile) .workspace-leaf-resize-handle {
-  border-color: transparent;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
-  --knob-dot: color-mix(in srgb, var(--background-primary) 55%, transparent);
-  border-width: 0;
-  background-color: transparent;
-  overflow: visible;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::after,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle::before,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  translate: -50% -50%;
-  opacity: 0;
-  transition: opacity var(--nav-section-dur-content-exit) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::before,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle::before {
-  width: var(--knob-width);
-  height: var(--knob-height);
-  border-radius: var(--input-radius);
-  corner-shape: var(--corner-shape);
-  background-color: var(--background-modifier-border);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle::after,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle::after {
-  width: calc(var(--size-2-1) * 1.5);
-  height: calc(var(--size-2-1) * 1.5);
-  border-radius: 50%;
-  background-color: var(--knob-dot);
-  box-shadow: calc(-1 * var(--knob-dot-x)) calc(-1 * var(--knob-dot-y)) var(--knob-dot), var(--knob-dot-x) var(--knob-dot-y) var(--knob-dot);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:is(:hover, .is-active)::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:is(:hover, .is-active)::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:is(:hover, .is-active)::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:is(:hover, .is-active)::after,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle:is(:hover, .is-active)::before,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle:is(:hover, .is-active)::after {
-  opacity: 1;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle:hover::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle:hover::after,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle:hover::before,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle:hover::after {
-  transition: opacity var(--nav-section-dur-base) linear var(--nav-section-hover-delay), background-color var(--motion-dur-base) var(--motion-ease-out);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before, body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::after,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::after,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle.is-active::before,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle.is-active::after {
-  transition-delay: 0s;
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle.is-active::before,
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle.is-active::before,
-body:not(.is-mobile) .workspace-split:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle.is-active::before {
-  background-color: var(--background-modifier-border-hover);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
-body:not(.is-mobile) .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
-  --knob-width: var(--size-4-3);
-  --knob-height: var(--size-4-10);
-  --knob-dot-x: 0px;
-  --knob-dot-y: var(--size-2-3);
-  inset-block: 0;
-  height: auto;
-  width: var(--size-4-1);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle,
-body:not(.is-mobile) .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
-  --knob-width: var(--size-4-10);
-  --knob-height: var(--size-4-3);
-  --knob-dot-x: var(--size-2-3);
-  --knob-dot-y: 0px;
-}
-body:not(.is-mobile) .workspace-split.mod-vertical:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
-  inset-inline-end: calc(-1 * var(--size-4-1));
-}
-body:not(.is-mobile) .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) > * > .workspace-leaf-resize-handle {
-  inset-block-end: calc(-1 * var(--size-4-1));
-  height: var(--size-4-1);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs > .workspace-leaf-resize-handle {
-  inset-inline-start: calc(50% - var(--knob-width));
-  inset-block-end: calc(var(--divider-width) / 2 - var(--sidebar-tabs-unhovered-height, 0px) - var(--size-4-5) / 2);
-  width: calc(var(--knob-width) * 2);
-  height: var(--size-4-5);
-}
-body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-tabs:not(:last-child) {
-  overflow: visible;
-}
-body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
-  inset-inline-end: calc(-1 * var(--size-4-1));
-}
-body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-handle {
-  inset-inline-start: calc(-1 * var(--size-4-1));
-}
-
-/* LAYOUT :: Pane Focus */
-body:not(.is-mobile) {
-  --pane-dim-color: var(--background-primary);
-  --pane-dim-strength: 0.35;
-  --pane-dim-enter: 100ms;
-  --pane-dim-exit: 60ms;
-}
-body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
-  isolation: isolate;
-}
-body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs::after {
-  content: "";
-  position: absolute;
-  inset: var(--header-height) 0 0;
-  z-index: 1;
-  border-end-start-radius: inherit;
-  border-end-end-radius: inherit;
-  corner-shape: inherit;
-  background-color: var(--pane-dim-color);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--pane-dim-exit) var(--motion-ease-out);
-}
-body:not(.is-mobile) .workspace-split.mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-active)::after {
-  opacity: var(--pane-dim-strength);
-  transition-duration: var(--pane-dim-enter);
-}
-
-/*
-   - Obsidian MOD :: Remove shadow
-   - Obsidian CORE :: File Explorer
-   - Obsidian CORE :: Command palette command (pinned)
-   - Obsidian CORE :: Outline
-
-   Obsidian Docs:
-   https://docs.obsidian.md/Reference/CSS+variables/Foundations/Icons
-
-   SVG Sources:
-   https://icones.js.org/
-   https://lucide.dev/icons/
-
-   SVG Converter:
-   https://yoksel.github.io/url-encoder/
-*/
-/* Obsidian CORE :: File Explorer */
-.workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:first-child {
-  d: path("M6.47 17.66C7.02 17.88 7.42 18.01 7.42 18.01C8.56 18.39 9.68 18.48 9.74 18.49C10.81 18.59 11.90 18.58 12.98 18.47C15.02 18.26 16.63 17.62 17.77 16.58C18.40 16.02 18.89 15.33 19.21 14.57C16.27 14.43 14.28 13.33 14.28 13.33C14.28 13.33 18.78 13.20 20.08 11.93C20.68 11.34 21.15 10.44 21.33 9.29C21.45 8.44 21.47 7.63 21.50 6.84C21.56 5.60 21.60 4.43 21.92 3.70C22.01 3.51 22.02 3.30 21.97 3.09C21.39 3.21 20.99 3.30 20.99 3.30C20.99 3.30 20.99 3.30 20.99 3.30C10.58 4.75 7.32 12.34 6.48 17.69ZM5.84 22.00C5.84 21.94 5.88 20.16 6.48 17.69");
-  stroke: currentColor;
-  stroke-width: var(--icon-stroke);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.theme-light .workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:first-child {
-  fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='black' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='.04'/%3E%3C/linearGradient%3E%3C/svg%3E#g") currentColor;
-}
-.theme-dark .workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:first-child {
-  fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='white' stop-opacity='.09'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='.04'/%3E%3C/linearGradient%3E%3C/svg%3E#g") currentColor;
-}
-.workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path:last-child {
-  d: path("M4.55 2.57C4.55 2.09 4.64 2.00 5.12 2.00L5.97 2.00C6.45 2.00 6.54 2.09 6.54 2.57L6.54 4.55L8.52 4.55C9.01 4.55 9.09 4.64 9.09 5.12L9.09 5.97C9.09 6.45 9.01 6.54 8.52 6.54L6.54 6.54L6.54 8.52C6.54 9.01 6.45 9.09 5.97 9.09L5.12 9.09C4.64 9.09 4.55 9.01 4.55 8.52L4.55 6.54L2.57 6.54C2.09 6.54 2.00 6.45 2.00 5.97L2.00 5.12C2.00 4.64 2.09 4.55 2.57 4.55L4.55 4.55Z");
-  fill: currentColor;
-  stroke: none;
-  transform-origin: 5.55px 5.55px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .workspace-tab-header[data-type=file-explorer]:hover .workspace-tab-header-inner-icon svg path:first-child {
-    animation: feather-squash 380ms;
-  }
-  .workspace-tab-header[data-type=file-explorer]:hover .workspace-tab-header-inner-icon svg path:last-child {
-    animation: sprout-pop 400ms var(--motion-ease-spring-gentle) 90ms backwards;
-  }
-  .workspace-tab-header[data-type=file-explorer]:active .workspace-tab-header-inner-icon svg path {
-    animation-play-state: paused;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .workspace-tab-header[data-type=file-explorer] .workspace-tab-header-inner-icon svg path {
-    animation: none !important;
-  }
-}
-@keyframes feather-squash {
-  0% {
-    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
-  }
-  30% {
-    d: path("M6.11 17.85C6.68 18.10 7.10 18.26 7.10 18.26C8.28 18.70 9.40 18.87 9.47 18.88C10.57 19.04 11.65 19.11 12.73 19.08C14.78 19.00 16.36 18.50 17.45 17.57C18.04 17.06 18.49 16.43 18.77 15.70C15.79 15.38 13.71 14.17 13.71 14.17C13.71 14.17 18.24 14.34 19.47 13.20C20.02 12.68 20.45 11.83 20.54 10.73C20.62 9.91 20.57 9.12 20.55 8.35C20.52 7.15 20.50 6.03 20.77 5.35C20.84 5.16 20.85 4.95 20.78 4.74C20.19 4.83 19.81 4.88 19.81 4.88C19.81 4.88 19.81 4.88 19.81 4.88C9.40 5.59 6.61 12.74 6.12 17.88ZM5.77 22.02C5.77 21.97 5.69 20.23 6.12 17.88");
-    animation-timing-function: linear(0, 0.008, 0.031, 0.065, 0.108, 0.156, 0.208, 0.262, 0.317, 0.372, 0.426, 0.479, 0.529, 0.576, 0.621, 0.662, 0.701, 0.736, 0.769, 0.799, 0.825, 0.85, 0.871, 0.891, 0.908, 0.923, 0.936, 0.948, 0.958, 0.966, 0.974, 0.98, 0.986, 0.99, 0.994, 0.997, 0.999, 1.001, 1.003, 1.004, 1);
-  }
-}
-@keyframes sprout-pop {
-  from {
-    scale: 0;
-  }
-}
-/* Obsidian CORE :: Command palette command (pinned) */
-.suggestion-item.mod-complex .suggestion-flair svg {
-  background-color: currentColor;
-  color: var(--interactive-accent);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23888888' d='M10.154 14H7.169q-.407 0-.59-.355q-.18-.355.054-.682l5.629-8.153q.153-.216.38-.286q.227-.07.48.022q.251.092.365.304q.113.212.082.463L12.865 11h3.587q.42 0 .595.383q.176.382-.095.71l-6.264 7.503q-.16.19-.386.242t-.448-.046q-.221-.098-.338-.297q-.116-.199-.085-.45z'/%3E%3C/svg%3E");
-}
-
-/* Obsidian CORE :: Outline */
-.workspace-tab-header[data-type=outline] .workspace-tab-header-inner-icon svg {
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h8'/%3E%3Cpath d='M3 12h8'/%3E%3Cpath d='M3 19h8'/%3E%3Cpath d='m15 8 3-3 3 3'/%3E%3Cpath d='m15 16 3 3 3-3'/%3E%3C/svg%3E");
-}
-
 /* OUTLINE :: View */
 .workspace-leaf-content[data-type=outline] {
   --outline-fade-height: var(--size-4-12);
@@ -2291,202 +2291,6 @@ body:not(.is-mobile) .workspace-split.mod-root:has(.workspace-tabs.mod-active) .
     background-color: var(--nav-hover-bg);
   }
 }
-/* CHECKBOX INPUT ELEMENT :: Unique Checkbox */
-body {
-  --checklist-done-decoration: none;
-  --checklist-done-mix: 50%;
-  --checklist-done-color: color-mix(in srgb, var(--text-bold) var(--checklist-done-mix), var(--background-base));
-  --task-box-slot: 1.08em;
-  --task-box-size: 1em;
-  --task-box-radius: 36%;
-  --task-box-offset-y: calc((1ex - 1cap) / 2);
-  --task-box-border-width: 0.125em;
-  --task-box-border-color: color-mix(in srgb, var(--list-marker-color) calc(var(--list-bullet-opacity) * 100%), transparent);
-  --task-box-border-color-hover: color-mix(in srgb, var(--interactive-accent) 55%, var(--task-box-border-color));
-  --task-box-press-y: 0.07em;
-  --task-box-press-scale: 0.94;
-  --task-box-dur-press: 126ms;
-  --task-box-dur-release: 311ms;
-  --task-box-ease-press: linear(0, 0.036, 0.113, 0.207, 0.323, 0.419, 0.507, 0.585, 0.664, 0.722, 0.77, 0.818, 0.851, 0.878, 0.901, 0.922, 0.937, 0.949, 0.959, 0.968, 0.974, 0.979, 0.984, 0.987, 0.989, 0.992, 0.993, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 0.999, 0.999, 0.999, 0.999, 0.999, 1, 1, 1);
-  --task-box-ease-release: linear(0, 0.026, 0.09, 0.168, 0.259, 0.346, 0.434, 0.51, 0.583, 0.644, 0.701, 0.748, 0.79, 0.824, 0.855, 0.879, 0.9, 0.917, 0.932, 0.944, 0.954, 0.963, 0.969, 0.975, 0.98, 0.983, 0.986, 0.989, 0.991, 0.993, 0.994, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 0.999, 0.999, 0.999, 1);
-  --task-mark-icon: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.64'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M7.44%2012.36L10.32%2015.24L16.56%209.48'%2F%3E%3C%2Fsvg%3E");
-}
-
-/*  Slot  */
-input.task-list-item-checkbox {
-  -webkit-appearance: none;
-  appearance: none;
-  --checkbox-size: var(--task-box-slot);
-  --task-box-ring: var(--task-box-border-color);
-  --task-box-y: 0em;
-  --task-box-scale: 1;
-  display: inline-grid;
-  place-items: center;
-  padding: 0;
-  border: none;
-  background: none;
-  position: relative;
-  cursor: pointer;
-  font: inherit;
-  vertical-align: middle;
-}
-
-input.task-list-item-checkbox:checked,
-input.task-list-item-checkbox:checked:hover {
-  background-color: transparent;
-}
-
-.markdown-reading-view .task-list-item-checkbox {
-  top: var(--task-box-offset-y);
-}
-
-.markdown-reading-view ul > li.task-list-item > .task-list-item-checkbox,
-.markdown-reading-view ul > li.task-list-item > p > .task-list-item-checkbox {
-  margin-inline-start: calc(-0.8em - var(--checkbox-size) / 2);
-}
-
-.markdown-source-view.mod-cm6 .HyperMD-task-line > .task-list-label {
-  margin-inline-start: 0;
-}
-
-.markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
-  top: var(--task-box-offset-y);
-  margin-inline-start: calc(var(--list-padding-inline-start) + (var(--list-bullet-width) - var(--checkbox-size)) / 2);
-}
-
-/*  Box and Mark  */
-input[type=checkbox].task-list-item-checkbox::before,
-input[type=checkbox].task-list-item-checkbox::after {
-  content: "";
-  grid-area: 1/1;
-  position: static;
-  width: var(--task-box-size);
-  height: var(--task-box-size);
-  transform: translateY(var(--task-box-y)) scale(var(--task-box-scale));
-  will-change: transform;
-}
-
-input[type=checkbox].task-list-item-checkbox::before {
-  border-radius: var(--task-box-radius);
-  box-shadow: inset 0 0 0 var(--task-box-border-width) var(--task-box-ring);
-  transition: background-color var(--nav-row-dur-out) var(--motion-ease-standard), box-shadow var(--nav-row-dur-out) var(--motion-ease-standard), transform var(--task-box-dur-release) var(--task-box-ease-release);
-}
-
-input[type=checkbox].task-list-item-checkbox::after {
-  background-color: var(--checkbox-marker-color);
-  mask: var(--task-mark-icon) center/100% no-repeat;
-  opacity: 0;
-  transition: opacity var(--motion-dur-quick) ease, transform var(--task-box-dur-release) var(--task-box-ease-release);
-}
-
-/*  States  */
-@media (hover: hover) and (pointer: fine) {
-  input.task-list-item-checkbox:hover:not(:checked) {
-    --task-box-ring: var(--task-box-border-color-hover);
-  }
-  input[type=checkbox].task-list-item-checkbox:hover::before {
-    transition-duration: var(--nav-row-dur-in), var(--nav-row-dur-in), var(--task-box-dur-release);
-  }
-  input[type=checkbox].task-list-item-checkbox:checked:hover::before {
-    background-color: var(--checkbox-color-hover);
-  }
-}
-input.task-list-item-checkbox:checked {
-  --task-box-ring: transparent;
-}
-
-input[type=checkbox].task-list-item-checkbox:checked::before {
-  background-color: var(--checkbox-color);
-}
-
-input[type=checkbox].task-list-item-checkbox:checked::after {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  input.task-list-item-checkbox:active {
-    --task-box-y: var(--task-box-press-y);
-    --task-box-scale: var(--task-box-press-scale);
-  }
-  input[type=checkbox].task-list-item-checkbox:active::before {
-    transition: background-color var(--nav-row-dur-in) var(--motion-ease-standard), box-shadow var(--nav-row-dur-in) var(--motion-ease-standard), transform var(--task-box-dur-press) var(--task-box-ease-press);
-  }
-  input[type=checkbox].task-list-item-checkbox:active::after {
-    transition: opacity var(--motion-dur-quick) ease, transform var(--task-box-dur-press) var(--task-box-ease-press);
-  }
-}
-/*  Completed Task Text Styling  */
-.HyperMD-task-line,
-.task-list-item {
-  transition: color var(--motion-dur-base) ease;
-}
-
-/* BULLET LIST ELEMENT :: Collapsed list bullets animation */
-body {
-  --list-marker-color-collapsed: var(--text-faint);
-  --list-bullet-size: 0.3em;
-  --list-bullet-opacity: 0.75;
-  --list-bullet-width: 0.45em;
-}
-
-.markdown-source-view.mod-cm6 .cm-line:hover .cm-fold-indicator .collapse-indicator,
-.markdown-source-view.mod-cm6 .cm-fold-indicator.is-collapsed .collapse-indicator {
-  opacity: 0; /* Hide collapse-indicator */
-}
-
-.markdown-source-view.mod-cm6 .cm-formatting-list-ul {
-  margin-right: 0;
-}
-
-.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet {
-  width: var(--list-bullet-width);
-}
-
-@keyframes bullet-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--list-marker-color-collapsed) 12%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--list-marker-color-collapsed) 45%, transparent);
-  }
-}
-li.is-collapsed .list-bullet:after,
-.is-collapsed ~ .cm-formatting-list .list-bullet:after {
-  animation: bullet-pulse 2.4s ease-in-out infinite;
-  border-radius: 50%;
-}
-
-.list-bullet:after {
-  opacity: var(--list-bullet-opacity);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .list-bullet:hover::after {
-    background-color: var(--list-marker-color-collapsed);
-    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--list-marker-color-collapsed) 22%, transparent);
-    border-radius: 50%;
-  }
-}
-.markdown-source-view.mod-cm6 .cm-indent::before {
-  border-inline-end: 2px solid var(--indentation-guide-color);
-}
-
-.markdown-source-view.mod-cm6.is-live-preview .cm-indent::before {
-  --indentation-guide-editing-indent: 0.85em;
-  margin-inline-start: var(--indentation-guide-editing-indent);
-}
-
-.cm-s-obsidian .cm-formatting-list {
-  color: var(--text-faint);
-}
-
-/* Outliner plugin — list bullet size override */
-.outliner-plugin-better-lists .list-bullet::after {
-  width: var(--list-bullet-size);
-  height: var(--list-bullet-size);
-  background-color: var(--text-faint);
-}
-
 /* HEADINGS :: Size variables (Obsidian reads --h1-size → --h6-size natively) */
 body {
   --h1-size: 1.802em;
@@ -2796,6 +2600,202 @@ iframe.external-embed {
 }
 .cm-content .image-embed:has(> .image-wrapper > iframe.external-embed) > .image-wrapper {
   width: 100%;
+}
+
+/* CHECKBOX INPUT ELEMENT :: Unique Checkbox */
+body {
+  --checklist-done-decoration: none;
+  --checklist-done-mix: 50%;
+  --checklist-done-color: color-mix(in srgb, var(--text-bold) var(--checklist-done-mix), var(--background-base));
+  --task-box-slot: 1.08em;
+  --task-box-size: 1em;
+  --task-box-radius: 36%;
+  --task-box-offset-y: calc((1ex - 1cap) / 2);
+  --task-box-border-width: 0.125em;
+  --task-box-border-color: color-mix(in srgb, var(--list-marker-color) calc(var(--list-bullet-opacity) * 100%), transparent);
+  --task-box-border-color-hover: color-mix(in srgb, var(--interactive-accent) 55%, var(--task-box-border-color));
+  --task-box-press-y: 0.07em;
+  --task-box-press-scale: 0.94;
+  --task-box-dur-press: 126ms;
+  --task-box-dur-release: 311ms;
+  --task-box-ease-press: linear(0, 0.036, 0.113, 0.207, 0.323, 0.419, 0.507, 0.585, 0.664, 0.722, 0.77, 0.818, 0.851, 0.878, 0.901, 0.922, 0.937, 0.949, 0.959, 0.968, 0.974, 0.979, 0.984, 0.987, 0.989, 0.992, 0.993, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 0.999, 0.999, 0.999, 0.999, 0.999, 1, 1, 1);
+  --task-box-ease-release: linear(0, 0.026, 0.09, 0.168, 0.259, 0.346, 0.434, 0.51, 0.583, 0.644, 0.701, 0.748, 0.79, 0.824, 0.855, 0.879, 0.9, 0.917, 0.932, 0.944, 0.954, 0.963, 0.969, 0.975, 0.98, 0.983, 0.986, 0.989, 0.991, 0.993, 0.994, 0.995, 0.996, 0.997, 0.997, 0.998, 0.998, 0.999, 0.999, 0.999, 1);
+  --task-mark-icon: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.64'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M7.44%2012.36L10.32%2015.24L16.56%209.48'%2F%3E%3C%2Fsvg%3E");
+}
+
+/*  Slot  */
+input.task-list-item-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  --checkbox-size: var(--task-box-slot);
+  --task-box-ring: var(--task-box-border-color);
+  --task-box-y: 0em;
+  --task-box-scale: 1;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  position: relative;
+  cursor: pointer;
+  font: inherit;
+  vertical-align: middle;
+}
+
+input.task-list-item-checkbox:checked,
+input.task-list-item-checkbox:checked:hover {
+  background-color: transparent;
+}
+
+.markdown-reading-view .task-list-item-checkbox {
+  top: var(--task-box-offset-y);
+}
+
+.markdown-reading-view ul > li.task-list-item > .task-list-item-checkbox,
+.markdown-reading-view ul > li.task-list-item > p > .task-list-item-checkbox {
+  margin-inline-start: calc(-0.8em - var(--checkbox-size) / 2);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-task-line > .task-list-label {
+  margin-inline-start: 0;
+}
+
+.markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
+  top: var(--task-box-offset-y);
+  margin-inline-start: calc(var(--list-padding-inline-start) + (var(--list-bullet-width) - var(--checkbox-size)) / 2);
+}
+
+/*  Box and Mark  */
+input[type=checkbox].task-list-item-checkbox::before,
+input[type=checkbox].task-list-item-checkbox::after {
+  content: "";
+  grid-area: 1/1;
+  position: static;
+  width: var(--task-box-size);
+  height: var(--task-box-size);
+  transform: translateY(var(--task-box-y)) scale(var(--task-box-scale));
+  will-change: transform;
+}
+
+input[type=checkbox].task-list-item-checkbox::before {
+  border-radius: var(--task-box-radius);
+  box-shadow: inset 0 0 0 var(--task-box-border-width) var(--task-box-ring);
+  transition: background-color var(--nav-row-dur-out) var(--motion-ease-standard), box-shadow var(--nav-row-dur-out) var(--motion-ease-standard), transform var(--task-box-dur-release) var(--task-box-ease-release);
+}
+
+input[type=checkbox].task-list-item-checkbox::after {
+  background-color: var(--checkbox-marker-color);
+  mask: var(--task-mark-icon) center/100% no-repeat;
+  opacity: 0;
+  transition: opacity var(--motion-dur-quick) ease, transform var(--task-box-dur-release) var(--task-box-ease-release);
+}
+
+/*  States  */
+@media (hover: hover) and (pointer: fine) {
+  input.task-list-item-checkbox:hover:not(:checked) {
+    --task-box-ring: var(--task-box-border-color-hover);
+  }
+  input[type=checkbox].task-list-item-checkbox:hover::before {
+    transition-duration: var(--nav-row-dur-in), var(--nav-row-dur-in), var(--task-box-dur-release);
+  }
+  input[type=checkbox].task-list-item-checkbox:checked:hover::before {
+    background-color: var(--checkbox-color-hover);
+  }
+}
+input.task-list-item-checkbox:checked {
+  --task-box-ring: transparent;
+}
+
+input[type=checkbox].task-list-item-checkbox:checked::before {
+  background-color: var(--checkbox-color);
+}
+
+input[type=checkbox].task-list-item-checkbox:checked::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input.task-list-item-checkbox:active {
+    --task-box-y: var(--task-box-press-y);
+    --task-box-scale: var(--task-box-press-scale);
+  }
+  input[type=checkbox].task-list-item-checkbox:active::before {
+    transition: background-color var(--nav-row-dur-in) var(--motion-ease-standard), box-shadow var(--nav-row-dur-in) var(--motion-ease-standard), transform var(--task-box-dur-press) var(--task-box-ease-press);
+  }
+  input[type=checkbox].task-list-item-checkbox:active::after {
+    transition: opacity var(--motion-dur-quick) ease, transform var(--task-box-dur-press) var(--task-box-ease-press);
+  }
+}
+/*  Completed Task Text Styling  */
+.HyperMD-task-line,
+.task-list-item {
+  transition: color var(--motion-dur-base) ease;
+}
+
+/* BULLET LIST ELEMENT :: Collapsed list bullets animation */
+body {
+  --list-marker-color-collapsed: var(--text-faint);
+  --list-bullet-size: 0.3em;
+  --list-bullet-opacity: 0.75;
+  --list-bullet-width: 0.45em;
+}
+
+.markdown-source-view.mod-cm6 .cm-line:hover .cm-fold-indicator .collapse-indicator,
+.markdown-source-view.mod-cm6 .cm-fold-indicator.is-collapsed .collapse-indicator {
+  opacity: 0; /* Hide collapse-indicator */
+}
+
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul {
+  margin-right: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet {
+  width: var(--list-bullet-width);
+}
+
+@keyframes bullet-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--list-marker-color-collapsed) 12%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--list-marker-color-collapsed) 45%, transparent);
+  }
+}
+li.is-collapsed .list-bullet:after,
+.is-collapsed ~ .cm-formatting-list .list-bullet:after {
+  animation: bullet-pulse 2.4s ease-in-out infinite;
+  border-radius: 50%;
+}
+
+.list-bullet:after {
+  opacity: var(--list-bullet-opacity);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list-bullet:hover::after {
+    background-color: var(--list-marker-color-collapsed);
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--list-marker-color-collapsed) 22%, transparent);
+    border-radius: 50%;
+  }
+}
+.markdown-source-view.mod-cm6 .cm-indent::before {
+  border-inline-end: 2px solid var(--indentation-guide-color);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-indent::before {
+  --indentation-guide-editing-indent: 0.85em;
+  margin-inline-start: var(--indentation-guide-editing-indent);
+}
+
+.cm-s-obsidian .cm-formatting-list {
+  color: var(--text-faint);
+}
+
+/* Outliner plugin — list bullet size override */
+.outliner-plugin-better-lists .list-bullet::after {
+  width: var(--list-bullet-size);
+  height: var(--list-bullet-size);
+  background-color: var(--text-faint);
 }
 
 /* COLOR REF :: Swatches */
