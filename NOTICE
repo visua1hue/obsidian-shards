@@ -1,11 +1,6 @@
 Third-party notices
 
-obsidian-shards adapts code from the MIT-licensed projects below.
-
-Baseline
-https://github.com/aaaaalexis/obsidian-baseline
-Copyright (c) 2026 svnaxis
-Adapted in: src/features/_compact-actions.scss
+obsidian-shards adapts code from the MIT-licensed project below.
 
 Shimmering Focus
 https://github.com/chrisgrieser/shimmering-focus
@@ -21,7 +16,7 @@ The tab design in src/features/_dynamic-tabs.scss is inspired by AnuPpuccin's
 alternate tabs. AnuPpuccin is licensed under GPL-3.0; none of its code is
 included here.
 
-Baseline and Shimmering Focus are distributed under the MIT License:
+Shimmering Focus is distributed under the MIT License:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
