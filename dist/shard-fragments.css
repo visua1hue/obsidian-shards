@@ -193,7 +193,7 @@ body:not(.show-ribbon) .workspace-ribbon.mod-left {
   display: none; /* mod left */
 }
 
-::-webkit-scrollbar {
+body.is-mobile ::-webkit-scrollbar {
   display: none;
 }
 
@@ -479,7 +479,7 @@ body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs > .workspace-tab-
 body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs::after {
   content: "";
   position: absolute;
-  inset: var(--header-height) 0 0;
+  inset: var(--header-height) var(--scrollbar-width) 0 0;
   z-index: 1;
   border-end-start-radius: inherit;
   border-end-end-radius: inherit;
@@ -1687,6 +1687,54 @@ body:not(.is-phone) .vertical-tab-header-group-items {
     transition: none !important;
   }
 }
+/* LAYOUT :: Scrollbars */
+@property --scrollbar-thumb-mix {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+body:not(.is-mobile) {
+  --scrollbar-thumb-mix-rest: 25%;
+  --scrollbar-thumb-mix-active: 50%;
+  scrollbar-color: auto;
+}
+body:not(.is-mobile) * {
+  --scrollbar-thumb-mix: 0%;
+}
+body:not(.is-mobile) :is(:hover, :active) {
+  --scrollbar-thumb-mix: var(--scrollbar-thumb-mix-rest);
+}
+body:not(.is-mobile) :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container) {
+  transition: --scrollbar-thumb-mix var(--nav-row-dur-out) var(--motion-ease-standard);
+}
+body:not(.is-mobile) :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container):is(:hover, :active) {
+  transition-duration: var(--nav-row-dur-in);
+}
+body:not(.is-mobile) ::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-height);
+  background-color: transparent;
+}
+body:not(.is-mobile) ::-webkit-scrollbar-track,
+body:not(.is-mobile) ::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+body:not(.is-mobile) ::-webkit-scrollbar-thumb {
+  min-height: 45px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--scrollbar-border-width);
+  border-radius: var(--scrollbar-radius);
+  background-clip: padding-box;
+  background-color: color-mix(in oklch, var(--text-faint) var(--scrollbar-thumb-mix), transparent);
+}
+body:not(.is-mobile) ::-webkit-scrollbar-thumb:is(:hover, :active) {
+  background-color: color-mix(in oklch, var(--text-faint) var(--scrollbar-thumb-mix-active), transparent);
+}
+body:not(.is-mobile) .workspace-leaf-content ::-webkit-scrollbar-track {
+  margin-block: calc(var(--panel-radius) * 0.75);
+}
+
 /* COMMAND PALETTE :: Adjustments */
 .modal-bg {
   position: absolute;

@@ -1,0 +1,58 @@
+/* LAYOUT :: Scrollbars */
+
+@property --scrollbar-thumb-mix {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+body:not(.is-mobile) {
+  --scrollbar-thumb-mix-rest: 25%;
+  --scrollbar-thumb-mix-active: 50%;
+  scrollbar-color: auto;
+
+  * {
+    --scrollbar-thumb-mix: 0%;
+  }
+
+  :is(:hover, :active) {
+    --scrollbar-thumb-mix: var(--scrollbar-thumb-mix-rest);
+  }
+
+  :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container) {
+    transition: --scrollbar-thumb-mix var(--nav-row-dur-out) var(--motion-ease-standard);
+
+    &:is(:hover, :active) {
+      transition-duration: var(--nav-row-dur-in);
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-height);
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 45px;
+    border-style: solid;
+    border-color: transparent;
+    border-width: var(--scrollbar-border-width);
+    border-radius: var(--scrollbar-radius);
+    background-clip: padding-box;
+    background-color: color-mix(in oklch, var(--text-faint) var(--scrollbar-thumb-mix), transparent);
+
+    &:is(:hover, :active) {
+      background-color: color-mix(in oklch, var(--text-faint) var(--scrollbar-thumb-mix-active), transparent);
+    }
+  }
+
+  .workspace-leaf-content ::-webkit-scrollbar-track {
+    margin-block: calc(var(--panel-radius) * 0.75);
+  }
+}

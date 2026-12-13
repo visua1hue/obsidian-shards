@@ -14,7 +14,7 @@ body:not(.is-mobile) {
     &::after {
       content: '';
       position: absolute;
-      inset: var(--header-height) 0 0;
+      inset: var(--header-height) var(--scrollbar-width) 0 0;
       z-index: 1;
       border-end-start-radius: inherit;
       border-end-end-radius: inherit;
