@@ -102,6 +102,7 @@ body:is(.theme-dark) {
   --pane-frame-color: var(--color-base-00);
   --surface-line: var(--workspace-background);
   --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
+  --background-modifier-form-field: var(--background-base);
   --color-accent: var(--interactive-accent);
   --interactive-accent: var(--accent-ext-shinyfocus);
   --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.075) c h);
@@ -152,6 +153,7 @@ body:is(.theme-light) {
   --pane-frame-color: var(--color-base-00);
   --surface-line: var(--color-base-25);
   --modal-border-color: var(--surface-line);
+  --background-modifier-form-field: var(--background-base);
   --color-accent: var(--interactive-accent);
   --interactive-accent: var(--accent-ext-shinyfocus);
   --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.075) c h);
