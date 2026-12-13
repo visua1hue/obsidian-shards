@@ -125,7 +125,7 @@ body:not(.is-mobile) {
       isolation: isolate;
       align-items: center;
       padding-block: 0;
-      padding-inline: calc(var(--size-2-3) + (var(--icon-s) - var(--icon-xs)) / 2 + var(--icon-xs) * 6 / 24 - var(--icon-s) * 2 / 24 - (var(--nav-row-height) - var(--icon-s)) / 2);
+      padding-inline: calc(var(--sidebar-edge-padding) - (var(--nav-row-height) - var(--icon-s)) / 2);
       margin: 0 !important;
       gap: 0;
 

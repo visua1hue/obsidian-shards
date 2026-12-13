@@ -44,6 +44,9 @@ body {
     color var(--nav-row-dur-in) var(--motion-ease-standard),
     opacity var(--nav-row-dur-in) var(--motion-ease-standard),
     background-color var(--nav-row-dur-in) var(--motion-ease-standard);
+  --nav-collapse-icon-size: calc(var(--icon-xs) * 2 / 3);
+  --nav-collapse-icon-stroke-width: calc(var(--icon-xs-stroke-width) * 1.875);
+  --sidebar-edge-padding: calc(var(--size-2-3) + (var(--icon-s) - var(--icon-xs)) / 2 + var(--icon-xs) * 6 / 24 - var(--icon-s) * 2 / 24);
 
   --nav-section-dur-base: calc(var(--motion-dur-quick) * 1.5);
   --nav-section-dur-height-enter: var(--nav-section-dur-base);

@@ -5,7 +5,7 @@ body.is-mobile .workspace-drawer-vault-actions .clickable-icon:has(> .svg-icon.h
 
 body:not(.is-mobile) .workspace-split.mod-left-split {
   .workspace-sidedock-vault-profile {
-    --vault-action-pad: calc(var(--size-2-3) + (var(--icon-s) - var(--icon-xs)) / 2 + var(--icon-xs) * 6 / 24 - var(--icon-s) * 2 / 24);
+    --vault-action-pad: var(--sidebar-edge-padding);
     --vault-rest-pad: var(--size-4-3);
     --vault-clip-start: calc(var(--size-2-3) * 2 + var(--icon-s) - var(--vault-rest-pad));
     --vault-clip-end: calc(var(--size-2-3) + var(--icon-s) + var(--vault-action-pad) - var(--vault-rest-pad));
