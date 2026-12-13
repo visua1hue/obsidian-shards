@@ -81,16 +81,16 @@ body {
 }
 
 body:is(.theme-dark) {
-  /* Default Dark Palette */
-  --color-base-00: #1c1c1c;
-  --color-base-05: #212121;
-  --color-base-10: #232323;
-  --color-base-20: #282828;
-  --color-base-25: #2e2e2e;
-  --color-base-30: #333333;
-  --color-base-35: #3f3f3f;
-  --color-base-40: #555555;
-  --color-base-50: #666666;
+  /* Default – Dark Mode Palette */
+  --color-base-00: oklch(22.64% 0 0);
+  --color-base-05: oklch(24.78% 0 0);
+  --color-base-10: oklch(25.62% 0 0);
+  --color-base-20: oklch(27.68% 0 0);
+  --color-base-25: oklch(30.12% 0 0);
+  --color-base-30: oklch(32.11% 0 0);
+  --color-base-35: oklch(36.77% 0 0);
+  --color-base-40: oklch(44.95% 0 0);
+  --color-base-50: oklch(51.03% 0 0);
   --background-base: var(--color-base-00);
   --workspace-background: var(--color-base-20);
   --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
@@ -131,6 +131,16 @@ body:is(.theme-dark) {
 }
 
 body:is(.theme-light) {
+  /* Default – Light Mode Palette */
+  --color-base-00: oklch(100% 0 0);
+  --color-base-05: oklch(99.11% 0 0);
+  --color-base-10: oklch(98.51% 0 0);
+  --color-base-20: oklch(97.31% 0 0);
+  --color-base-25: oklch(95.21% 0 0);
+  --color-base-30: oklch(91.89% 0 0);
+  --color-base-35: oklch(88.84% 0 0);
+  --color-base-40: oklch(79.84% 0 0);
+  --color-base-50: oklch(74.12% 0 0);
   --background-base: var(--color-base-00);
   --workspace-background: var(--color-base-20);
   --sidedock-background: var(--color-base-05);
