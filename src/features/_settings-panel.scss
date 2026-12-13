@@ -159,6 +159,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 
   &::before {
     content: "Files and Links";
+    display: block;
     font-size: var(--font-ui-small);
     text-transform: none;
   }

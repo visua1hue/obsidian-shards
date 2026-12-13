@@ -1346,6 +1346,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 }
 .vertical-tab-nav-item[data-setting-id=file] .vertical-tab-nav-item-title::before {
   content: "Files and Links";
+  display: block;
   font-size: var(--font-ui-small);
   text-transform: none;
 }
@@ -2053,6 +2054,7 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
 
 /* LAYOUT :: Optical Centering */
 .tree-item-self::before,
+.vertical-tab-nav-item[data-setting-id=file] .vertical-tab-nav-item-title::before,
 :is(.tree-item-inner,
 .menu-item-title,
 .workspace-tab-header-inner-title,

@@ -1,6 +1,7 @@
 /* LAYOUT :: Optical Centering */
 
 .tree-item-self::before,
+.vertical-tab-nav-item[data-setting-id="file"] .vertical-tab-nav-item-title::before,
 :is(
   .tree-item-inner,
   .menu-item-title,
