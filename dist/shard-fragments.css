@@ -2051,6 +2051,17 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h8'/%3E%3Cpath d='M3 12h8'/%3E%3Cpath d='M3 19h8'/%3E%3Cpath d='m15 8 3-3 3 3'/%3E%3Cpath d='m15 16 3 3 3-3'/%3E%3C/svg%3E");
 }
 
+/* LAYOUT :: Optical Centering */
+.tree-item-self::before,
+:is(.tree-item-inner,
+.menu-item-title,
+.workspace-tab-header-inner-title,
+.vertical-tab-nav-item-title,
+.suggestion-title) {
+  padding-block: calc((1lh - 1cap) / 2);
+  text-box: trim-both cap alphabetic;
+}
+
 /* FEXP :: Adjustments */
 .tree-item-self,
 .tree-item-self.mod-collapsible {
