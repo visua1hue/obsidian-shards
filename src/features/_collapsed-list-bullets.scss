@@ -1,4 +1,11 @@
 /* BULLET LIST ELEMENT :: Collapsed list bullets animation */
+body {
+  --list-marker-color-collapsed: var(--text-faint);
+  --list-bullet-size: 0.3em;
+  --list-bullet-opacity: 0.75;
+  --list-bullet-width: 0.45em;
+}
+
 .markdown-source-view.mod-cm6
   .cm-line:hover
   .cm-fold-indicator
@@ -11,6 +18,10 @@
 
 .markdown-source-view.mod-cm6 .cm-formatting-list-ul {
   margin-right: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet {
+  width: var(--list-bullet-width);
 }
 
 @keyframes bullet-pulse {
@@ -33,7 +44,7 @@ li.is-collapsed .list-bullet:after,
 }
 
 .list-bullet:after {
-  opacity: 0.75;
+  opacity: var(--list-bullet-opacity);
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -73,8 +73,6 @@ body {
   --input-shadow-focus: 0 0 6px 2px oklch(from var(--divider-color) l c h / 0.35);
   --input-transition: box-shadow var(--motion-dur-base) var(--motion-ease-out);
   --embed-block-shadow-hover: inset 0 0 0 1.5px var(--background-modifier-hover);
-  --list-marker-color-collapsed: var(--text-faint);
-  --list-bullet-size: 0.3em;
   --checkbox-border-color: var(--text-muted);
   --checkbox-radius: 25%;
   --link-color: var(--interactive-accent);
@@ -2438,6 +2436,13 @@ input.task-list-item-checkbox::after {
   }
 }
 /* BULLET LIST ELEMENT :: Collapsed list bullets animation */
+body {
+  --list-marker-color-collapsed: var(--text-faint);
+  --list-bullet-size: 0.3em;
+  --list-bullet-opacity: 0.75;
+  --list-bullet-width: 0.45em;
+}
+
 .markdown-source-view.mod-cm6 .cm-line:hover .cm-fold-indicator .collapse-indicator,
 .markdown-source-view.mod-cm6 .cm-fold-indicator.is-collapsed .collapse-indicator {
   opacity: 0; /* Hide collapse-indicator */
@@ -2445,6 +2450,10 @@ input.task-list-item-checkbox::after {
 
 .markdown-source-view.mod-cm6 .cm-formatting-list-ul {
   margin-right: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet {
+  width: var(--list-bullet-width);
 }
 
 @keyframes bullet-pulse {
@@ -2462,7 +2471,7 @@ li.is-collapsed .list-bullet:after,
 }
 
 .list-bullet:after {
-  opacity: 0.75;
+  opacity: var(--list-bullet-opacity);
 }
 
 @media (hover: hover) and (pointer: fine) {
