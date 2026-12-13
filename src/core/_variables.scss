@@ -56,6 +56,7 @@ body {
   --nav-section-dur-exit: var(--nav-section-dur-base);
   --nav-section-dur-content-exit: var(--motion-dur-quick);
   --nav-section-hover-delay: calc(var(--motion-dur-quick) * 1.25);
+  --nav-section-leave-delay: calc(var(--nav-section-hover-delay) * 2);
 
   --divider-width: 2px;
   --modal-border-width: calc(round(var(--divider-width) * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));

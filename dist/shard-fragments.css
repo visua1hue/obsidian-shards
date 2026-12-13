@@ -52,6 +52,7 @@ body {
   --nav-section-dur-exit: var(--nav-section-dur-base);
   --nav-section-dur-content-exit: var(--motion-dur-quick);
   --nav-section-hover-delay: calc(var(--motion-dur-quick) * 1.25);
+  --nav-section-leave-delay: calc(var(--nav-section-hover-delay) * 2);
   --divider-width: 2px;
   --modal-border-width: calc(round(var(--divider-width) * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
   --modal-dim-opacity: 0.85;
@@ -663,11 +664,11 @@ body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .w
   overflow: visible;
   opacity: 0;
   clip-path: inset(0 0 var(--sidebar-tabs-reveal-offset) 0);
-  transition: opacity var(--nav-section-dur-content-exit) var(--motion-ease-out), clip-path var(--nav-section-dur-exit) var(--motion-ease-out);
+  transition: opacity var(--nav-section-dur-content-exit) var(--motion-ease-out) var(--nav-section-leave-delay), clip-path var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay);
 }
 body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-top) > .workspace-tab-container {
   box-shadow: 0 calc(-1 * (var(--divider-width) + var(--pane-frame-width, 0px))) 0 calc(-1 * var(--pane-frame-width, 0px)) var(--sidebar-tabs-divider-color, var(--divider-color));
-  transition: translate var(--nav-section-dur-exit) var(--motion-ease-out);
+  transition: translate var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay);
 }
 body:not(.show-sidebar-header-buttons) :is(.mod-left-split, .mod-right-split):not(:has(.workspace-leaf-resize-handle.is-active)) .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container:hover) > .workspace-tab-header-container::after {
   height: var(--header-height);
@@ -1625,7 +1626,7 @@ body {
   mask-mode: alpha;
   mask-repeat: no-repeat;
   mask-position: center;
-  transition: transform var(--nav-section-dur-exit) var(--motion-ease-out), background-color var(--nav-section-dur-exit) var(--motion-ease-out);
+  transition: transform var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay), background-color var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay);
 }
 @media (hover: hover) and (pointer: fine) {
   .vertical-tab-header-group-title:hover {
@@ -1651,7 +1652,7 @@ body {
   will-change: opacity;
   interpolate-size: allow-keywords; /* lets height 0 -> auto animate */
   contain: layout;
-  transition: height var(--nav-section-dur-exit) var(--motion-ease-out), opacity var(--nav-section-dur-content-exit) var(--motion-ease-out);
+  transition: height var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay), opacity var(--nav-section-dur-content-exit) var(--motion-ease-out) var(--nav-section-leave-delay);
 }
 
 body:not(.is-phone) .vertical-tab-header-group-items {

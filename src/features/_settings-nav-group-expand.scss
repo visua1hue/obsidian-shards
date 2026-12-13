@@ -39,8 +39,8 @@ body {
     mask-mode: alpha;
     mask-repeat: no-repeat;
     mask-position: center;
-    transition: transform var(--nav-section-dur-exit) var(--motion-ease-out),
-      background-color var(--nav-section-dur-exit) var(--motion-ease-out);
+    transition: transform var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay),
+      background-color var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -69,8 +69,8 @@ body {
   interpolate-size: allow-keywords; /* lets height 0 -> auto animate */
   contain: layout;
   transition:
-    height var(--nav-section-dur-exit) var(--motion-ease-out),
-    opacity var(--nav-section-dur-content-exit) var(--motion-ease-out);
+    height var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay),
+    opacity var(--nav-section-dur-content-exit) var(--motion-ease-out) var(--nav-section-leave-delay);
 }
 
 body:not(.is-phone) .vertical-tab-header-group-items {

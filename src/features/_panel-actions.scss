@@ -187,15 +187,15 @@ body:not(.show-sidebar-header-buttons) {
         opacity: 0;
         clip-path: inset(0 0 var(--sidebar-tabs-reveal-offset) 0);
         transition:
-          opacity var(--nav-section-dur-content-exit) var(--motion-ease-out),
-          clip-path var(--nav-section-dur-exit) var(--motion-ease-out);
+          opacity var(--nav-section-dur-content-exit) var(--motion-ease-out) var(--nav-section-leave-delay),
+          clip-path var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay);
       }
     }
 
     > .workspace-tab-container {
       box-shadow: 0 calc(-1 * (var(--divider-width) + var(--pane-frame-width, 0px))) 0 calc(-1 * var(--pane-frame-width, 0px))
             var(--sidebar-tabs-divider-color, var(--divider-color));
-      transition: translate var(--nav-section-dur-exit) var(--motion-ease-out);
+      transition: translate var(--nav-section-dur-exit) var(--motion-ease-out) var(--nav-section-leave-delay);
     }
   }
 
