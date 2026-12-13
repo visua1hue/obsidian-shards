@@ -27,6 +27,9 @@ body {
   --nav-section-dur-content-exit: var(--motion-dur-quick);
   --nav-section-hover-delay: calc(var(--motion-dur-quick) * 1.25);
 
+  --link-dur-in: var(--motion-dur-quick);
+  --link-dur-out: var(--motion-dur-base);
+
   --divider-width: 2px;
   --modal-border-width: calc(round(var(--divider-width) * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
   --prompt-border-width: var(--modal-border-width);
