@@ -2377,7 +2377,6 @@ h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
 
 /* HEADINGS :: Formatting Marks */
 .cm-line.HyperMD-header .cm-formatting-header {
-  font-size: var(--font-text-size);
   font-weight: 500;
   color: var(--text-faint);
 }
