@@ -1342,12 +1342,14 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 /* "Files and links" -> capitalize would yield "Files And Links"; override
    with the correct title case since text-transform can't skip minor words */
 .vertical-tab-nav-item[data-setting-id=file] .vertical-tab-nav-item-title {
-  font-size: 0;
+  position: relative;
+  visibility: hidden;
 }
 .vertical-tab-nav-item[data-setting-id=file] .vertical-tab-nav-item-title::before {
   content: "Files and Links";
-  display: block;
-  font-size: var(--font-ui-small);
+  position: absolute;
+  inset: 0;
+  visibility: visible;
   text-transform: none;
 }
 
