@@ -1191,8 +1191,7 @@ body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
 
 /* SETTINGS :: Content Area */
 .vertical-tab-content {
-  padding-top: calc(var(--size-4-3) + (28px - var(--setting-group-heading-size) * var(--line-height-tight)) / 2);
-  padding-bottom: var(--size-4-8);
+  padding-block: calc(var(--size-4-3) + (28px - var(--setting-group-heading-size) * var(--line-height-tight)) / 2);
   border-radius: var(--radius-m);
   overflow-anchor: none;
 }
