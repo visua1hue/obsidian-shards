@@ -1722,7 +1722,7 @@ body:not(.is-phone) .vertical-tab-header-group-items {
 /* SETTINGS :: Section Breadcrumbs */
 .modal.mod-settings {
   --settings-first-group-title: "Defaults";
-  --setting-group-heading-size: calc(var(--setting-item-name-size) * 1.25);
+  --setting-group-heading-size: calc(var(--setting-item-name-size) * 1.15);
   --setting-group-heading-weight: var(--font-medium);
 }
 
