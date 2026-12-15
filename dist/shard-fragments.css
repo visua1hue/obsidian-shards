@@ -1191,7 +1191,7 @@ body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
 
 /* SETTINGS :: Content Area */
 .vertical-tab-content {
-  padding-top: var(--size-4-8);
+  padding-top: calc(var(--size-4-3) + (28px - var(--setting-group-heading-size) * var(--line-height-tight)) / 2);
   padding-bottom: var(--size-4-8);
   border-radius: var(--radius-m);
   overflow-anchor: none;
@@ -1386,6 +1386,46 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   display: none;
 }
 
+/* SETTINGS :: Row Cards */
+.modal.mod-settings .setting-group + .setting-group {
+  margin-top: var(--size-4-10);
+}
+
+.modal.mod-settings .setting-group .setting-item-heading {
+  margin-bottom: var(--size-4-3);
+}
+
+.modal.mod-settings .setting-group:not(.mod-list),
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=command-palette]) .setting-group.mod-list {
+  --setting-items-divider-width: 0;
+  --setting-items-padding-y: calc(var(--size-4-3) + var(--size-2-1));
+}
+.modal.mod-settings .setting-group:not(.mod-list) .setting-items,
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=command-palette]) .setting-group.mod-list .setting-items {
+  background-color: transparent;
+}
+.modal.mod-settings .setting-group:not(.mod-list) .setting-items > .setting-item,
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=command-palette]) .setting-group.mod-list .setting-items > .setting-item {
+  border-radius: var(--setting-items-radius);
+  background-color: var(--background-primary);
+  box-shadow: inset 0 0 0 1px var(--surface-line), 0 var(--size-4-1) var(--size-2-3) calc(var(--size-4-1) * -1) color-mix(in oklch, black 8%, transparent);
+}
+.modal.mod-settings .setting-group:not(.mod-list) .setting-items > .setting-item + .setting-item,
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=command-palette]) .setting-group.mod-list .setting-items > .setting-item + .setting-item {
+  margin-top: var(--size-4-2);
+}
+
+.modal.mod-settings .setting-group.mod-list:has(> .setting-group-search:not(:empty)) {
+  --setting-items-background: var(--background-primary);
+  --setting-items-divider-width: 0;
+}
+.modal.mod-settings .setting-group.mod-list:has(> .setting-group-search:not(:empty)) > .setting-group-search {
+  box-shadow: inset 1px 0 0 var(--surface-line), inset -1px 0 0 var(--surface-line), inset 0 1px 0 var(--surface-line);
+}
+.modal.mod-settings .setting-group.mod-list:has(> .setting-group-search:not(:empty)) > .setting-items {
+  box-shadow: inset 1px 0 0 var(--surface-line), inset -1px 0 0 var(--surface-line), inset 0 -1px 0 var(--surface-line), 0 var(--size-4-1) var(--size-2-3) calc(var(--size-4-1) * -1) color-mix(in oklch, black 8%, transparent);
+}
+
 /* SETTINGS :: Hotkeys */
 .setting-hotkey {
   background-color: var(--hotkey-background);
@@ -1414,7 +1454,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   color: var(--interactive-accent);
 }
 
-.setting-group.mod-list:not(.mod-hotkeys) .setting-item:not(.setting-item-heading):not(:has(.checkbox-container.is-enabled)) .setting-item-name {
+.setting-group.mod-list:not(.mod-hotkeys) .setting-item:not(.setting-item-heading):has(.checkbox-container):not(:has(.checkbox-container.is-enabled)) .setting-item-name {
   color: var(--text-muted);
   opacity: 0.5;
 }
@@ -1680,6 +1720,120 @@ body:not(.is-phone) .vertical-tab-header-group-items {
     transition: none !important;
   }
 }
+/* SETTINGS :: Section Breadcrumbs */
+.modal.mod-settings {
+  --settings-first-group-title: "Defaults";
+  --setting-group-heading-size: calc(var(--setting-item-name-size) * 1.25);
+  --setting-group-heading-weight: var(--font-medium);
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=about]) {
+  --settings-page-title: "General";
+  --settings-first-group-title: "Updates";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=appearance]) {
+  --settings-page-title: "Appearance";
+  --settings-first-group-title: "Theme";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=interface]) {
+  --settings-page-title: "Interface";
+  --settings-first-group-title: "Layout";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=editor]) {
+  --settings-page-title: "Editor";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=file]) {
+  --settings-page-title: "Files and Links";
+  --settings-first-group-title: "New Files";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=hotkeys]) {
+  --settings-page-title: "Hotkeys";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=keychain]) {
+  --settings-page-title: "Keychain";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=plugins]) {
+  --settings-page-title: "Core Plugins";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=community-plugins]) {
+  --settings-page-title: "Community Plugins";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id=command-palette]) {
+  --settings-page-title: "Command Palette";
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active:is([data-setting-id=about],
+[data-setting-id=appearance],
+[data-setting-id=interface],
+[data-setting-id=editor],
+[data-setting-id=file],
+[data-setting-id=hotkeys],
+[data-setting-id=keychain],
+[data-setting-id=plugins],
+[data-setting-id=community-plugins],
+[data-setting-id=command-palette])) {
+  --settings-breadcrumb-slash: "/";
+  --settings-heading-transform: capitalize;
+}
+
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) {
+  display: grid;
+  grid-template-columns: var(--setting-items-padding-x) auto auto 1fr;
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) > * {
+  grid-column: 1/-1;
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) > .setting-group-search:empty {
+  display: contents;
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading))::before, .modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading))::after, .modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) > .setting-group-search:empty::before {
+  grid-row: 1;
+  align-self: center;
+  margin-bottom: var(--size-4-3);
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading))::before {
+  grid-column: 2;
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) > .setting-group-search:empty::before {
+  grid-column: 3;
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading))::after {
+  content: var(--settings-first-group-title);
+  grid-column: 4;
+  font-size: var(--setting-group-heading-size);
+  color: var(--setting-group-heading-color);
+  font-weight: var(--setting-group-heading-weight);
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading))::before, .modal.mod-settings .vertical-tab-content:not(.setting-page) .setting-item-heading::before {
+  content: var(--settings-page-title);
+  font-size: var(--setting-group-heading-size);
+  color: var(--text-faint);
+  font-weight: var(--font-normal);
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) > .setting-group-search:empty::before, .modal.mod-settings .vertical-tab-content:not(.setting-page) .setting-item-heading .setting-item-name::before {
+  content: var(--settings-breadcrumb-slash);
+  margin-inline: calc(var(--setting-group-heading-size) * 0.4);
+  font-size: calc(var(--setting-group-heading-size) * 0.7);
+  color: var(--text-faint);
+  font-weight: var(--font-bold);
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) .setting-item-heading .setting-item-name {
+  text-transform: var(--settings-heading-transform);
+}
+.modal.mod-settings .vertical-tab-content:not(.setting-page) .setting-item-heading .setting-item-name:not(:has(> *)) {
+  display: flex;
+  align-items: center;
+}
+
 /* LAYOUT :: Scrollbars */
 @property --scrollbar-thumb-mix {
   syntax: "<percentage>";
@@ -1697,10 +1851,10 @@ body:not(.is-mobile) * {
 body:not(.is-mobile) :is(:hover, :active) {
   --scrollbar-thumb-mix: var(--scrollbar-thumb-mix-rest);
 }
-body:not(.is-mobile) :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container) {
+body:not(.is-mobile) :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container, .vertical-tab-content) {
   transition: --scrollbar-thumb-mix var(--nav-row-dur-out) var(--motion-ease-standard);
 }
-body:not(.is-mobile) :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container):is(:hover, :active) {
+body:not(.is-mobile) :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container, .vertical-tab-content):is(:hover, :active) {
   transition-duration: var(--nav-row-dur-in);
 }
 body:not(.is-mobile) ::-webkit-scrollbar {
@@ -1726,6 +1880,9 @@ body:not(.is-mobile) ::-webkit-scrollbar-thumb:is(:hover, :active) {
 }
 body:not(.is-mobile) .workspace-leaf-content ::-webkit-scrollbar-track {
   margin-block: calc(var(--panel-radius) * 0.75);
+}
+body:not(.is-mobile) .modal.mod-settings .vertical-tab-content::-webkit-scrollbar-track {
+  margin-block: calc(var(--modal-radius) * 0.75);
 }
 
 /* COMMAND PALETTE :: Adjustments */
