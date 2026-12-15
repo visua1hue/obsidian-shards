@@ -50,7 +50,7 @@
     & > .setting-group-search:empty::before {
       grid-row: 1;
       align-self: center;
-      margin-bottom: var(--size-4-3);
+      margin-bottom: var(--size-4-4);
     }
 
     &::before {
@@ -94,5 +94,9 @@
   & .setting-item-heading .setting-item-name:not(:has(> *)) {
     display: flex;
     align-items: center;
+  }
+
+  & .setting-item-heading .setting-item-control {
+    height: 0;
   }
 }
