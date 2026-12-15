@@ -19,7 +19,7 @@ body:not(.is-mobile) {
     --scrollbar-thumb-mix: var(--scrollbar-thumb-mix-rest);
   }
 
-  :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container) {
+  :is(.cm-scroller, .markdown-preview-view, .workspace-leaf-content > .view-content, .nav-files-container, .vertical-tab-content) {
     transition: --scrollbar-thumb-mix var(--nav-row-dur-out) var(--motion-ease-standard);
 
     &:is(:hover, :active) {
@@ -54,5 +54,9 @@ body:not(.is-mobile) {
 
   .workspace-leaf-content ::-webkit-scrollbar-track {
     margin-block: calc(var(--panel-radius) * 0.75);
+  }
+
+  .modal.mod-settings .vertical-tab-content::-webkit-scrollbar-track {
+    margin-block: calc(var(--modal-radius) * 0.75);
   }
 }
