@@ -1,8 +1,15 @@
 /* CHECKBOX INPUT ELEMENT :: Unique Checkbox */
 body {
   --checklist-done-decoration: none;
-  --checklist-done-mix: 50%;
-  --checklist-done-color: color-mix(in srgb, var(--text-bold) var(--checklist-done-mix), var(--background-base));
+  --checklist-done-mix: 65%;
+  --checklist-done-color: color-mix(in srgb, var(--text-normal) var(--checklist-done-mix), var(--background-base));
+  --checklist-done-link-color: color-mix(in srgb, var(--link-color) var(--checklist-done-mix), var(--background-base));
+  --checklist-done-link-external-color: color-mix(in srgb, var(--link-external-color) var(--checklist-done-mix), var(--background-base));
+  --checklist-done-link-unresolved-color: color-mix(in srgb, var(--link-unresolved-color) var(--checklist-done-mix), var(--background-base));
+  --checklist-done-barelink-color: color-mix(in srgb, var(--barelink-color) var(--checklist-done-mix), var(--background-base));
+  --checklist-done-bold-color: color-mix(in srgb, var(--bold-color) var(--checklist-done-mix), var(--background-base));
+  --checklist-done-tag-color: color-mix(in srgb, var(--tag-color) var(--checklist-done-mix), var(--background-base));
+  --checklist-done-code-color: color-mix(in srgb, var(--code-normal) var(--checklist-done-mix), var(--background-base));
   --task-box-slot: 1.08em;
   --task-box-size: 1em;
   --task-box-radius: 36%;
@@ -133,4 +140,14 @@ input[type="checkbox"].task-list-item-checkbox:checked::after {
 .HyperMD-task-line,
 .task-list-item {
   transition: color var(--motion-dur-base) ease;
+}
+.markdown-source-view.mod-cm6 .HyperMD-task-line:is([data-task="x"], [data-task="X"]),
+ul > li.task-list-item:is([data-task="x"], [data-task="X"]) {
+  --link-color: var(--checklist-done-link-color);
+  --link-external-color: var(--checklist-done-link-external-color);
+  --link-unresolved-color: var(--checklist-done-link-unresolved-color);
+  --barelink-color: var(--checklist-done-barelink-color);
+  --bold-color: var(--checklist-done-bold-color);
+  --tag-color: var(--checklist-done-tag-color);
+  --code-normal: var(--checklist-done-code-color);
 }
