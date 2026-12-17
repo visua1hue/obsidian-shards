@@ -3,12 +3,11 @@
   --button-radius: var(--ext-radius-l);
   --input-radius: var(--ext-radius-l);
   --search-input-radius: var(--input-radius);
-  --settings-nav-radius: var(--ext-radius-m);
 }
 
 /* SETTINGS :: Content Area */
 .vertical-tab-content {
-  padding-top: var(--size-4-8);
+  padding-top: calc(var(--size-4-3) * 2 + 28px + (var(--nav-section-title-height) - var(--setting-group-heading-size) * var(--line-height-tight)) / 2);
   padding-bottom: var(--size-4-8);
   border-radius: var(--radius-m);
   overflow-anchor: none;
@@ -17,7 +16,7 @@
 /* SETTINGS :: Vertical Nav Header */
 .modal.mod-settings .vertical-tab-header {
   min-width: 234px;
-  border-inline-end: 2px solid var(--divider-color);
+  border-inline-end: var(--modal-border-width) solid var(--modal-border-color);
   padding: 0;
   position: relative;
   timeline-scope: --nav-scroll;
@@ -60,11 +59,11 @@
 
 .modal.mod-settings .search-input-container input {
   height: 28px;
-  padding-inline-start: 15px;
+  padding-inline-start: var(--nav-row-inset);
 }
 
 .modal.mod-settings .setting-search-container .search-input-container input {
-  border-radius: var(--settings-nav-radius);
+  border-radius: var(--nav-row-radius);
 }
 
 .modal.mod-settings .setting-search-container input::placeholder {
@@ -108,10 +107,8 @@ body:not(.is-phone) .horizontal-tab-nav-item.is-active,
 body:not(.is-phone) .vertical-tab-nav-item.is-active {
   background-color: var(--nav-active-bg);
   color: var(--text-normal);
-  border-radius: var(--settings-nav-radius);
-  transition: color var(--motion-dur-base) var(--motion-ease-out),
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out);
+  border-radius: var(--nav-row-radius);
+  transition: var(--nav-row-transition);
 }
 
 .horizontal-tab-nav-item.is-active:hover,
@@ -127,18 +124,17 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 }
 
 .horizontal-tab-nav-item,
-.vertical-tab-nav-item:not(.vertical-tab-nav-item.is-active) {
+.vertical-tab-nav-item:not(.is-active) {
   color: var(--text-muted);
-  opacity: 0.5;
-  transition: color var(--motion-dur-base) var(--motion-ease-out),
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out);
+  opacity: var(--nav-row-dim-opacity);
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .horizontal-tab-nav-item:not(.is-active):hover,
   .vertical-tab-nav-item:not(.is-active):hover {
     background-color: color-mix(in oklch, var(--background-modifier-hover) calc(var(--nav-hover-pct) * 1.5), transparent);
+    transition: var(--nav-row-transition-in);
   }
 }
 
@@ -146,10 +142,10 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   position: relative;
   white-space: nowrap;
   overflow-x: clip;
-  padding-inline: 15px var(--size-4-3);
-  padding-block: 4px;
+  padding-inline: var(--nav-row-inset) var(--size-4-3);
+  padding-block: var(--nav-row-padding-y);
   font-size: var(--font-ui-small);
-  border-radius: var(--settings-nav-radius);
+  border-radius: var(--nav-row-radius);
 }
 
 .vertical-tab-nav-item-title {
@@ -159,11 +155,14 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 /* "Files and links" -> capitalize would yield "Files And Links"; override
    with the correct title case since text-transform can't skip minor words */
 .vertical-tab-nav-item[data-setting-id="file"] .vertical-tab-nav-item-title {
-  font-size: 0;
+  position: relative;
+  visibility: hidden;
 
   &::before {
     content: "Files and Links";
-    font-size: var(--font-ui-small);
+    position: absolute;
+    inset: 0;
+    visibility: visible;
     text-transform: none;
   }
 }
@@ -199,11 +198,62 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   display: none;
 }
 
+/* SETTINGS :: Row Cards */
+.modal.mod-settings .setting-group + .setting-group {
+  margin-top: var(--size-4-10);
+}
+
+.modal.mod-settings .setting-group .setting-item-heading {
+  margin-bottom: var(--size-4-3);
+}
+
+.modal.mod-settings .setting-group:not(.mod-list),
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="command-palette"]) .setting-group.mod-list {
+  --setting-items-divider-width: 0;
+  --setting-items-padding-y: calc(var(--size-4-3) + var(--size-2-1));
+
+  & .setting-items {
+    background-color: transparent;
+  }
+
+  & .setting-items > .setting-item {
+    border-radius: var(--setting-items-radius);
+    background-color: var(--background-primary);
+    box-shadow:
+      inset 0 0 0 1px var(--surface-line),
+      0 var(--size-4-1) var(--size-2-3) calc(var(--size-4-1) * -1) color-mix(in oklch, black 8%, transparent);
+  }
+
+  & .setting-items > .setting-item + .setting-item {
+    margin-top: var(--size-4-2);
+  }
+}
+
+.modal.mod-settings .setting-group.mod-list:has(> .setting-group-search:not(:empty)) {
+  --setting-items-background: var(--background-primary);
+  --setting-items-divider-width: 0;
+
+  & > .setting-group-search {
+    box-shadow:
+      inset 1px 0 0 var(--surface-line),
+      inset -1px 0 0 var(--surface-line),
+      inset 0 1px 0 var(--surface-line);
+  }
+
+  & > .setting-items {
+    box-shadow:
+      inset 1px 0 0 var(--surface-line),
+      inset -1px 0 0 var(--surface-line),
+      inset 0 -1px 0 var(--surface-line),
+      0 var(--size-4-1) var(--size-2-3) calc(var(--size-4-1) * -1) color-mix(in oklch, black 8%, transparent);
+  }
+}
+
 /* SETTINGS :: Hotkeys */
 .setting-hotkey {
   background-color: var(--hotkey-background);
   padding: 2px 6px;
-  border: 1px solid var(--divider-color);
+  border: 1px solid var(--surface-line);
   margin-inline-end: 4px;
 }
 
@@ -223,15 +273,11 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 }
 
 /* SETTINGS :: Ext Plugins Highlight */
-.setting-group.mod-list:not(.mod-hotkeys) .setting-item:not(.setting-item-heading) .setting-item-name {
-  transition: color var(--motion-dur-base) var(--motion-ease-out), opacity var(--motion-dur-base) var(--motion-ease-out);
-}
-
 .setting-group.mod-list:not(.mod-hotkeys) .setting-item:not(.setting-item-heading):has(.checkbox-container.is-enabled) .setting-item-name {
   color: var(--interactive-accent);
 }
 
-.setting-group.mod-list:not(.mod-hotkeys) .setting-item:not(.setting-item-heading):not(:has(.checkbox-container.is-enabled)) .setting-item-name {
+.setting-group.mod-list:not(.mod-hotkeys) .setting-item:not(.setting-item-heading):has(.checkbox-container):not(:has(.checkbox-container.is-enabled)) .setting-item-name {
   color: var(--text-muted);
   opacity: 0.5;
 }
@@ -280,15 +326,13 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   height: 22px;
   width: 22px;
   margin-left: 4px;
-  border: 2px solid var(--divider-color);
+  border: 2px solid var(--surface-line);
   box-shadow: none;
   cursor: var(--cursor-link);
   border-radius: 12px;
   transition:
-    background-color var(--motion-dur-base) var(--motion-ease-out),
-    border-color var(--motion-dur-base) var(--motion-ease-out),
-    box-shadow var(--motion-dur-base) var(--motion-ease-out),
-    transform var(--motion-dur-quick) var(--motion-ease-out);
+    border-color var(--motion-dur-quick) var(--motion-ease-standard),
+    box-shadow var(--motion-dur-quick) var(--motion-ease-standard);
 }
 
 /* Obsidian core CSS resets toggle size inside .setting-group.mod-list (Core plugins,
@@ -298,27 +342,19 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   width: 22px;
 }
 
-.checkbox-container.is-enabled.is-enabled {
+.modal .checkbox-container.is-enabled.is-enabled {
   background-color: var(--interactive-accent);
-  border-color: var(--divider-color);
+  border-color: var(--surface-line);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .modal .checkbox-container.checkbox-container:not(.is-enabled):hover {
-    border-color: var(--interactive-accent);
+  .modal .checkbox-container.checkbox-container:not(.is-enabled, .is-disabled):hover {
+    border-color: var(--interactive-accent-hover);
   }
 
-  .checkbox-container.is-enabled:hover {
-    box-shadow: 0 0 0 1px var(--divider-color);
+  .modal .checkbox-container.is-enabled.is-enabled:not(.is-disabled):hover {
+    box-shadow: inset 0 0 0 2px var(--interactive-accent-hover);
   }
-}
-
-.modal .checkbox-container.checkbox-container:active {
-  transition: transform calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-spring);
-}
-
-.checkbox-container:active {
-  transform: scale(0.92);
 }
 
 .setting-group-filters {

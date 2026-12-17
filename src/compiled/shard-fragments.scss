@@ -1,26 +1,36 @@
 @use '../core/variables';
 
 @use '../features/hide-core-elements';
+
+
+@use '../features/pane-layout';
+@use '../features/pane-frame';
+@use '../features/pane-resize';
+@use '../features/pane-focus';
+@use '../features/panel-actions';
+@use '../features/dynamic-tabs';
+@use '../features/empty-tab-state';
+
 @use '../features/settings-panel';
 @use '../features/settings-nav-group-expand';
-@use '../features/inputs';
+@use '../features/settings-section-breadcrumbs';
+@use '../features/scrollbars';
 @use '../features/command-palette';
+@use '../features/inputs';
 @use '../features/notifications';
-@use '../features/empty-tab-state';
-@use '../features/dynamic-tabs';
-@use '../features/file-explorer';
-@use '../features/sidebar-panels';
-@use '../features/vault-profile';
-@use '../features/sidebar-edge';
-@use '../features/compact-actions';
 @use '../features/custom-svg';
+@use '../features/optical-centering';
+
+@use '../features/file-explorer';
+@use '../features/vault-profile';
 @use '../features/outline';
-@use '../features/unique-checkbox';
-@use '../features/collapsed-list-bullets';
+
 @use '../features/markdown-header';
 @use '../features/markdown-editor';
 @use '../features/markdown-code-block';
 @use '../features/markdown-embed';
+@use '../features/unique-checkbox';
+@use '../features/collapsed-list-bullets';
 @use '../features/color-ref';
 
 @use '../plugins/omnisearch';

@@ -74,7 +74,6 @@ This repository includes snippets and inspirations from various sources. Arigato
 - [@chrisgrieser · Shimmering Focus](https://github.com/chrisgrieser)
 - [@kepano · Minimal](https://github.com/kepano)
 - [@AnubisNekhet · AnuPpuccin](https://github.com/AnubisNekhet)
-- [@aaaaalexis · Baseline](https://github.com/aaaaalexis/obsidian-baseline)
 
 ## License
 

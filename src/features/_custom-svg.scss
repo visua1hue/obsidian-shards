@@ -18,29 +18,43 @@
 
 /* Obsidian CORE :: File Explorer */
 .workspace-tab-header[data-type="file-explorer"] .workspace-tab-header-inner-icon svg path {
-  fill: currentColor;
-  stroke: none;
-
   &:first-child {
-    d: path("M23 3c-6.62-.1-10.38 2.421-13.05 6.03C7.29 12.61 6 17.331 6 22h2c0-1.007.07-2.012.19-3H12c4.1 0 7.48-3.082 7.94-7.054C22.79 10.147 23.17 6.359 23 3zm-7 8h-1.5v2H16c.63-.016 1.2-.08 1.72-.188C16.95 15.24 14.68 17 12 17H8.55c.57-2.512 1.57-4.851 3-6.78 2.16-2.912 5.29-4.911 9.45-5.187C20.95 8.079 19.9 11 16 11z");
-    transform-origin: 7px 22px;
+    d: path("M6.95 19.59C7.52 19.71 7.94 19.77 7.94 19.77C9.13 19.98 10.22 19.90 10.27 19.90C11.33 19.86 12.37 19.73 13.41 19.50C15.37 19.14 16.88 18.40 17.91 17.30C18.50 16.71 18.95 16.00 19.23 15.21C16.15 15.09 13.98 13.99 13.98 13.99C13.98 13.99 18.69 13.78 20.01 12.47C20.63 11.85 21.11 10.92 21.29 9.71C21.41 8.81 21.43 7.95 21.46 7.11C21.53 5.79 21.57 4.53 21.92 3.75C22.01 3.54 22.02 3.32 21.97 3.09C21.34 3.22 20.91 3.32 20.91 3.32C20.91 3.32 20.91 3.32 20.91 3.32C9.57 4.92 6.65 13.53 6.96 19.62ZM6.60 22.00C6.60 21.97 6.63 20.98 6.96 19.62");
+    stroke: currentColor;
+    stroke-width: var(--icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    .theme-light & {
+      fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='black' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='.04'/%3E%3C/linearGradient%3E%3C/svg%3E#g") currentColor;
+    }
+
+    .theme-dark & {
+      fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='white' stop-opacity='.09'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='.04'/%3E%3C/linearGradient%3E%3C/svg%3E#g") currentColor;
+    }
   }
 
   &:last-child {
-    d: path("M4 9V6H1V4h3V1h2v3h3v2H6v3H4z");
-    transform-origin: 5px 5px;
+    d: path("M4.55 2.57C4.55 2.09 4.64 2.00 5.12 2.00L5.97 2.00C6.45 2.00 6.54 2.09 6.54 2.57L6.54 4.55L8.52 4.55C9.01 4.55 9.09 4.64 9.09 5.12L9.09 5.97C9.09 6.45 9.01 6.54 8.52 6.54L6.54 6.54L6.54 8.52C6.54 9.01 6.45 9.09 5.97 9.09L5.12 9.09C4.64 9.09 4.55 9.01 4.55 8.52L4.55 6.54L2.57 6.54C2.09 6.54 2.00 6.45 2.00 5.97L2.00 5.12C2.00 4.64 2.09 4.55 2.57 4.55L4.55 4.55Z");
+    fill: currentColor;
+    stroke: none;
+    transform-origin: 5.55px 5.55px;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .workspace-tab-header[data-type="file-explorer"]:hover .workspace-tab-header-inner-icon svg path {
     &:first-child {
-      animation: sprout-dip var(--motion-dur-enter) var(--motion-ease-smooth);
+      animation: feather-squash 380ms;
     }
 
     &:last-child {
-      animation: sprout-pop var(--motion-dur-enter) var(--motion-ease-in-out);
+      animation: sprout-pop 400ms var(--motion-ease-spring-gentle) 90ms backwards;
     }
+  }
+
+  .workspace-tab-header[data-type="file-explorer"]:active .workspace-tab-header-inner-icon svg path {
+    animation-play-state: paused;
   }
 }
 
@@ -50,22 +64,19 @@
   }
 }
 
-@keyframes sprout-dip {
-  25% {
-    rotate: 3deg;
+@keyframes feather-squash {
+  0% {
+    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
   }
-  60% {
-    rotate: -1deg;
+  30% {
+    d: path("M6.59 19.78C7.18 19.93 7.62 20.02 7.62 20.02C8.85 20.29 9.94 20.29 10.00 20.29C11.09 20.31 12.12 20.26 13.16 20.11C15.13 19.88 16.61 19.28 17.59 18.29C18.14 17.75 18.55 17.10 18.79 16.34C15.67 16.04 13.41 14.83 13.41 14.83C13.41 14.83 18.15 14.92 19.40 13.74C19.97 13.19 20.41 12.31 20.50 11.15C20.58 10.28 20.53 9.44 20.51 8.62C20.49 7.34 20.47 6.13 20.77 5.40C20.84 5.19 20.85 4.97 20.78 4.74C20.14 4.84 19.73 4.90 19.73 4.90C19.73 4.90 19.73 4.90 19.73 4.90C8.39 5.76 5.94 13.93 6.60 19.81ZM6.53 22.02C6.53 22.00 6.44 21.05 6.60 19.81");
+    animation-timing-function: linear(0, 0.008, 0.031, 0.065, 0.108, 0.156, 0.208, 0.262, 0.317, 0.372, 0.426, 0.479, 0.529, 0.576, 0.621, 0.662, 0.701, 0.736, 0.769, 0.799, 0.825, 0.85, 0.871, 0.891, 0.908, 0.923, 0.936, 0.948, 0.958, 0.966, 0.974, 0.98, 0.986, 0.99, 0.994, 0.997, 0.999, 1.001, 1.003, 1.004, 1);
   }
 }
 
 @keyframes sprout-pop {
-  0%,
-  25% {
+  from {
     scale: 0;
-  }
-  70% {
-    scale: 1.08;
   }
 }
 

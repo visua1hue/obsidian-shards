@@ -3,6 +3,28 @@ body {
   --dynamic-tab-gap: 8px;
   --dynamic-tab-radius: var(--ext-radius-m);
   --dynamic-tab-active-shadow: inset 0 0 0 1.25px oklch(from var(--nav-hover-bg) l 0 h / calc(alpha * 0.5));
+  --dynamic-tab-min: 72px;
+  --dynamic-tab-resize-dur: 200ms;
+  --dynamic-tab-reveal-from: 0.6;
+  --dynamic-tab-close-zone: calc(var(--size-4-4) + var(--size-2-1));
+  --dynamic-tab-bar-narrow: 320px;
+  --dynamic-tab-bar-wide: 640px;
+  --dynamic-tab-max-narrow: 70px;
+  --dynamic-tab-max-wide: 120px;
+  --dynamic-tab-max-active-narrow: 130px;
+  --dynamic-tab-max-active-wide: 220px;
+}
+
+@property --dynamic-tab-active {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --dynamic-tab-enter {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
 }
 
 .workspace-tabs:not(.mod-stacked) {
@@ -28,8 +50,19 @@ body {
 }
 
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) {
-  --tab-max-width: 120px;
-  --tab-max-width-active: 200px;
+  --dynamic-tab-fluid: clamp(
+    0,
+    (100cqi - var(--dynamic-tab-bar-narrow)) / (var(--dynamic-tab-bar-wide) - var(--dynamic-tab-bar-narrow)),
+    1
+  );
+  --tab-max-width: calc(
+    var(--dynamic-tab-max-narrow)
+    + (var(--dynamic-tab-max-wide) - var(--dynamic-tab-max-narrow)) * var(--dynamic-tab-fluid)
+  );
+  --tab-max-width-active: calc(
+    var(--dynamic-tab-max-active-narrow)
+    + (var(--dynamic-tab-max-active-wide) - var(--dynamic-tab-max-active-narrow)) * var(--dynamic-tab-fluid)
+  );
   --tab-radius: var(--dynamic-tab-radius);
   --tab-radius-active: var(--dynamic-tab-radius);
   --tab-background-active: var(--nav-item-background-active);
@@ -40,6 +73,7 @@ body {
 
   &.mod-active .workspace-tab-header.is-active {
     --dynamic-tab-ink: var(--color-accent);
+    --dynamic-tab-label: var(--color-accent);
     --dynamic-tab-close: var(--color-accent);
   }
 
@@ -55,14 +89,29 @@ body {
     justify-content: var(--dynamic-tab-align);
     gap: var(--dynamic-tab-gap);
     margin: 0;
+    padding-block: 0;
+    animation: tabBarIn var(--motion-dur-base) var(--motion-ease-out) var(--motion-dur-quick) backwards;
   }
 
   .workspace-tab-header {
+    container-type: normal;
+    flex: 0 1 auto;
+    width: calc-size(
+      max-content,
+      min(size, var(--tab-max-width))
+      + (min(size, var(--tab-max-width-active)) - min(size, var(--tab-max-width))) * var(--dynamic-tab-active)
+    );
+    min-width: min(var(--dynamic-tab-min), var(--tab-max-width));
+    max-width: none;
     height: var(--tab-height);
     padding: 0;
     box-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
     opacity: 0.75;
-    transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+    transition:
+      opacity var(--motion-dur-base) var(--motion-ease-out),
+      background-color var(--motion-dur-base) var(--motion-ease-out),
+      box-shadow var(--motion-dur-base) var(--motion-ease-out),
+      --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
 
     &::before,
     &::after,
@@ -71,15 +120,16 @@ body {
     }
 
     &.is-active {
-      --tab-max-width: var(--tab-max-width-active);
+      --dynamic-tab-active: 1;
       --dynamic-tab-ink: var(--text-faint);
-      --dynamic-tab-label: var(--color-accent);
+      --dynamic-tab-label: var(--text-normal);
       box-shadow: var(--dynamic-tab-active-shadow);
       opacity: 1;
       transition:
         opacity var(--motion-dur-quick) var(--motion-ease-out),
         background-color var(--motion-dur-base) var(--motion-ease-out),
-        box-shadow var(--motion-dur-base) var(--motion-ease-out);
+        box-shadow var(--motion-dur-base) var(--motion-ease-out),
+        --dynamic-tab-active var(--dynamic-tab-resize-dur) var(--motion-ease-out);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -90,19 +140,66 @@ body {
       }
     }
 
-    /* Entrance animation targets -inner, not -header: Obsidian puts container-type/flex sizing
+    /* Entrance animation targets -inner, not -header: Obsidian puts flex sizing
        on .workspace-tab-header itself, so animating transform there drags width along with it.
        Keyframe, not @starting-style: doesn't fire on Obsidian's tab nodes */
     .workspace-tab-header-inner {
+      position: relative;
       padding-inline: var(--size-4-2) var(--size-2-2);
-      animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
     }
 
-    /* Obsidian closes a tab via a placeholder carrying these inline styles; an opening tab uses the opposite pair */
-    &[style$="opacity: 1;"],
-    &[style*="opacity: 0; transition"] {
-      visibility: hidden;
-      animation: tabExitGap 200ms ease-in-out forwards;
+    .workspace-tab-header-status-container,
+    .workspace-tab-header-inner-close-button {
+      position: absolute;
+      inset-inline-end: var(--size-2-2);
+      top: 50%;
+      translate: 0 -50%;
+    }
+
+    &[style*="flex: 0 0 auto"] {
+      --dynamic-tab-active: 0;
+      --dynamic-tab-cap: var(--tab-max-width);
+      min-width: 0;
+      width: calc-size(
+        max-content,
+        max(min(size, var(--dynamic-tab-cap)), min(var(--dynamic-tab-min), var(--tab-max-width)))
+        * var(--dynamic-tab-enter)
+      ) !important;
+      margin-inline-start: calc(var(--dynamic-tab-gap) * (var(--dynamic-tab-enter) - 1));
+      animation: tabShrink var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
+
+      &:first-child {
+        margin-inline: 0 calc(var(--dynamic-tab-gap) * (var(--dynamic-tab-enter) - 1));
+      }
+    }
+
+    &.is-active[style*="flex: 0 0 auto"] {
+      --dynamic-tab-active: 1;
+      --dynamic-tab-cap: var(--tab-max-width-active);
+      opacity: 1 !important;
+      animation: tabGrow var(--dynamic-tab-resize-dur) var(--motion-ease-out) both;
+    }
+
+    &.mod-active:not(.is-active)[style*="flex: 0 0 auto"] {
+      --dynamic-tab-cap: var(--tab-max-width-active);
+      --dynamic-tab-ink: var(--color-accent);
+      --dynamic-tab-label: var(--color-accent);
+      --dynamic-tab-close: var(--color-accent);
+      background-color: var(--tab-background-active);
+      box-shadow: var(--dynamic-tab-active-shadow);
+
+      .workspace-tab-header-inner {
+        background-color: var(--tab-inner-background-active);
+        animation: tabExit var(--motion-dur-quick) var(--motion-ease-out) forwards;
+      }
+
+      .workspace-tab-header-inner-title {
+        font-weight: 500;
+      }
+    }
+
+    &.is-active[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
+      animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
     }
 
     .workspace-tab-header-inner,
@@ -113,13 +210,98 @@ body {
     }
 
     .workspace-tab-header-inner-title {
+      --dynamic-tab-fade: var(--size-4-6);
+      padding-inline-end: calc(var(--size-2-2) + var(--dynamic-tab-close-zone));
       color: var(--dynamic-tab-label);
+      text-overflow: clip;
       text-rendering: geometricPrecision;
+      animation: tabTitleFade linear both;
+      animation-timeline: scroll(self inline);
+      mask-size: calc(100% - var(--dynamic-tab-fade-inset, 0px)) 100%;
+      mask-repeat: no-repeat;
+      transition:
+        color var(--motion-dur-base) var(--motion-ease-out),
+        mask-size var(--motion-dur-base) var(--motion-ease-out);
+    }
+
+    &.is-active .workspace-tab-header-inner-title,
+    .workspace-tab-header-inner:has(.workspace-tab-header-status-icon) .workspace-tab-header-inner-title {
+      --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
+    }
+
+    &.is-active .workspace-tab-header-inner-title {
+      animation:
+        tabTitleFade linear both,
+        tabTitleReveal var(--dynamic-tab-resize-dur) var(--motion-ease-in-out) backwards;
+      animation-timeline: scroll(self inline), auto;
     }
 
     .workspace-tab-header-inner-close-button {
       color: var(--dynamic-tab-close);
     }
+
+    &:not(.is-active) .workspace-tab-header-inner-close-button {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:not(.is-active):hover .workspace-tab-header-inner-close-button {
+        opacity: 1;
+        pointer-events: auto;
+        transition:
+          var(--nav-row-transition-in),
+          scale var(--motion-dur-base) var(--motion-ease-spring);
+      }
+
+      &:not(.is-active):hover .workspace-tab-header-inner-title {
+        --dynamic-tab-fade-inset: var(--dynamic-tab-close-zone);
+      }
+    }
+  }
+}
+
+.workspace .workspace-split.mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-stacked, .mod-active) {
+  --tab-background-active: transparent;
+  --dynamic-tab-active-shadow: inset 0 0 0 1.5px var(--nav-active-bg);
+}
+
+@keyframes tabTitleFade {
+  from,
+  to {
+    mask-image: linear-gradient(
+      to left,
+      transparent,
+      rgb(0 0 0 / 0.16) calc(var(--dynamic-tab-fade) * 0.25),
+      rgb(0 0 0 / 0.5) calc(var(--dynamic-tab-fade) * 0.5),
+      rgb(0 0 0 / 0.84) calc(var(--dynamic-tab-fade) * 0.75),
+      black var(--dynamic-tab-fade)
+    );
+  }
+}
+
+@keyframes tabTitleReveal {
+  from {
+    opacity: var(--dynamic-tab-reveal-from);
+  }
+}
+
+@keyframes tabGrow {
+  from {
+    --dynamic-tab-enter: 0;
+  }
+}
+
+@keyframes tabShrink {
+  to {
+    --dynamic-tab-enter: 0;
+  }
+}
+
+@keyframes tabBarIn {
+  from {
+    opacity: 0;
   }
 }
 
@@ -134,63 +316,10 @@ body {
   }
 }
 
-@keyframes tabExitGap {
+@keyframes tabExit {
   to {
-    margin-inline-end: calc(var(--dynamic-tab-gap) * -1);
-  }
-}
-
-/* Narrower panes shrink tabs so more stay visible before native overflow kicks in */
-@container tab-bar (width < 480px) {
-  .workspace-tab-header-container-inner {
-    --tab-max-width: 92px;
-    --tab-max-width-active: 160px;
-  }
-}
-
-@container tab-bar (width < 320px) {
-  .workspace-tab-header-container-inner {
-    --tab-max-width: 70px;
-    --tab-max-width-active: 130px;
-  }
-}
-
-.sidebar-toggle-button {
-  align-items: center;
-  padding: 3px 0 5px;
-  margin: 2px 0 0 0;
-
-  .clickable-icon {
-    height: var(--tab-height);
-    transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-  }
-}
-
-/* Sidebar toggle icon — inner bar previews the click outcome on hover */
-.sidebar-toggle-icon-inner {
-  transition: width var(--motion-dur-base) var(--motion-ease-out);
-}
-
-/* re-wins width from _outline.scss's higher-specificity mod-left-split rule */
-.sidebar-toggle-button.mod-left .clickable-icon .sidebar-toggle-icon-inner {
-  transition: width var(--motion-dur-base) var(--motion-ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .workspace:not(.is-left-sidedock-open) .sidebar-toggle-button.mod-left .clickable-icon:hover {
-    --sidebar-left-toggle-inner-width: var(--sidebar-left-toggle-inner-width-open);
-  }
-
-  .workspace.is-left-sidedock-open .sidebar-toggle-button.mod-left .clickable-icon:hover {
-    --sidebar-left-toggle-inner-width-open: var(--sidebar-left-toggle-inner-width);
-  }
-
-  .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right .clickable-icon:hover {
-    --sidebar-right-toggle-inner-width: var(--sidebar-right-toggle-inner-width-open);
-  }
-
-  .workspace.is-right-sidedock-open .sidebar-toggle-button.mod-right .clickable-icon:hover {
-    --sidebar-right-toggle-inner-width-open: var(--sidebar-right-toggle-inner-width);
+    transform: scale(0.95);
+    opacity: 0;
   }
 }
 
@@ -219,13 +348,14 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 
 .workspace-tab-header-status-icon,
 .workspace-tab-header-inner-close-button {
-  transform: scale(0.75);
+  --icon-size: var(--size-4-3);
+  width: var(--size-4-4);
+  height: var(--size-4-4);
+  padding: var(--size-2-1);
 }
 
 .workspace-tab-header-inner-close-button {
-  transition:
-    color var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -239,156 +369,67 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
   }
 }
 
-.mod-left-split,
-.mod-right-split {
-  --tab-radius: var(--dynamic-tab-radius);
-  --tab-radius-active: var(--dynamic-tab-radius);
-
-  .workspace-tab-header {
-    height: var(--tab-height);
-  }
-
-  .workspace-tab-header-container {
-    .workspace-tab-header {
-      &.has-active-menu,
-      &.is-active {
-        &,
-        &:hover {
-          background-color: var(--nav-item-background-active);
-          transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-        }
-      }
-
-      &:not(.is-active) .workspace-tab-header-inner {
-        transition: background-color var(--motion-dur-base) var(--motion-ease-out);
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        &:not(.is-active):hover .workspace-tab-header-inner {
-          background-color: var(--nav-hover-bg);
-        }
-      }
-    }
-
-    /* spacing for every sidebar tab bar, collapsible or not */
-    .workspace-tab-header-container-inner {
-      padding: 2px 0 5px;
-      margin: 2px 0 0 0 !important;
-      gap: 3px;
-    }
-  }
-}
-
-.mod-left-split {
-  .workspace-tabs.mod-top .workspace-tab-header-container {
-    border-bottom: unset;
-  }
-
-  .workspace-tab-header-container-inner .workspace-tab-header.tappable .workspace-tab-header-inner {
-    padding: var(--size-2-2) var(--size-2-3);
-  }
+.workspace-tab-header-tab-list,
+.workspace-tab-header-new-tab {
+  padding-block: 0;
 }
 
 .workspace-tab-header-tab-list .clickable-icon,
 .workspace-tab-header-new-tab .clickable-icon {
-  opacity: 0.5;
-  transition:
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out);
+  width: var(--nav-row-height);
+  height: var(--nav-row-height);
+  padding: 0;
+  border-radius: var(--nav-row-radius);
+  opacity: calc(var(--nav-row-dim-opacity) * var(--icon-opacity));
+  transition: var(--nav-row-transition);
+
+  svg.svg-icon {
+    --icon-opacity: 1;
+  }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       opacity: 1;
       background-color: var(--nav-hover-bg);
+      transition: var(--nav-row-transition-in);
     }
   }
 }
 
-/* secondary collapsible bar only — margin-top keeps the icon clipped inside the 8px strip */
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  .workspace-tabs:not(.mod-top)
-  .workspace-tab-header-container {
-  .workspace-tab-header-container-inner {
-    margin: 2px 0 0 0 !important;
-    /* re-declares opacity/height so adding margin-top doesn't clobber _outline.scss's transition */
-    transition:
-      opacity var(--motion-dur-base) ease 200ms,
-      height var(--motion-dur-base) ease 200ms,
-      margin-top var(--motion-dur-base) var(--motion-ease-out) 200ms !important;
-  }
-
-  /* expanded — margin-top is the only lever on this flex-centered icon; 0.5px centers it */
-  &:hover .workspace-tab-header-container-inner {
-    margin-top: 0.5px !important;
-  }
-}
-
 body:not(.is-mobile) {
-  /* Release — slow spring glide back */
-  .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable svg.svg-icon,
-  .mod-right-split .workspace-tab-header-container-inner .workspace-tab-header.tappable svg.svg-icon,
-  .side-dock-ribbon-action svg.svg-icon,
-  .sidebar-toggle-button .clickable-icon svg.svg-icon {
-    transition: scale var(--motion-dur-base) var(--motion-ease-spring);
-  }
-
-  /* Press — snappy down, defines release target */
-  .mod-left-split .workspace-tab-header-container-inner .workspace-tab-header.tappable:active svg.svg-icon,
-  .mod-right-split .workspace-tab-header-container-inner .workspace-tab-header.tappable:active svg.svg-icon,
-  .side-dock-ribbon-action:active svg.svg-icon,
-  .sidebar-toggle-button .clickable-icon:active svg.svg-icon {
-    scale: 0.92;
-    opacity: 1;
-    transition: scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
-  }
-
   /* Close button — press punch folded into its own bg-color transition */
   .workspace-tab-header-inner-close-button {
     transition:
-      color var(--motion-dur-base) var(--motion-ease-out),
-      background-color var(--motion-dur-base) var(--motion-ease-out),
+      var(--nav-row-transition),
       scale var(--motion-dur-base) var(--motion-ease-spring);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .workspace-tab-header-inner-close-button:hover {
+      transition:
+        var(--nav-row-transition-in),
+        scale var(--motion-dur-base) var(--motion-ease-spring);
+    }
   }
 
   .workspace-tab-header-inner-close-button:active {
     scale: 0.92;
     transition:
-      color var(--motion-dur-base) var(--motion-ease-out),
-      background-color var(--motion-dur-base) var(--motion-ease-out),
+      var(--nav-row-transition-in),
       scale calc(var(--motion-dur-quick) / 1.5) var(--motion-ease-smooth);
-  }
-}
-
-/* Own compositor layer — button is position:fixed over the tab bar, so a shared paint
-   pass with the reflowing tab list underneath causes flicker. Bg must track what's
-   actually beneath the fixed position: root tab header when collapsed, sidebar when open */
-.mod-macos.is-hidden-frameless:not(.is-popout-window) {
-  .sidebar-toggle-button.mod-right {
-    will-change: transform;
-  }
-
-  .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
-    background-color: var(--background-primary);
-  }
-
-  .workspace.is-right-sidedock-open .sidebar-toggle-button.mod-right {
-    background-color: var(--sidedock-background);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .workspace-tab-header {
     transition: opacity 0.2s ease !important;
+    animation: none !important;
   }
 
   .workspace-tab-header-inner {
     animation: none !important;
   }
 
-  .workspace-tab-header.tappable svg.svg-icon,
-  .side-dock-ribbon-action svg.svg-icon,
-  .sidebar-toggle-button .clickable-icon svg.svg-icon,
   .workspace-tab-header-inner-close-button {
     transition: none !important;
     scale: 1 !important;

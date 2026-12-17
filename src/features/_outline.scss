@@ -1,73 +1,27 @@
-/* OUTLINE :: Hide Elements */
-body:not(.show-sidebar-header-buttons) {
-  --sidebar-tabs-unhovered-height: 8px;
-}
-
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  .workspace-tabs:not(.mod-top)
-  .workspace-tab-header-container:not(:hover) {
-  height: var(--sidebar-tabs-unhovered-height);
-  overflow: hidden;
-}
-
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  .workspace-tabs:not(.mod-top)
-  .workspace-tab-header-container:not(:hover) .workspace-tab-header-container-inner {
-  opacity: 0;
-}
-
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  :is(.workspace-tab-header, .workspace-tab-header svg),
-body:not(.show-sidebar-header-buttons)
-  :is(.mod-left-split, .mod-right-split)
-  :is(.workspace-tab-header-container, .workspace-tab-header-container *) {
-  transition: var(--motion-dur-base);
-  transition-property: opacity, height;
-  transition-delay: 200ms;
-}
-
-/* Sidebar tabs — opacity hover system */
-.mod-left-split .workspace-tab-header-container .workspace-tab-header:not(.is-active),
-.mod-right-split .workspace-tab-header-container .workspace-tab-header:not(.is-active) {
-  opacity: 0.5;
-  /* Core app.css paints an inset --divider-color bottom line on inactive tab hover */
-  box-shadow: none;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
-  transition-delay: 0s !important;
-}
-
-/* Left sidebar toggle — !important on delay only to escape 200ms bleed from outline rule */
-.workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left {
-  opacity: 0.5;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
-  transition-delay: 0s !important;
-}
-
-/* Right sidebar toggle lives in mod-root top-right-space, outside mod-left/right-split */
-.sidebar-toggle-button.mod-right {
-  opacity: 0.5;
-  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .mod-left-split .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
-  .mod-right-split .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
-  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left:hover,
-  .sidebar-toggle-button.mod-right:hover {
-    opacity: 1;
-  }
-
-  .workspace-tabs.mod-top-left-space .sidebar-toggle-button.mod-left:hover .clickable-icon,
-  .sidebar-toggle-button.mod-right:hover .clickable-icon {
-    background-color: var(--nav-hover-bg);
-  }
+/* OUTLINE :: View */
+.workspace-leaf-content[data-type="outline"] {
+  --outline-fade-height: var(--size-4-12);
+  --outline-fade-mask: linear-gradient(
+    to top,
+    transparent 0,
+    rgb(0 0 0 / 0.262) calc(var(--outline-fade-height) * 0.19),
+    rgb(0 0 0 / 0.459) calc(var(--outline-fade-height) * 0.34),
+    rgb(0 0 0 / 0.618) calc(var(--outline-fade-height) * 0.47),
+    rgb(0 0 0 / 0.722) calc(var(--outline-fade-height) * 0.565),
+    rgb(0 0 0 / 0.806) calc(var(--outline-fade-height) * 0.65),
+    rgb(0 0 0 / 0.874) calc(var(--outline-fade-height) * 0.73),
+    rgb(0 0 0 / 0.925) calc(var(--outline-fade-height) * 0.802),
+    rgb(0 0 0 / 0.958) calc(var(--outline-fade-height) * 0.861),
+    rgb(0 0 0 / 0.979) calc(var(--outline-fade-height) * 0.91),
+    rgb(0 0 0 / 0.992) calc(var(--outline-fade-height) * 0.952),
+    rgb(0 0 0 / 0.998) calc(var(--outline-fade-height) * 0.982),
+    black var(--outline-fade-height)
+  );
 }
 
 .workspace-leaf-content[data-type="outline"] .view-content {
-  padding: var(--size-4-2) calc(var(--size-2-2) + 2px) var(--size-4-6) var(--size-2-2);
+  padding: var(--size-4-4) calc(var(--size-2-2) + 2px) var(--outline-fade-height) var(--size-2-2);
+  mask-image: var(--outline-fade-mask);
 }
 
 .outline

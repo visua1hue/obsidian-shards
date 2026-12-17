@@ -9,55 +9,120 @@ body {
   --motion-dur-quick: 120ms;
   --motion-dur-base: 220ms;
   --motion-dur-enter: 500ms;
+  --motion-dur-reveal: 750ms;
   --motion-ease-out:  cubic-bezier(0.23, 1, 0.32, 1);
   --motion-ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
   --motion-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
   --motion-ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
   --motion-ease-spring: cubic-bezier(0.32, 0.72, 0, 1.1);
+  --motion-ease-spring-gentle: linear(0, 0.02, 0.074, 0.153, 0.249, 0.355, 0.463, 0.571, 0.673, 0.766, 0.85, 0.922, 0.983, 1.031, 1.069, 1.096, 1.114, 1.123, 1.126, 1.124, 1.117, 1.107, 1.095, 1.081, 1.068, 1.054, 1.041, 1.029, 1.019, 1.01, 1.002, 0.996, 0.991, 0.988, 0.986, 0.984, 0.984, 0.984, 0.985, 0.987, 1);
 
-  --divider-width: 2px;
-  --header-height: 30px;
-  --header-fade-height: calc(var(--header-height) + 16px);
-  --tab-height: calc(var(--header-height) - 7px);
-  --tab-outline-width: var(--divider-width);
-  --titlebar-background: var(--titlebar-background-focused);
   --ext-radius-l: 12px;
   --ext-radius-m: 10px;
-  --nav-active-bg: color-mix(in oklch, var(--background-modifier-hover) 80%, transparent);
+
+  --nav-active-bg: color-mix(in oklch, var(--background-modifier-hover) 55%, transparent);
   --nav-hover-pct: 40%;
   --nav-hover-bg: color-mix(in oklch, var(--background-modifier-hover) var(--nav-hover-pct), transparent);
   --nav-item-background-active: var(--nav-active-bg);
   --nav-item-background-hover: var(--nav-hover-bg);
+
+  --nav-row-padding-y: 4px;
+  --nav-row-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
+  --nav-row-gap: 1px;
+  --nav-row-inset: 15px;
+  --nav-row-radius: var(--ext-radius-m);
+  --nav-weight-strong: 450;
+  --nav-row-dim-opacity: 0.5;
+  --nav-row-dur-out: calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3);
+  --nav-row-dur-in: calc(var(--motion-dur-quick) * 1.25);
+  --nav-row-transition:
+    color var(--nav-row-dur-out) var(--motion-ease-standard),
+    opacity var(--nav-row-dur-out) var(--motion-ease-standard),
+    background-color var(--nav-row-dur-out) var(--motion-ease-standard);
+  --nav-row-transition-in:
+    color var(--nav-row-dur-in) var(--motion-ease-standard),
+    opacity var(--nav-row-dur-in) var(--motion-ease-standard),
+    background-color var(--nav-row-dur-in) var(--motion-ease-standard);
+  --nav-collapse-icon-size: calc(var(--icon-xs) * 2 / 3);
+  --nav-collapse-icon-stroke-width: calc(var(--icon-xs-stroke-width) * 1.875);
+  --sidebar-edge-padding: calc(var(--size-2-3) + (var(--icon-s) - var(--icon-xs)) / 2 + var(--icon-xs) * 6 / 24 - var(--icon-s) * 2 / 24);
+
+  --nav-section-dur-base: calc(var(--motion-dur-quick) * 1.5);
+  --nav-section-dur-height-enter: var(--nav-section-dur-base);
+  --nav-section-dur-chevron-enter: var(--motion-dur-base);
+  --nav-section-dur-content-enter: var(--motion-dur-base);
+  --nav-section-stagger-enter: calc(var(--nav-section-dur-height-enter) * 0.5);
+  --nav-section-dur-exit: var(--nav-section-dur-base);
+  --nav-section-dur-content-exit: var(--motion-dur-quick);
+  --nav-section-hover-delay: calc(var(--motion-dur-quick) * 1.25);
+  --nav-section-leave-delay: calc(var(--nav-section-hover-delay) * 2);
+
+  --divider-width: 2px;
+  --modal-border-width: calc(round(var(--divider-width) * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
+  --modal-dim-opacity: 0.85;
+  --modal-dur-enter: var(--motion-dur-quick);
+  --modal-dur-exit: calc(var(--motion-dur-quick) * 0.5);
+  --prompt-border-width: var(--modal-border-width);
+  --prompt-border-color: var(--modal-border-color);
+
+  --header-height: var(--size-4-9);
+  --header-fade-height: calc(var(--header-height) + 16px);
+  --tab-height: var(--panel-action-size);
+  --tab-outline-width: var(--divider-width);
+  --titlebar-background: var(--titlebar-background-focused);
+
   --code-radius: var(--radius-m);
   --code-gutter-gap: 1.5ch;
   --code-gutter-width: calc(var(--size-4-2) + 2ch + var(--code-gutter-gap));
   --callout-radius: var(--code-radius);
+  --embed-block-shadow-hover: inset 0 0 0 1.5px var(--background-modifier-hover);
+
   --hotkey-radius: var(--radius-m);
   --hotkey-corner-shape: var(--corner-shape);
   --hotkey-font: var(--font-interface);
   --hotkey-font-size: calc(var(--font-ui-smaller) - 2px);
+
   --input-border-width: 1.5px;
   --input-shadow-focus: 0 0 6px 2px oklch(from var(--divider-color) l c h / 0.35);
   --input-transition: box-shadow var(--motion-dur-base) var(--motion-ease-out);
-  --embed-block-shadow-hover: inset 0 0 0 1.5px var(--background-modifier-hover);
-  --list-marker-color-collapsed: var(--text-faint);
-  --list-bullet-size: 0.3em;
-  --checkbox-border-color: var(--text-muted);
-  --checkbox-radius: 25%;
+
   --link-color: var(--interactive-accent);
   --link-color-hover: var(--interactive-accent-hover);
   --link-external-color: var(--accent-ext-things-base);
   --link-external-color-hover: var(--accent-ext-things-full);
+  --barelink-color: var(--interactive-accent);
+  --barelink-color-hover: var(--interactive-accent-hover);
+  --link-dur-in: var(--motion-dur-quick);
+  --link-dur-out: var(--motion-dur-base);
 
   font-optical-sizing: auto;
 }
 
 body:is(.theme-dark) {
+  /* Default – Dark Mode Palette */
+  --color-base-00: oklch(22.64% 0 0);
+  --color-base-05: oklch(24.78% 0 0);
+  --color-base-10: oklch(25.62% 0 0);
+  --color-base-20: oklch(27.68% 0 0);
+  --color-base-25: oklch(30.12% 0 0);
+  --color-base-30: oklch(32.11% 0 0);
+  --color-base-35: oklch(36.77% 0 0);
+  --color-base-40: oklch(44.95% 0 0);
+  --color-base-50: oklch(51.03% 0 0);
+
   --background-base: var(--color-base-00);
+  --workspace-background: var(--color-base-20);
+  --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
+  --pane-frame-color: var(--color-base-00);
+  --surface-line: var(--workspace-background);
+  --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
+  --background-modifier-form-field: var(--background-base);
 
   --color-accent: var(--interactive-accent);
   --interactive-accent: var(--accent-ext-shinyfocus);
   --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.075) c h);
+
   --text-selection: color-mix(in oklch, var(--interactive-accent) 20%, transparent);
   --text-bold: oklch(0.91 0 0);
   --text-dim-mix: 78%;
@@ -70,10 +135,10 @@ body:is(.theme-dark) {
   --bold-color: color-mix(in srgb, var(--text-bold) var(--text-bold-mix), var(--background-base));
   --h1-color: var(--bold-color);
   --h2-color: var(--bold-color);
-  --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
-  --sidedock-edge-highlight: var(--color-base-00);
+
   --callout-blank-color: oklch(0.716 0.13 268.406);
-  --callout-blank-background: color-mix(in oklab, var(--background-primary), var(--callout-blank-color) 8%);
+  --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
+  --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
 
   --code-normal: var(--text-normal);
   --code-comment: var(--text-faint);
@@ -91,11 +156,29 @@ body:is(.theme-dark) {
 }
 
 body:is(.theme-light) {
+  /* Default – Light Mode Palette */
+  --color-base-00: oklch(100% 0 0);
+  --color-base-05: oklch(99.11% 0 0);
+  --color-base-10: oklch(98.51% 0 0);
+  --color-base-20: oklch(97.31% 0 0);
+  --color-base-25: oklch(95.21% 0 0);
+  --color-base-30: oklch(91.89% 0 0);
+  --color-base-35: oklch(88.84% 0 0);
+  --color-base-40: oklch(79.84% 0 0);
+  --color-base-50: oklch(74.12% 0 0);
+
   --background-base: var(--color-base-00);
+  --workspace-background: var(--color-base-20);
+  --sidedock-background: var(--color-base-05);
+  --pane-frame-color: var(--color-base-00);
+  --surface-line: var(--color-base-25);
+  --modal-border-color: var(--surface-line);
+  --background-modifier-form-field: var(--background-base);
 
   --color-accent: var(--interactive-accent);
   --interactive-accent: var(--accent-ext-shinyfocus);
   --interactive-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.075) c h);
+
   --text-selection: color-mix(in oklch, var(--interactive-accent) 20%, transparent);
   --text-bold: oklch(0.28 0 0);
   --text-dim-mix: 78%;
@@ -108,10 +191,10 @@ body:is(.theme-light) {
   --bold-color: color-mix(in srgb, var(--text-bold) var(--text-bold-mix), var(--background-base));
   --h1-color: var(--bold-color);
   --h2-color: var(--bold-color);
-  --sidedock-background: color-mix(in srgb, var(--color-base-05), var(--color-base-10));
-  --sidedock-edge-highlight: var(--color-base-00);
+
   --callout-blank-color: oklch(0.716 0.13 268.406);
   --callout-blank-background: color-mix(in oklab, var(--background-base), var(--callout-blank-color) 8%);
+  --callout-blank-border-hover: color-mix(in oklab, var(--callout-blank-color) 10%, transparent);
 
   --code-normal: var(--text-normal);
   --code-comment: var(--text-faint);

@@ -1,0 +1,102 @@
+/* SETTINGS :: Section Breadcrumbs */
+.modal.mod-settings {
+  --settings-first-group-title: "Defaults";
+  --setting-group-heading-size: calc(var(--setting-item-name-size) * 1.15);
+  --setting-group-heading-weight: var(--font-medium);
+}
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="about"]) { --settings-page-title: "General"; --settings-first-group-title: "Updates"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="appearance"]) { --settings-page-title: "Appearance"; --settings-first-group-title: "Theme"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="interface"]) { --settings-page-title: "Interface"; --settings-first-group-title: "Layout"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="editor"]) { --settings-page-title: "Editor"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="file"]) { --settings-page-title: "Files and Links"; --settings-first-group-title: "New Files"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="hotkeys"]) { --settings-page-title: "Hotkeys"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="keychain"]) { --settings-page-title: "Keychain"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="plugins"]) { --settings-page-title: "Core Plugins"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="community-plugins"]) { --settings-page-title: "Community Plugins"; }
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="command-palette"]) { --settings-page-title: "Command Palette"; }
+
+.modal.mod-settings:has(.vertical-tab-nav-item.is-active:is(
+  [data-setting-id="about"],
+  [data-setting-id="appearance"],
+  [data-setting-id="interface"],
+  [data-setting-id="editor"],
+  [data-setting-id="file"],
+  [data-setting-id="hotkeys"],
+  [data-setting-id="keychain"],
+  [data-setting-id="plugins"],
+  [data-setting-id="community-plugins"],
+  [data-setting-id="command-palette"]
+)) {
+  --settings-breadcrumb-slash: "/";
+  --settings-heading-transform: capitalize;
+}
+
+.modal.mod-settings .vertical-tab-content:not(.setting-page) {
+  & > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) {
+    display: grid;
+    grid-template-columns: var(--setting-items-padding-x) auto auto 1fr;
+
+    & > * {
+      grid-column: 1 / -1;
+    }
+
+    & > .setting-group-search:empty {
+      display: contents;
+    }
+
+    &::before,
+    &::after,
+    & > .setting-group-search:empty::before {
+      grid-row: 1;
+      align-self: center;
+      margin-bottom: var(--size-4-4);
+    }
+
+    &::before {
+      grid-column: 2;
+    }
+
+    & > .setting-group-search:empty::before {
+      grid-column: 3;
+    }
+
+    &::after {
+      content: var(--settings-first-group-title);
+      grid-column: 4;
+      font-size: var(--setting-group-heading-size);
+      color: var(--setting-group-heading-color);
+      font-weight: var(--setting-group-heading-weight);
+    }
+  }
+
+  & > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading))::before,
+  & .setting-item-heading::before {
+    content: var(--settings-page-title);
+    font-size: var(--setting-group-heading-size);
+    color: var(--text-faint);
+    font-weight: var(--font-normal);
+  }
+
+  & > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) > .setting-group-search:empty::before,
+  & .setting-item-heading .setting-item-name::before {
+    content: var(--settings-breadcrumb-slash);
+    margin-inline: calc(var(--setting-group-heading-size) * 0.4);
+    font-size: calc(var(--setting-group-heading-size) * 0.7);
+    color: var(--text-faint);
+    font-weight: var(--font-bold);
+  }
+
+  & .setting-item-heading .setting-item-name {
+    text-transform: var(--settings-heading-transform);
+  }
+
+  & .setting-item-heading .setting-item-name:not(:has(> *)) {
+    display: flex;
+    align-items: center;
+  }
+
+  & .setting-item-heading .setting-item-control {
+    height: 0;
+  }
+}

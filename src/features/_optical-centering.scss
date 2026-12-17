@@ -1,0 +1,14 @@
+/* LAYOUT :: Optical Centering */
+
+.tree-item-self::before,
+.vertical-tab-nav-item[data-setting-id="file"] .vertical-tab-nav-item-title::before,
+:is(
+  .tree-item-inner,
+  .menu-item-title,
+  .workspace-tab-header-inner-title,
+  .vertical-tab-nav-item-title,
+  .suggestion-title
+) {
+  padding-block: calc((1lh - 1cap) / 2);
+  text-box: trim-both cap alphabetic;
+}

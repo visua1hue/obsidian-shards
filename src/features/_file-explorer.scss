@@ -1,16 +1,16 @@
 /* FEXP :: Adjustments */
 .tree-item-self,
 .tree-item-self.mod-collapsible {
-  font-size: 0.9em;
-  margin-bottom: 2px;
+  font-size: var(--font-ui-small);
+  margin-bottom: var(--nav-row-gap);
   margin-top: unset;
-  border-radius: var(--ext-radius-m);
-  padding-block: 4px;
+  border-radius: var(--nav-row-radius);
+  padding-block: var(--nav-row-padding-y);
 }
 
 .tree-item-children {
   margin-inline-start: calc(var(--nav-item-children-margin-start, var(--nav-item-children-margin-left)) - 1px);
-  border-inline-start: 2px solid var(--indentation-guide-color);
+  border-inline-start: 2px solid var(--surface-line);
 }
 
 /* Prevent filename trim while renaming */
@@ -18,12 +18,24 @@
   white-space: normal;
 }
 
-.workspace-leaf-content[data-type="file-explorer"] .nav-files-container {
-  padding: var(--size-4-2) var(--size-2-3) var(--size-4-6) var(--size-2-2);
+.workspace-leaf-content[data-type="file-explorer"] .nav-files-container,
+.workspace-leaf-content[data-type="bookmarks"] .view-content {
+  padding: var(--size-4-4) var(--size-2-3) var(--size-4-6) var(--size-2-2);
+}
+
+.tree-item-self .collapse-icon {
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+}
+
+.tree-item-self .collapse-icon.is-collapsed {
+  opacity: calc(var(--nav-row-dim-opacity) * 0.7);
 }
 
 .collapse-icon svg.svg-icon {
-  color: var(--text-faint);
+  width: var(--nav-collapse-icon-size);
+  height: var(--nav-collapse-icon-size);
+  stroke-width: var(--nav-collapse-icon-stroke-width);
+  color: var(--icon-color);
   transition: transform 320ms var(--motion-ease-spring),
     color var(--motion-dur-base) var(--motion-ease-out);
 }
@@ -32,13 +44,19 @@
   color: unset;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  body:not(.is-grabbing) .tree-item-self:hover .collapse-icon svg.svg-icon {
+    color: var(--text-normal);
+  }
+}
+
 .collapse-icon.is-collapsed svg.svg-icon {
   transition: transform 100ms ease-in-out,
     color var(--motion-dur-base) var(--motion-ease-out);
 }
 
 .nav-folder-title {
-  font-weight: 450;
+  font-weight: var(--nav-weight-strong);
 }
 
 .nav-file-title {
@@ -50,31 +68,26 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
 }
 
 .tree-item-self.is-clickable:not(.is-active):not(.nav-folder-title) {
-  opacity: 0.5;
+  opacity: var(--nav-row-dim-opacity);
   background-color: transparent;
-  transition:
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out),
-    color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 
 .tree-item-self.is-active {
   opacity: 1;
-  transition:
-    opacity var(--motion-dur-base) var(--motion-ease-out),
-    background-color var(--motion-dur-base) var(--motion-ease-out),
-    color var(--motion-dur-base) var(--motion-ease-out);
+  transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
   body:not(.is-grabbing) .tree-item-self.is-clickable:not(.is-active):not(.nav-folder-title):hover {
     opacity: 1;
     background-color: var(--nav-hover-bg);
+    transition: var(--nav-row-transition-in);
   }
 
   body:not(.is-grabbing) .nav-folder-title:not(.is-active):hover {
     background-color: var(--nav-hover-bg);
-    font-weight: 450;
+    font-weight: var(--nav-weight-strong);
   }
 }
 

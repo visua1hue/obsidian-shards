@@ -1,10 +1,12 @@
 /* EDITOR :: Active Line Indicator */
-.cm-active:not(.HyperMD-quote, .HyperMD-header, .HyperMD-codeblock)::before {
+.workspace-leaf.mod-active .cm-active:not(.HyperMD-quote, .HyperMD-header, .HyperMD-codeblock)::before {
   position: absolute;
   left: -1.125em;
+  width: 3px;
   height: 100%;
   content: "";
-  border-left: 3px solid var(--divider-color);
+  border-radius: var(--radius-s);
+  background-color: var(--background-modifier-hover);
 }
 
 /* FORMAT :: Bold Text */
@@ -37,6 +39,10 @@ strong,
   display: none;
 }
 
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout[data-callout="blank"]) {
+  --embed-block-shadow-hover: inset 0 0 0 1.5px var(--callout-blank-border-hover);
+}
+
 /* EMBED BLOCK :: Ease hover shadow instead of snapping */
 .markdown-source-view.mod-cm6 .cm-embed-block:not(.cm-table-widget, .cm-lang-base) {
   transition: box-shadow var(--motion-dur-quick) var(--motion-ease-out);
@@ -51,7 +57,11 @@ strong,
 .external-link {
   background-image: none;
   padding-right: 0;
-  transition: color var(--motion-dur-quick) ease;
+  transition: color var(--link-dur-out) var(--motion-ease-standard);
+}
+
+.external-link:hover {
+  transition-duration: var(--link-dur-in);
 }
 
 .external-link::after {
@@ -65,20 +75,26 @@ strong,
   font-weight: 500;
   color: var(--text-faint);
   text-decoration: none;
-  transition: color var(--motion-dur-quick) ease;
+  transition: color var(--link-dur-out) var(--motion-ease-standard);
 }
 
 .external-link:hover::after,
 .cm-link:hover ~ .external-link::after {
   color: var(--link-external-color-hover);
+  transition-duration: var(--link-dur-in);
 }
 
 .cm-link .cm-underline {
-  transition: color var(--motion-dur-quick) ease;
+  transition: color var(--link-dur-out) var(--motion-ease-standard);
+}
+
+.cm-link:hover .cm-underline {
+  transition-duration: var(--link-dur-in);
 }
 
 .markdown-source-view.mod-cm6 .cm-link:has(~ .external-link:hover) .cm-underline {
   color: var(--link-external-color-hover);
+  transition-duration: var(--link-dur-in);
 }
 
 .cm-s-obsidian span.cm-formatting-link.cm-url,
@@ -94,22 +110,34 @@ strong,
 /* INTERNAL LINK :: Opacity */
 .markdown-source-view.mod-cm6 .is-unresolved {
   opacity: 0.5;
+  transition: opacity var(--link-dur-out) var(--motion-ease-standard);
+}
+
+.markdown-source-view.mod-cm6 .is-unresolved:hover {
+  opacity: 1;
+  transition-duration: var(--link-dur-in);
 }
 
 /* INTERNAL LINK :: Hover Transition */
 .cm-s-obsidian span.cm-hmd-internal-link,
 .markdown-rendered .internal-link {
-  transition: color var(--motion-dur-quick) ease;
+  transition: color var(--link-dur-out) var(--motion-ease-standard);
+}
+
+.cm-s-obsidian span.cm-hmd-internal-link:hover,
+.markdown-rendered .internal-link:hover {
+  transition-duration: var(--link-dur-in);
 }
 
 /* BARE BRACKET :: "[Text]" note convention, not a real link */
 .cm-s-obsidian span.cm-hmd-barelink {
-  color: var(--interactive-accent);
-  transition: color var(--motion-dur-quick) ease;
+  color: var(--barelink-color);
+  transition: color var(--link-dur-out) var(--motion-ease-standard);
 }
 
 .cm-s-obsidian span.cm-hmd-barelink:hover {
-  color: var(--interactive-accent-hover);
+  color: var(--barelink-color-hover);
+  transition-duration: var(--link-dur-in);
 }
 
 .cm-s-obsidian span.cm-formatting-link.cm-hmd-barelink {
@@ -125,7 +153,7 @@ strong,
 
 /* SCROLL :: Header Fade */
 @scope (body:not(.is-phone) .workspace-split.mod-root) to (.cm-contentContainer) {
-  .workspace-leaf-content::before {
+  .workspace-leaf-content[data-type="markdown"]::before {
     content: "";
     position: absolute;
     width: stretch;

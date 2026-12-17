@@ -1,0 +1,92 @@
+/* LAYOUT :: Pane Frame */
+
+.workspace-split:is(.mod-left-split, .mod-right-split) {
+  --background-secondary: var(--sidedock-background);
+  --tab-container-background: var(--sidedock-background);
+  --sidebar-tab-container-background: var(--sidedock-background);
+  --titlebar-background: var(--sidedock-background);
+}
+
+body:not(.is-mobile) {
+  --window-radius: 29px;
+  --panel-radius: max(0px, calc(var(--window-radius) / var(--zoom-factor, 1) - var(--size-4-1)));
+  --pane-frame-width: calc(round(3px * var(--zoom-factor, 1), 1px) / var(--zoom-factor, 1));
+  --pane-frame-ratio: tan(atan2(var(--pane-frame-width), var(--panel-radius)));
+
+  .workspace-split:is(.mod-left-split, .mod-right-split) {
+    --sidebar-tabs-divider-color: var(--workspace-background);
+    border-radius: var(--panel-radius);
+    corner-shape: squircle;
+    background-color: var(--pane-frame-color);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: var(--pane-frame-width);
+      z-index: -1;
+      border-radius: var(--panel-radius);
+      corner-shape: superellipse(calc(2.04 + (2.28 + 4.98 * var(--pane-frame-ratio)) * var(--pane-frame-ratio)));
+      background-color: var(--sidedock-background);
+      pointer-events: none;
+    }
+
+    :is(.workspace-leaf, .workspace-sidedock-vault-profile) {
+      background-color: transparent;
+    }
+  }
+
+  .workspace-split.mod-sidedock .workspace-tab-header-container {
+    background-color: transparent;
+  }
+
+  .workspace-split.mod-root {
+    --pane-radius-top-start: var(--panel-radius);
+    --pane-radius-top-end: var(--panel-radius);
+    --pane-radius-bottom-start: var(--panel-radius);
+    --pane-radius-bottom-end: var(--panel-radius);
+
+    .workspace-tabs {
+      border-start-start-radius: var(--pane-radius-top-start);
+      border-start-end-radius: var(--pane-radius-top-end);
+      border-end-start-radius: var(--pane-radius-bottom-start);
+      border-end-end-radius: var(--pane-radius-bottom-end);
+      corner-shape: squircle;
+      background-color: var(--background-primary);
+      overflow: visible;
+    }
+
+    .view-content {
+      border-end-start-radius: var(--pane-radius-bottom-start);
+      border-end-end-radius: var(--pane-radius-bottom-end);
+      corner-shape: squircle;
+    }
+  }
+
+  .workspace-split.mod-vertical:is(.mod-root, .mod-root *) {
+    > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) {
+      --pane-radius-top-start: var(--radius-m);
+      --pane-radius-bottom-start: var(--radius-m);
+    }
+
+    > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) {
+      --pane-radius-top-end: var(--radius-m);
+      --pane-radius-bottom-end: var(--radius-m);
+    }
+  }
+
+  .workspace-split.mod-horizontal:is(.mod-root, .mod-root *) {
+    > :not(:nth-child(1 of .workspace-tabs, .workspace-split)) {
+      --pane-radius-top-start: var(--radius-m);
+      --pane-radius-top-end: var(--radius-m);
+    }
+
+    > :not(:nth-last-child(1 of .workspace-tabs, .workspace-split)) {
+      --pane-radius-bottom-start: var(--radius-m);
+      --pane-radius-bottom-end: var(--radius-m);
+    }
+  }
+
+  .workspace .workspace-split.mod-root .workspace-tabs :is(.workspace-tab-header-container, .workspace-leaf, .view-content) {
+    background-color: transparent;
+  }
+}
