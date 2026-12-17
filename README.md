@@ -30,7 +30,6 @@ Keyboard-driven, hotkey-first – Command Palette and Omnisearch, always. Each c
 Sidebars and panes float as rounded panels with centered tabs. Unfocused panes dim, and hovering a divider shows its resize handle.
 
 ![](.github/preview-panes.png)
-![](.github/preview-panes-resize.png)
 
 ### Command Palette
 
