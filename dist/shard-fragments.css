@@ -1965,6 +1965,7 @@ body:has(> .modal-container.mod-dim:not(.is-being-dragged))::after {
 
 .modal-container .prompt {
   --prompt-flair-size: var(--icon-l);
+  --prompt-aux-size: calc(var(--size-4-8) * 4);
 }
 
 .modal-container .prompt .suggestion-item.mod-complex .suggestion-aux .suggestion-flair {
@@ -1972,6 +1973,31 @@ body:has(> .modal-container.mod-dim:not(.is-being-dragged))::after {
 }
 .modal-container .prompt .suggestion-item.mod-complex .suggestion-aux .suggestion-flair .svg-icon {
   --icon-size: var(--prompt-flair-size);
+}
+
+@property --prompt-results-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes prompt-results-fade {
+  to {
+    --prompt-results-fade: var(--size-4-8);
+  }
+}
+body:not(.is-mobile) .modal-container .prompt .prompt-results {
+  scrollbar-gutter: stable;
+  padding-inline-end: calc(var(--size-4-3) - var(--scrollbar-width));
+  mask-image: linear-gradient(to bottom, transparent, black var(--prompt-results-fade)), linear-gradient(black, black);
+  mask-size: calc(100% - var(--scrollbar-width)) 100%, var(--scrollbar-width) 100%;
+  mask-position: left top, right top;
+  mask-repeat: no-repeat;
+  animation: prompt-results-fade linear both;
+  animation-timeline: scroll(self);
+  animation-range: 0 var(--size-4-8);
+}
+body:not(.is-mobile) .modal-container .prompt .prompt-results::-webkit-scrollbar-track {
+  margin-block-end: calc(var(--modal-radius) * 0.75);
 }
 
 .modal-container .prompt .prompt-input-container .search-input-clear-button {
@@ -2006,6 +2032,35 @@ kbd {
   overflow: hidden;
   text-overflow: ellipsis;
   width: clamp(200px, 100% - 160px, 500px);
+}
+
+.modal-container .prompt .suggestion-item.mod-complex:has(.suggestion-prefix) .suggestion-title {
+  display: flex;
+  align-items: baseline;
+  column-gap: var(--size-4-3);
+  width: auto;
+  overflow: visible;
+}
+.modal-container .prompt .suggestion-item.mod-complex:has(.suggestion-prefix) .suggestion-title > span {
+  text-box: trim-both cap alphabetic;
+}
+.modal-container .prompt .suggestion-item.mod-complex:has(.suggestion-prefix) .suggestion-title > span:not(.suggestion-prefix) {
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: var(--size-2-2);
+  text-overflow: ellipsis;
+}
+.modal-container .prompt .suggestion-item.mod-complex:has(.suggestion-prefix) .suggestion-title > .suggestion-prefix {
+  position: static;
+  order: 1;
+  flex: none;
+  margin-inline-start: auto;
+  padding-block: 0;
+}
+.modal-container .prompt .suggestion-item.mod-complex:has(.suggestion-prefix) .suggestion-aux {
+  flex: none;
+  min-inline-size: var(--prompt-aux-size);
+  justify-content: flex-end;
 }
 
 input.prompt-input::-webkit-input-placeholder {
