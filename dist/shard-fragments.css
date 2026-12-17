@@ -2115,12 +2115,10 @@ body:not(.is-mobile) .prompt .suggestion-item {
   font-weight: 500;
 }
 
-.modal-container .prompt:has(.prompt-input[placeholder="Type a command..."]:placeholder-shown) .suggestion-item:not(:has(.lucide-pin)),
-.modal-container .prompt:has(.prompt-input[placeholder="Select a command..."]:placeholder-shown) .suggestion-item:not(:has(.lucide-pin)) {
+.modal-container .prompt:has(.prompt-input:placeholder-shown):has(.suggestion-item .lucide-pin) .suggestion-item:not(:has(.lucide-pin)) {
   display: none;
 }
 
-.modal-container .prompt:has(.prompt-input[placeholder="Type a command..."]:placeholder-shown):not(:has(.lucide-pin)) .prompt-results,
 .modal-container .prompt:has(.prompt-input[placeholder="Select a command..."]:placeholder-shown):not(:has(.lucide-pin)) .prompt-results {
   display: none;
   padding: 0;
