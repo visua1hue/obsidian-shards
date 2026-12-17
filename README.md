@@ -7,8 +7,10 @@ Consider using [Recursive Sans Linear](https://www.recursive.design/), which com
 <br>
 
 - [Features](#features)
+  - [Split Panes](#split-panes)
   - [Command Palette](#command-palette)
   - [Settings](#settings)
+  - [Vault Switcher](#vault-switcher)
   - [Plugin: Omnisearch](#plugin-omnisearch)
   - [Enhancements](#enhancements)
 - [Development](#development)
@@ -21,21 +23,35 @@ Consider using [Recursive Sans Linear](https://www.recursive.design/), which com
 
 ## Features
 
-Keyboard-driven, hotkey-first — Command Palette and Omnisearch, always. Each component is styled to support that flow.
+Keyboard-driven, hotkey-first – Command Palette and Omnisearch, always. Each component is styled to support that flow.
+
+### Split Panes
+
+Sidebars and panes float as rounded panels with centered tabs. Unfocused panes dim, and hovering a divider shows its resize handle.
+
+![](.github/preview-panes.png)
+![](.github/preview-panes-resize.png)
 
 ### Command Palette
 
 Focused navigation with reduced visual noise and custom SVG icons for pinned commands.
 
 ![](.github/preview-command-palette.png)
+![](.github/preview-command-palette-search.png)
 
 ### Settings
 
-Vertical nav groups that expand on hover and collapse when idle, dimmed inactive plugins, and a hotkeys panel with a new layout that reduces shift.
+Nav groups in the sidebar expand on hover and collapse when idle. Each section heading shows a breadcrumb, such as General / Updates, and settings are grouped into cards. Disabled plugins are dimmed in the plugin list.
 
 ![](.github/preview-settings-vertical-nav.png)
 ![](.github/preview-settings-plugins.png)
-![](.github/preview-settings-hotkeys.png)
+
+### Vault Switcher
+
+The compact vault switcher at the bottom of the left sidebar shows only the vault name. Hovering it reveals the vault menu chevron and the settings button.
+
+![](.github/preview-vault-profile.png)
+![](.github/preview-vault-profile-hover.png)
 
 ### Plugin: Omnisearch
 
@@ -50,13 +66,13 @@ Additional refinements applied across the interface:
 - **Core UI**: hides unnecessary elements and replaces default icons with custom SVGs
 - **New Tab**: redesigned empty state
 - **Editor**: active line indicator and playful animated bullet/checkbox transitions
-- **Links**: Unicode symbols on external links · subtle opacity on internal links
+- **Links**: Unicode symbols on external links and subtle opacity on internal links
 
 ## Development
 
 Built with SCSS. Modules in [src/](https://github.com/visua1hue/obsidian-shards/tree/main/src), compiled output in [dist/](https://github.com/visua1hue/obsidian-shards/tree/main/dist).
 
-Each shard is a separate module - comment out unwanted `@use` statements in the main SCSS file to exclude specific features from compilation.
+Each shard is a separate module – comment out unwanted `@use` statements in the main SCSS file to exclude specific features from compilation.
 
 ### Quick Start
 
@@ -71,9 +87,9 @@ Each shard is a separate module - comment out unwanted `@use` statements in the 
 
 This repository includes snippets and inspirations from various sources. Arigato (ありがとう) to:
 
-- [@chrisgrieser · Shimmering Focus](https://github.com/chrisgrieser)
-- [@kepano · Minimal](https://github.com/kepano)
-- [@AnubisNekhet · AnuPpuccin](https://github.com/AnubisNekhet)
+- [@chrisgrieser – Shimmering Focus](https://github.com/chrisgrieser)
+- [@kepano – Minimal](https://github.com/kepano)
+- [@AnubisNekhet – AnuPpuccin](https://github.com/AnubisNekhet)
 
 ## License
 
