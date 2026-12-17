@@ -2,8 +2,6 @@
 
 Built with SCSS, each "shard fragment" is a modular component designed to enhance specific UI elements, optimizing the interface for productivity and visual clarity.
 
-Consider using [Recursive Sans Linear](https://www.recursive.design/), which complements the design and enhances readability.
-
 <br>
 
 - [Features](#features)
