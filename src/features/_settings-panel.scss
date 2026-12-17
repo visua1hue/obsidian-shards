@@ -190,8 +190,27 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
   padding-inline: var(--setting-items-padding-x);
 }
 
-:is(.modal-close-button, .modal > .modal-header-button) {
+:is(.modal-close-button, .modal > .modal-header-button):not(.mod-settings > *) {
   display: none;
+}
+
+.modal.mod-settings > .modal-header-button {
+  top: calc(var(--size-4-3) + (28px - var(--nav-row-height)) / 2);
+  right: var(--size-4-3);
+  width: var(--nav-row-height);
+  height: var(--nav-row-height);
+  padding: 0;
+  border-radius: var(--nav-row-radius);
+  --icon-color: var(--text-faint);
+  --icon-color-hover: var(--text-normal);
+  color: var(--icon-color);
+  transition: var(--nav-row-transition);
+
+  &:hover {
+    color: var(--icon-color-hover);
+    background-color: var(--nav-hover-bg);
+    transition: var(--nav-row-transition-in);
+  }
 }
 
 .vertical-tab-nav-item-icon {
