@@ -24,19 +24,10 @@
   mask-image: var(--outline-fade-mask);
 }
 
-.outline
-  .tree-item.is-collapsed
-  > .tree-item-self.tree-item-self.tree-item-self {
-  font-weight: 600;
+.workspace-leaf-content[data-type="outline"] .tree-item-self.tree-item-self.mod-collapsible {
+  font-weight: var(--nav-weight-strong);
 }
 
 .workspace-leaf-content[data-type="outline"] .view-content .pane-empty {
   display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  body:not(.is-grabbing) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-clickable:not(.is-active):hover {
-    opacity: 1;
-    background-color: var(--nav-hover-bg);
-  }
 }

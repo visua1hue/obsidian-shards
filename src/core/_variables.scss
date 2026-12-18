@@ -32,7 +32,10 @@ body {
   --nav-row-gap: 1px;
   --nav-row-inset: 15px;
   --nav-row-radius: var(--ext-radius-m);
-  --nav-weight-strong: 450;
+  --nav-weight-strong: 500;
+  --nav-item-weight: 425;
+  --nav-item-weight-hover: var(--nav-item-weight);
+  --nav-item-weight-active: var(--nav-item-weight);
   --nav-row-dim-opacity: 0.5;
   --nav-row-dur-out: calc(var(--motion-dur-base) + var(--motion-dur-quick) * 2 / 3);
   --nav-row-dur-in: calc(var(--motion-dur-quick) * 1.25);

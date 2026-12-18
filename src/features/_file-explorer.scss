@@ -59,8 +59,9 @@
   font-weight: var(--nav-weight-strong);
 }
 
-.nav-file-title {
-  font-weight: 400;
+.nav-file-title,
+.tree-item-self:not(.nav-folder-title) {
+  font-weight: var(--nav-item-weight);
 }
 
 body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
