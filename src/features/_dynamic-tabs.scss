@@ -347,24 +347,29 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 }
 
 .workspace-tab-header-status-icon,
-.workspace-tab-header-inner-close-button {
+.workspace-tab-header-inner-close-button,
+.mod-root .workspace-tab-header-status-icon.mod-pinned,
+.mod-root .workspace-tab-header-inner-close-button {
   --icon-size: var(--size-4-3);
   width: var(--size-4-4);
   height: var(--size-4-4);
   padding: var(--size-2-1);
 }
 
+.workspace-tab-header-status-icon,
 .workspace-tab-header-inner-close-button {
   transition: var(--nav-row-transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .workspace-tab-header-status-icon:hover,
   .workspace-tab-header-inner-close-button:hover {
     background-color: var(--nav-hover-bg);
   }
 
   /* overrides core's stronger undiluted --background-modifier-hover here */
-  .workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
+  .workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover,
+  .mod-root .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned:hover {
     background-color: var(--nav-hover-bg);
   }
 }
