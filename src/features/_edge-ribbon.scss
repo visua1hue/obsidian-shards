@@ -1,0 +1,127 @@
+/* SIDEDOCK :: Edge Ribbon */
+body.show-ribbon:not(.is-mobile) {
+  --ribbon-width: 0px;
+  --ribbon-hit-width: var(--size-4-2);
+  --ribbon-rail-pad: var(--size-2-2);
+  --ribbon-rail-radius: calc(var(--nav-row-radius) + var(--ribbon-rail-pad));
+  --ribbon-rail-travel: calc(-1 * var(--size-4-3));
+  --ribbon-open-delay: var(--nav-section-hover-delay);
+  --ribbon-close-delay: var(--motion-dur-quick);
+  --ribbon-dur-in: var(--motion-dur-base);
+  --ribbon-dur-out: var(--nav-section-dur-base);
+  --ribbon-label-delay: calc(var(--nav-section-hover-delay) * 2);
+
+  .workspace-ribbon.mod-primary {
+    position: fixed;
+    inset-block: calc(var(--header-height) + var(--size-4-1)) 0;
+    inset-inline-start: 0;
+    z-index: var(--layer-popover);
+    width: var(--ribbon-hit-width);
+    margin: 0;
+    padding: var(--ribbon-rail-pad) 0;
+    border: none;
+    background-color: transparent;
+    overflow: visible;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .workspace-ribbon.mod-primary .side-dock-actions {
+    flex: 0 1 auto;
+    min-height: 0;
+    width: max-content;
+    margin-inline-start: var(--ribbon-hit-width);
+    padding: var(--ribbon-rail-pad);
+    gap: var(--nav-row-gap);
+    border-radius: var(--ribbon-rail-radius);
+    background-color: var(--sidedock-background);
+    box-shadow: var(--shadow-s);
+    overflow-y: auto;
+    scrollbar-width: none;
+    opacity: 0;
+    translate: var(--ribbon-rail-travel) 0;
+    visibility: hidden;
+    transition:
+      opacity var(--ribbon-dur-out) var(--motion-ease-standard) var(--ribbon-close-delay),
+      translate var(--ribbon-dur-out) var(--motion-ease-standard) var(--ribbon-close-delay),
+      visibility 0s linear calc(var(--ribbon-close-delay) + var(--ribbon-dur-out));
+  }
+
+  .workspace-ribbon.mod-primary .side-dock-settings {
+    display: none;
+  }
+
+  .workspace-ribbon.mod-primary .side-dock-ribbon-action {
+    anchor-name: --ribbon-action;
+    anchor-scope: --ribbon-action;
+    width: var(--nav-row-height);
+    height: var(--nav-row-height);
+    margin: 0;
+    padding: 0;
+    border-radius: var(--nav-row-radius);
+    background-color: transparent;
+    visibility: hidden;
+    transition:
+      var(--nav-row-transition),
+      visibility 0s linear calc(var(--ribbon-close-delay) + var(--ribbon-dur-out));
+
+    &::after {
+      content: attr(aria-label);
+      position: fixed;
+      position-anchor: --ribbon-action;
+      position-area: right center;
+      display: flex;
+      align-items: center;
+      height: var(--nav-row-height);
+      margin-inline-start: calc(var(--ribbon-rail-pad) + var(--size-4-2));
+      padding-inline: var(--size-4-2);
+      border-radius: var(--nav-row-radius);
+      background-color: var(--sidedock-background);
+      box-shadow: var(--shadow-s);
+      font-size: var(--font-ui-small);
+      color: var(--nav-item-color-hover);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity var(--nav-row-dur-out) var(--motion-ease-standard);
+      pointer-events: none;
+    }
+  }
+
+  .workspace-ribbon.mod-primary:hover {
+    .side-dock-actions {
+      opacity: 1;
+      translate: none;
+      visibility: visible;
+      transition:
+        opacity var(--ribbon-dur-in) var(--motion-ease-out) var(--ribbon-open-delay),
+        translate var(--ribbon-dur-in) var(--motion-ease-out) var(--ribbon-open-delay),
+        visibility 0s;
+    }
+
+    .side-dock-ribbon-action {
+      visibility: visible;
+      transition:
+        var(--nav-row-transition),
+        visibility 0s linear var(--ribbon-open-delay);
+    }
+
+    .side-dock-ribbon-action:hover {
+      background-color: var(--nav-hover-bg);
+      color: var(--icon-color-hover);
+      transition: var(--nav-row-transition-in);
+
+      &::after {
+        opacity: 1;
+        transition: opacity var(--nav-row-dur-in) var(--motion-ease-standard) var(--ribbon-label-delay);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workspace-ribbon.mod-primary .side-dock-actions {
+      translate: none;
+    }
+  }
+}
