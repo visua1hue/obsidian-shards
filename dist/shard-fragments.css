@@ -1567,13 +1567,15 @@ button.mod-cta {
 }
 
 /* SETTINGS :: Plugin Update Buttons */
-.setting-item[data-plugin-id] > .setting-item-control > button {
+.setting-item[data-plugin-id] > .setting-item-control > button,
+.vertical-tab-content:has(.setting-item[data-plugin-id] > .setting-item-control > button) .setting-item:not([data-plugin-id]):has(+ .setting-item.mod-toggle) > .setting-item-control > button {
   --text-color: var(--text-on-accent);
   background-color: var(--interactive-accent);
   transition: background-color var(--motion-dur-base) var(--motion-ease-smooth);
 }
 @media (hover: hover) {
-  .setting-item[data-plugin-id] > .setting-item-control > button:hover {
+  .setting-item[data-plugin-id] > .setting-item-control > button:hover,
+  .vertical-tab-content:has(.setting-item[data-plugin-id] > .setting-item-control > button) .setting-item:not([data-plugin-id]):has(+ .setting-item.mod-toggle) > .setting-item-control > button:hover {
     background-color: var(--interactive-accent-hover);
   }
 }
