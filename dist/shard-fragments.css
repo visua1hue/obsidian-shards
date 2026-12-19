@@ -2790,6 +2790,12 @@ strong,
     pointer-events: none;
     z-index: 1;
   }
+  body.show-view-header :scope .view-header {
+    flex-shrink: 0;
+  }
+  body.show-view-header :scope .workspace-leaf-content[data-type=markdown]::before {
+    top: var(--header-height);
+  }
 }
 /* CODE BLOCK ELEMENT :: Adjustments */
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
