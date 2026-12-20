@@ -3,6 +3,7 @@
    - Obsidian CORE :: File Explorer
    - Obsidian CORE :: Command palette command (pinned)
    - Obsidian CORE :: Outline
+   - Obsidian CORE :: Settings hotkey add button
 
    Obsidian Docs:
    https://docs.obsidian.md/Reference/CSS+variables/Foundations/Icons
@@ -93,4 +94,17 @@
   svg {
   background-color: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h8'/%3E%3Cpath d='M3 12h8'/%3E%3Cpath d='M3 19h8'/%3E%3Cpath d='m15 8 3-3 3 3'/%3E%3Cpath d='m15 16 3 3 3-3'/%3E%3C/svg%3E");
+}
+
+
+/* Obsidian CORE :: Settings hotkey add button */
+.modal.mod-settings .setting-add-hotkey-button svg {
+  circle,
+  path:last-child {
+    display: none;
+  }
+
+  path:first-of-type {
+    d: path("M12 22C6.4772 22 2 17.5229 2 12C2 6.4772 6.4772 2 12 2M17.8778 3.9098C18.7268 4.5266 19.4734 5.2732 20.0902 6.1222M21.8769 10.4357C22.041 11.4721 22.041 12.5279 21.8769 13.5643M20.0902 17.8778C19.4734 18.7268 18.7268 19.4734 17.8778 20.0902M8 12L16 12M12 8L12 16");
+  }
 }
