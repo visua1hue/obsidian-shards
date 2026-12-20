@@ -2100,6 +2100,7 @@ kbd {
   flex: none;
   margin-inline-start: auto;
   padding-block: 0;
+  text-transform: capitalize;
 }
 .modal-container .prompt .suggestion-item.mod-complex:has(.suggestion-prefix) .suggestion-aux {
   flex: none;
