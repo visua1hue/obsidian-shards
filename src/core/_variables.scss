@@ -121,6 +121,8 @@ body:is(.theme-dark) {
   --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
   --pane-frame-color: var(--color-base-00);
   --surface-line: var(--workspace-background);
+  --hotkey-background: var(--code-background);
+  --hotkey-border: oklch(from var(--hotkey-background) calc(l + 0.035) c h);
   --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
   --background-modifier-form-field: var(--background-base);
 
@@ -177,6 +179,8 @@ body:is(.theme-light) {
   --sidedock-background: var(--color-base-05);
   --pane-frame-color: var(--color-base-00);
   --surface-line: var(--color-base-25);
+  --hotkey-background: var(--code-background);
+  --hotkey-border: oklch(from var(--hotkey-background) calc(l - 0.035) c h);
   --modal-border-color: var(--surface-line);
   --background-modifier-form-field: var(--background-base);
 

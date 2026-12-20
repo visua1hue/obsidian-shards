@@ -109,6 +109,8 @@ body:is(.theme-dark) {
   --sidedock-background: color-mix(in srgb, var(--color-base-00), var(--color-base-05));
   --pane-frame-color: var(--color-base-00);
   --surface-line: var(--workspace-background);
+  --hotkey-background: var(--code-background);
+  --hotkey-border: oklch(from var(--hotkey-background) calc(l + 0.035) c h);
   --modal-border-color: color-mix(in oklab, var(--modal-background), var(--workspace-background));
   --background-modifier-form-field: var(--background-base);
   --color-accent: var(--interactive-accent);
@@ -160,6 +162,8 @@ body:is(.theme-light) {
   --sidedock-background: var(--color-base-05);
   --pane-frame-color: var(--color-base-00);
   --surface-line: var(--color-base-25);
+  --hotkey-background: var(--code-background);
+  --hotkey-border: oklch(from var(--hotkey-background) calc(l - 0.035) c h);
   --modal-border-color: var(--surface-line);
   --background-modifier-form-field: var(--background-base);
   --color-accent: var(--interactive-accent);
@@ -1464,7 +1468,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 .setting-hotkey {
   background-color: var(--hotkey-background);
   padding: 2px 6px;
-  border: 1px solid var(--surface-line);
+  border: 1px solid var(--hotkey-border);
   margin-inline-end: 4px;
 }
 
@@ -1479,8 +1483,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active:focus-visible {
 }
 
 .modal.mod-settings .setting-hotkey.mod-empty {
-  background-color: var(--code-background);
-  color: var(--text-faint);
+  visibility: hidden;
 }
 
 /* SETTINGS :: Ext Plugins Highlight */
@@ -2053,7 +2056,8 @@ kbd {
   font-family: var(--hotkey-font);
   font-size: var(--hotkey-font-size);
   padding: 2px 6px;
-  border: 1px solid var(--surface-line);
+  background-color: var(--hotkey-background);
+  border: 1px solid var(--hotkey-border);
   border-radius: var(--hotkey-radius);
   corner-shape: var(--hotkey-corner-shape);
 }
