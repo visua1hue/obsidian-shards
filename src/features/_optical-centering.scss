@@ -9,6 +9,17 @@
   .vertical-tab-nav-item-title,
   .suggestion-title
 ) {
+  line-height: round(calc(1em * var(--line-height-tight)), var(--nav-row-snap));
   padding-block: calc((1lh - 1cap) / 2);
   text-box: trim-both cap alphabetic;
+}
+
+:is(
+  .tree-item-self,
+  .menu-item,
+  .vertical-tab-nav-item,
+  .suggestion-item,
+  .setting-item
+) {
+  height: calc-size(auto, round(up, size, var(--nav-row-snap)));
 }

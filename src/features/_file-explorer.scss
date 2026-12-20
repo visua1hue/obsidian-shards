@@ -13,6 +13,10 @@
   border-inline-start: 2px solid var(--surface-line);
 }
 
+.workspace-leaf-content div[style*="height: 0.1px"] {
+  height: 0 !important;
+}
+
 /* Prevent filename trim while renaming */
 .tree-item-self.is-being-renamed .tree-item-inner {
   white-space: normal;
@@ -21,6 +25,11 @@
 .workspace-leaf-content[data-type="file-explorer"] .nav-files-container,
 .workspace-leaf-content[data-type="bookmarks"] .view-content {
   padding: var(--size-4-4) var(--size-2-3) var(--size-4-6) var(--size-2-2);
+}
+
+.mod-top .workspace-leaf-content[data-type="file-explorer"] .nav-files-container,
+.mod-top .workspace-leaf-content[data-type="bookmarks"] .view-content {
+  padding-top: calc(round(calc(var(--size-4-1) + var(--header-height) + var(--size-4-4)), var(--nav-row-snap)) - var(--size-4-1) - var(--header-height));
 }
 
 .tree-item-self .collapse-icon {

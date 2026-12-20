@@ -51,6 +51,7 @@
       grid-row: 1;
       align-self: center;
       margin-bottom: var(--size-4-4);
+      line-height: round(calc(1em * var(--line-height-tight)), var(--nav-row-snap));
     }
 
     &::before {

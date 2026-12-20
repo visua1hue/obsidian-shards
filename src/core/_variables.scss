@@ -28,8 +28,10 @@ body {
   --nav-item-background-hover: var(--nav-hover-bg);
 
   --nav-row-padding-y: 4px;
-  --nav-row-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
-  --nav-row-gap: 1px;
+  --nav-row-snap: calc(1px / var(--zoom-factor, 1));
+  --nav-row-line-height: round(calc(var(--font-ui-small) * var(--line-height-tight)), var(--nav-row-snap));
+  --nav-row-height: round(up, calc(var(--nav-row-line-height) + 2 * var(--nav-row-padding-y)), var(--nav-row-snap));
+  --nav-row-gap: round(1px, var(--nav-row-snap));
   --nav-row-inset: 15px;
   --nav-row-radius: var(--ext-radius-m);
   --nav-weight-strong: 450;

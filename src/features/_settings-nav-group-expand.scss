@@ -1,5 +1,5 @@
 body {
-  --nav-section-title-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
+  --nav-section-title-height: var(--nav-row-height);
   --nav-section-title-gap: 4px;
 }
 

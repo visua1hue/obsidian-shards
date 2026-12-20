@@ -7,11 +7,12 @@ body {
   --button-radius: var(--ext-radius-l);
   --input-radius: var(--ext-radius-l);
   --search-input-radius: var(--input-radius);
+  height: round(down, var(--modal-height), calc(2 * var(--nav-row-snap)));
 }
 
 /* SETTINGS :: Content Area */
 .vertical-tab-content {
-  padding-top: calc(var(--size-4-3) * 2 + 28px + (var(--nav-section-title-height) - var(--setting-group-heading-size) * var(--line-height-tight)) / 2);
+  padding-top: round(calc(var(--size-4-3) * 2 + 28px + (var(--nav-section-title-height) - var(--setting-group-heading-size) * var(--line-height-tight)) / 2), var(--nav-row-snap));
   padding-bottom: var(--size-4-8);
   border-radius: var(--radius-m);
   overflow-anchor: none;

@@ -56,6 +56,7 @@ body:has(> .modal-container.mod-dim:not(.is-being-dragged))::after {
     0 30px 60px -10px oklch(20% 0.01 260 / 0.1),
     0 60px 120px -20px oklch(20% 0.01 260 / 0.05);
   border-radius: var(--modal-radius);
+  top: round(down, calc((100vh - var(--prompt-max-height)) / 2), var(--nav-row-snap));
 }
 
 .prompt,

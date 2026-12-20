@@ -25,8 +25,10 @@ body {
   --nav-item-background-active: var(--nav-active-bg);
   --nav-item-background-hover: var(--nav-hover-bg);
   --nav-row-padding-y: 4px;
-  --nav-row-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
-  --nav-row-gap: 1px;
+  --nav-row-snap: calc(1px / var(--zoom-factor, 1));
+  --nav-row-line-height: round(calc(var(--font-ui-small) * var(--line-height-tight)), var(--nav-row-snap));
+  --nav-row-height: round(up, calc(var(--nav-row-line-height) + 2 * var(--nav-row-padding-y)), var(--nav-row-snap));
+  --nav-row-gap: round(1px, var(--nav-row-snap));
   --nav-row-inset: 15px;
   --nav-row-radius: var(--ext-radius-m);
   --nav-weight-strong: 450;
@@ -1199,11 +1201,12 @@ body {
   --button-radius: var(--ext-radius-l);
   --input-radius: var(--ext-radius-l);
   --search-input-radius: var(--input-radius);
+  height: round(down, var(--modal-height), 2 * var(--nav-row-snap));
 }
 
 /* SETTINGS :: Content Area */
 .vertical-tab-content {
-  padding-top: calc(var(--size-4-3) * 2 + 28px + (var(--nav-section-title-height) - var(--setting-group-heading-size) * var(--line-height-tight)) / 2);
+  padding-top: round(var(--size-4-3) * 2 + 28px + (var(--nav-section-title-height) - var(--setting-group-heading-size) * var(--line-height-tight)) / 2, var(--nav-row-snap));
   padding-bottom: var(--size-4-8);
   border-radius: var(--radius-m);
   overflow-anchor: none;
@@ -1659,7 +1662,7 @@ button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive) {
   }
 }
 body {
-  --nav-section-title-height: calc(var(--font-ui-small) * var(--line-height-tight) + 2 * var(--nav-row-padding-y));
+  --nav-section-title-height: var(--nav-row-height);
   --nav-section-title-gap: 4px;
 }
 
@@ -1838,6 +1841,7 @@ body:not(.is-phone) .vertical-tab-header-group-items {
   grid-row: 1;
   align-self: center;
   margin-bottom: var(--size-4-4);
+  line-height: round(1em * var(--line-height-tight), var(--nav-row-snap));
 }
 .modal.mod-settings .vertical-tab-content:not(.setting-page) > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading))::before {
   grid-column: 2;
@@ -1982,6 +1986,7 @@ body:has(> .modal-container.mod-dim:not(.is-being-dragged))::after {
 .prompt {
   box-shadow: 0 30px 60px -10px oklch(20% 0.01 260deg / 0.1), 0 60px 120px -20px oklch(20% 0.01 260deg / 0.05);
   border-radius: var(--modal-radius);
+  top: round(down, (100vh - var(--prompt-max-height)) / 2, var(--nav-row-snap));
 }
 
 .prompt,
@@ -2304,8 +2309,17 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
 .workspace-tab-header-inner-title,
 .vertical-tab-nav-item-title,
 .suggestion-title) {
+  line-height: round(1em * var(--line-height-tight), var(--nav-row-snap));
   padding-block: calc((1lh - 1cap) / 2);
   text-box: trim-both cap alphabetic;
+}
+
+:is(.tree-item-self,
+.menu-item,
+.vertical-tab-nav-item,
+.suggestion-item,
+.setting-item) {
+  height: calc-size(auto, round(up, size, var(--nav-row-snap)));
 }
 
 /* FEXP :: Adjustments */
@@ -2323,6 +2337,10 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
   border-inline-start: 2px solid var(--surface-line);
 }
 
+.workspace-leaf-content div[style*="height: 0.1px"] {
+  height: 0 !important;
+}
+
 /* Prevent filename trim while renaming */
 .tree-item-self.is-being-renamed .tree-item-inner {
   white-space: normal;
@@ -2331,6 +2349,11 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
 .workspace-leaf-content[data-type=file-explorer] .nav-files-container,
 .workspace-leaf-content[data-type=bookmarks] .view-content {
   padding: var(--size-4-4) var(--size-2-3) var(--size-4-6) var(--size-2-2);
+}
+
+.mod-top .workspace-leaf-content[data-type=file-explorer] .nav-files-container,
+.mod-top .workspace-leaf-content[data-type=bookmarks] .view-content {
+  padding-top: calc(round(var(--size-4-1) + var(--header-height) + var(--size-4-4), var(--nav-row-snap)) - var(--size-4-1) - var(--header-height));
 }
 
 .tree-item-self .collapse-icon {
