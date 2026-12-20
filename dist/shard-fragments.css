@@ -1190,6 +1190,10 @@ body:not(.is-mobile) .workspace-tab-header-inner-close-button:active {
     transform: none;
   }
 }
+body {
+  --button-background: var(--surface-line);
+}
+
 .modal.mod-settings {
   --modal-radius: var(--radius-xl);
   --button-radius: var(--ext-radius-l);
@@ -1566,6 +1570,10 @@ button.mod-cta {
   transition: background-color var(--motion-dur-base) var(--motion-ease-out), color var(--motion-dur-base) var(--motion-ease-out);
 }
 
+button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive) {
+  background-color: var(--button-background);
+}
+
 /* SETTINGS :: Plugin Update Buttons */
 .setting-item[data-plugin-id] > .setting-item-control > button,
 .vertical-tab-content:has(.setting-item[data-plugin-id] > .setting-item-control > button) .setting-item:not([data-plugin-id]):has(+ .setting-item.mod-toggle) > .setting-item-control > button {
@@ -1583,6 +1591,8 @@ button.mod-cta {
 /* SETTINGS :: Select / Dropdown */
 .modal.mod-settings select,
 .modal.mod-settings .dropdown {
+  --dropdown-icon-background: var(--button-background);
+  --dropdown-background-hover: var(--button-background);
   transition: box-shadow var(--motion-dur-base) var(--motion-ease-out), background-color var(--motion-dur-base) var(--motion-ease-out);
 }
 .modal.mod-settings select:hover,
