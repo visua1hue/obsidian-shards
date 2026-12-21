@@ -2,6 +2,7 @@
 
 .tree-item-self::before,
 .vertical-tab-nav-item[data-setting-id="file"] .vertical-tab-nav-item-title::before,
+.menu-item:has(.svg-icon.open-vault)::after,
 :is(
   .tree-item-inner,
   .menu-item-title,

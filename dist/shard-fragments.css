@@ -10,6 +10,7 @@ body {
   --motion-dur-base: 220ms;
   --motion-dur-enter: 500ms;
   --motion-dur-reveal: 750ms;
+  --motion-scale-sm: 0.95;
   --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
   --motion-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
@@ -2319,6 +2320,7 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
 /* LAYOUT :: Optical Centering */
 .tree-item-self::before,
 .vertical-tab-nav-item[data-setting-id=file] .vertical-tab-nav-item-title::before,
+.menu-item:has(.svg-icon.open-vault)::after,
 :is(.tree-item-inner,
 .menu-item-title,
 .workspace-tab-header-inner-title,
@@ -2476,6 +2478,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
   position: relative;
   isolation: isolate;
   anchor-scope: --vault-switcher, --vault-actions;
+  anchor-name: --vault-profile;
   align-items: center;
   height: var(--header-height);
   flex: 0 0 auto;
@@ -2502,7 +2505,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
   height: var(--nav-row-height);
   background-color: transparent;
 }
-body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover {
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:is(:hover, .has-active-menu) {
   background-color: transparent;
 }
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
@@ -2589,6 +2592,96 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
   body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile::before {
     transition: none !important;
   }
+}
+
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) {
+  position-anchor: --vault-profile;
+  top: auto !important;
+  right: calc(anchor(right) + var(--size-2-3));
+  bottom: anchor(top);
+  left: calc(anchor(left) + var(--size-2-2)) !important;
+  max-height: none !important;
+  border: 0;
+  border-radius: calc(var(--nav-row-radius) + var(--size-2-2));
+  background: linear-gradient(var(--nav-item-background-active), var(--nav-item-background-active)), var(--sidedock-background);
+  box-shadow: none;
+  transform-origin: bottom center;
+  transition: opacity var(--motion-dur-base) var(--motion-ease-out);
+}
+@starting-style {
+  body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) {
+    transition: opacity var(--motion-dur-base) var(--motion-ease-out), scale var(--motion-dur-base) var(--motion-ease-out);
+  }
+  @starting-style {
+    body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) {
+      scale: var(--motion-scale-sm);
+    }
+  }
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-scroll {
+  gap: var(--size-2-1);
+  padding: var(--size-2-2);
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-separator {
+  order: -1;
+  margin: var(--size-2-1) 0;
+  border: 0;
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-group:has(.open-vault) {
+  order: -2;
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item {
+  justify-content: center;
+  border-radius: var(--nav-row-radius);
+  transition: var(--nav-row-transition);
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item.selected {
+  background-color: transparent;
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item:hover {
+  background-color: var(--sidedock-background);
+  transition: var(--nav-row-transition-in);
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item.mod-checked {
+  display: none;
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item-icon:empty {
+  display: none;
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item-title {
+  flex: 0 1 auto;
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item:has(.open-vault) {
+  min-height: var(--nav-row-height);
+  font-size: calc(var(--font-ui-smaller) - 1px);
+  color: var(--nav-item-color);
+  opacity: var(--nav-row-dim-opacity);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: var(--nav-row-transition), box-shadow var(--nav-row-dur-out) var(--motion-ease-standard);
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item:has(.open-vault) .menu-item-icon,
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item:has(.open-vault) .menu-item-title {
+  display: none;
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item:has(.open-vault)::after {
+  content: "Manage Vaults";
+}
+body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-item:has(.open-vault):hover {
+  color: var(--nav-item-color-hover);
+  opacity: 1;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+  transition: var(--nav-row-transition-in), box-shadow var(--nav-row-dur-in) var(--motion-ease-standard);
 }
 
 @keyframes vault-name-overflow-fade {
