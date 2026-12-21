@@ -45,10 +45,11 @@ Nav groups in the sidebar expand on hover and collapse when idle. Each section h
 
 ### Vault Switcher
 
-The compact vault switcher at the bottom of the left sidebar shows only the vault name. Hovering it reveals the vault menu chevron and the settings button.
+A compact switcher that shows only the vault name. Hover for the menu chevron and settings, click to switch vaults.
 
 ![](.github/preview-vault-profile.png)
 ![](.github/preview-vault-profile-hover.png)
+![](.github/preview-vault-menu.png)
 
 ### Plugin: Omnisearch
 
