@@ -423,6 +423,53 @@ button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive) {
   }
 }
 
+/* SETTINGS :: Stepper */
+.modal.mod-settings .setting-item.mod-stepper {
+  --stepper-background: transparent;
+  --stepper-background-hover: var(--nav-hover-bg);
+  --stepper-divider-color: transparent;
+
+  & .stepper {
+    display: contents;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  & .stepper-value {
+    order: 1;
+    min-width: calc(var(--size-4-6) + var(--size-4-1));
+    margin-inline: calc(var(--size-4-2) * -1);
+    text-align: center;
+  }
+
+  & .mod-increment {
+    order: 2;
+  }
+
+  & :is(.extra-setting-button, .stepper-button) {
+    width: var(--nav-row-height);
+    height: var(--nav-row-height);
+    padding: 0;
+    border-radius: var(--nav-row-radius);
+    color: var(--text-faint);
+    transition: var(--nav-row-transition);
+
+    &:is([aria-disabled="true"], :disabled) {
+      opacity: var(--nav-row-dim-opacity);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    & :is(.extra-setting-button, .stepper-button):not([aria-disabled="true"], :disabled):hover {
+      color: var(--text-normal);
+      background-color: var(--nav-hover-bg);
+      transition: var(--nav-row-transition-in);
+    }
+  }
+}
+
 /* SETTINGS :: Hotkey List */
 .setting-group.mod-list.mod-hotkeys {
   --icon-opacity: 1;
