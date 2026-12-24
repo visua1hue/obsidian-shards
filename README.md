@@ -45,9 +45,7 @@ Nav groups in the sidebar expand on hover and collapse when idle. Each section h
 
 ### Vault Switcher
 
-A compact switcher that shows only the vault name. Hover for the menu chevron and settings, click to switch vaults.
-
-Requires **Native menus** to be off in Settings → Interface → Advanced.
+A compact switcher that shows only the vault name. Hover for the menu chevron and settings, click to switch vaults. Requires **Native menus** to be off in Settings → Interface → Advanced.
 
 ![](.github/preview-vault-profile.png)
 ![](.github/preview-vault-profile-hover.png)
