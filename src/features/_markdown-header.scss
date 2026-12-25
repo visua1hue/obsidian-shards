@@ -21,6 +21,16 @@ h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
   text-rendering: optimizeLegibility;
 }
 
+/* HEADINGS :: Lighter Weight (h2-h6) */
+h2, .markdown-rendered h2, .HyperMD-header-2, .HyperMD-list-line .cm-header-2,
+h3, .markdown-rendered h3, .HyperMD-header-3, .HyperMD-list-line .cm-header-3,
+h4, .markdown-rendered h4, .HyperMD-header-4, .HyperMD-list-line .cm-header-4,
+h5, .markdown-rendered h5, .HyperMD-header-5, .HyperMD-list-line .cm-header-5,
+h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
+  font-weight: var(--ext-weight-semibold);
+  font-variation-settings: "wght" var(--ext-weight-semibold);
+}
+
 /* HEADINGS :: Color (h3-h6 accent) */
 h3, .markdown-rendered h3, .HyperMD-header-3, .HyperMD-list-line .cm-header-3,
 h4, .markdown-rendered h4, .HyperMD-header-4, .HyperMD-list-line .cm-header-4,
