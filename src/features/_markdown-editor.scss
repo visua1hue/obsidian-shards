@@ -24,6 +24,23 @@ strong,
   font-weight: 550;
 }
 
+/* FORMAT :: Bold Text Outside Tables */
+:is(
+  strong,
+  .cm-strong,
+  .cm-formatting-strong,
+  .cm-line.HyperMD-quote .cm-quote.cm-strong
+):not(table *, .HyperMD-table-row *, .cm-inline-code) {
+  font-weight: var(--font-semibold);
+  font-variation-settings: "wght" var(--ext-weight-bold);
+}
+
+/* FOOTNOTES :: Keep Weight In Bold Text */
+.footnote-ref,
+.cm-s-obsidian span.cm-footref.cm-hmd-barelink:not(.cm-strong) {
+  font-variation-settings: normal;
+}
+
 /* INLINE CODE :: Match Text x-Height Outside Tables */
 :is(
   .markdown-rendered code,
@@ -31,6 +48,7 @@ strong,
 ):not(pre *, table *, .HyperMD-codeblock *, .HyperMD-table-row *, .cm-hmd-indented-code) {
   --code-inline-size: 1em;
   font-size-adjust: var(--code-inline-adjust);
+  font-variation-settings: normal;
   line-height: 1;
 }
 
@@ -83,6 +101,7 @@ strong,
   font-size: 10px;
   font-family: "Inter";
   font-weight: var(--ext-weight-semibold);
+  font-variation-settings: normal;
   color: var(--text-faint);
   text-decoration: none;
   transition: color var(--link-dur-out) var(--motion-ease-standard);

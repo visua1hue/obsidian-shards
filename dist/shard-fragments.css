@@ -23,6 +23,7 @@ body {
   --ext-weight-normal: 400;
   --ext-weight-medium: 450;
   --ext-weight-semibold: 500;
+  --ext-weight-bold: 580;
   --nav-active-bg: color-mix(in oklch, var(--background-modifier-hover) 55%, transparent);
   --nav-hover-pct: 40%;
   --nav-hover-bg: color-mix(in oklch, var(--background-modifier-hover) var(--nav-hover-pct), transparent);
@@ -2891,7 +2892,8 @@ h3, .markdown-rendered h3, .HyperMD-header-3, .HyperMD-list-line .cm-header-3,
 h4, .markdown-rendered h4, .HyperMD-header-4, .HyperMD-list-line .cm-header-4,
 h5, .markdown-rendered h5, .HyperMD-header-5, .HyperMD-list-line .cm-header-5,
 h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
-  font-weight: 600;
+  font-weight: var(--font-semibold);
+  font-variation-settings: "wght" var(--ext-weight-bold);
   font-family: var(--font-interface-override), sans-serif;
   text-rendering: optimizeLegibility;
 }
@@ -2912,6 +2914,7 @@ h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
 /* HEADINGS :: Formatting Marks */
 .cm-line.HyperMD-header .cm-formatting-header {
   font-weight: var(--ext-weight-semibold);
+  font-variation-settings: normal;
   color: var(--text-faint);
 }
 
@@ -2941,11 +2944,27 @@ strong,
   font-weight: 550;
 }
 
+/* FORMAT :: Bold Text Outside Tables */
+:is(strong,
+.cm-strong,
+.cm-formatting-strong,
+.cm-line.HyperMD-quote .cm-quote.cm-strong):not(table *, .HyperMD-table-row *, .cm-inline-code) {
+  font-weight: var(--font-semibold);
+  font-variation-settings: "wght" var(--ext-weight-bold);
+}
+
+/* FOOTNOTES :: Keep Weight In Bold Text */
+.footnote-ref,
+.cm-s-obsidian span.cm-footref.cm-hmd-barelink:not(.cm-strong) {
+  font-variation-settings: normal;
+}
+
 /* INLINE CODE :: Match Text x-Height Outside Tables */
 :is(.markdown-rendered code,
 .cm-s-obsidian .cm-inline-code):not(pre *, table *, .HyperMD-codeblock *, .HyperMD-table-row *, .cm-hmd-indented-code) {
   --code-inline-size: 1em;
   font-size-adjust: var(--code-inline-adjust);
+  font-variation-settings: normal;
   line-height: 1;
 }
 
@@ -2998,6 +3017,7 @@ strong,
   font-size: 10px;
   font-family: "Inter";
   font-weight: var(--ext-weight-semibold);
+  font-variation-settings: normal;
   color: var(--text-faint);
   text-decoration: none;
   transition: color var(--link-dur-out) var(--motion-ease-standard);
