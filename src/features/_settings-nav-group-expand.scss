@@ -14,6 +14,7 @@ body {
   padding-block: var(--nav-row-padding-y);
   font-size: var(--font-ui-small);
   font-weight: var(--ext-weight-medium);
+  font-variation-settings: "wght" var(--ext-weight-medium);
   text-transform: capitalize;
   border-radius: var(--nav-row-radius);
   color: var(--text-muted);
