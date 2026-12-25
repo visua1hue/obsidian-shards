@@ -24,6 +24,16 @@ strong,
   font-weight: 550;
 }
 
+/* INLINE CODE :: Match Text x-Height Outside Tables */
+:is(
+  .markdown-rendered code,
+  .cm-s-obsidian .cm-inline-code
+):not(pre *, table *, .HyperMD-codeblock *, .HyperMD-table-row *, .cm-hmd-indented-code) {
+  --code-inline-size: 1em;
+  font-size-adjust: var(--code-inline-adjust);
+  line-height: 1;
+}
+
 /* CALLOUT ELEMENT :: Unique Callouts */
 .callout[data-callout="blank"] {
   --callout-content-indent: 0;

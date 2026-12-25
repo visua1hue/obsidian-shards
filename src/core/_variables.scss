@@ -81,6 +81,7 @@ body {
   --tab-outline-width: var(--divider-width);
   --titlebar-background: var(--titlebar-background-focused);
 
+  --code-inline-adjust: ex-height 0.5;
   --code-radius: var(--radius-m);
   --code-gutter-gap: 1.5ch;
   --code-gutter-width: calc(var(--size-4-2) + 2ch + var(--code-gutter-gap));

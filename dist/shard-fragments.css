@@ -73,6 +73,7 @@ body {
   --tab-height: var(--panel-action-size);
   --tab-outline-width: var(--divider-width);
   --titlebar-background: var(--titlebar-background-focused);
+  --code-inline-adjust: ex-height 0.5;
   --code-radius: var(--radius-m);
   --code-gutter-gap: 1.5ch;
   --code-gutter-width: calc(var(--size-4-2) + 2ch + var(--code-gutter-gap));
@@ -2938,6 +2939,14 @@ strong,
 .cm-s-obsidian span.cm-formatting-strong,
 .cm-s-obsidian span.cm-strong {
   font-weight: 550;
+}
+
+/* INLINE CODE :: Match Text x-Height Outside Tables */
+:is(.markdown-rendered code,
+.cm-s-obsidian .cm-inline-code):not(pre *, table *, .HyperMD-codeblock *, .HyperMD-table-row *, .cm-hmd-indented-code) {
+  --code-inline-size: 1em;
+  font-size-adjust: var(--code-inline-adjust);
+  line-height: 1;
 }
 
 /* CALLOUT ELEMENT :: Unique Callouts */
