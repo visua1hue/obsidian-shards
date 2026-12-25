@@ -86,7 +86,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split {
   }
 
   .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
-    font-weight: unset;
+    font-weight: var(--ext-weight-medium);
+    font-variation-settings: "wght" var(--ext-weight-medium);
     color: var(--nav-item-color);
     opacity: var(--nav-row-dim-opacity);
     min-width: 0;
@@ -233,6 +234,8 @@ body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) {
 
   .menu-item-title {
     flex: 0 1 auto;
+    font-weight: var(--ext-weight-medium);
+    font-variation-settings: "wght" var(--ext-weight-medium);
   }
 
   .menu-item:has(.open-vault) {
