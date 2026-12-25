@@ -1,8 +1,17 @@
 /* SETTINGS :: Section Breadcrumbs */
+.modal.mod-settings .vertical-tab-content:not(.mod-community-page) :is(.setting-item-heading .setting-item-name, h1, h2, h3, h4) {
+  font-weight: var(--setting-group-heading-weight);
+  font-variation-settings: "wght" var(--ext-weight-medium);
+}
+
+.modal.mod-settings .setting-item-heading .setting-item-name::after {
+  font-variation-settings: normal;
+}
+
 .modal.mod-settings {
   --settings-first-group-title: "Defaults";
   --setting-group-heading-size: calc(var(--setting-item-name-size) * 1.15);
-  --setting-group-heading-weight: var(--font-medium);
+  --setting-group-heading-weight: var(--ext-weight-medium);
 }
 
 .modal.mod-settings:has(.vertical-tab-nav-item.is-active[data-setting-id="about"]) { --settings-page-title: "General"; --settings-first-group-title: "Updates"; }
@@ -68,6 +77,7 @@
       font-size: var(--setting-group-heading-size);
       color: var(--setting-group-heading-color);
       font-weight: var(--setting-group-heading-weight);
+      font-variation-settings: "wght" var(--ext-weight-medium);
     }
   }
 
@@ -76,16 +86,18 @@
     content: var(--settings-page-title);
     font-size: var(--setting-group-heading-size);
     color: var(--text-faint);
-    font-weight: var(--font-normal);
+    font-weight: var(--ext-weight-medium);
+    font-variation-settings: "wght" var(--ext-weight-medium);
   }
 
   & > .setting-group:first-child:not(.mod-list, :has(> .setting-item-heading)) > .setting-group-search:empty::before,
   & .setting-item-heading .setting-item-name::before {
     content: var(--settings-breadcrumb-slash);
     margin-inline: calc(var(--setting-group-heading-size) * 0.4);
-    font-size: calc(var(--setting-group-heading-size) * 0.7);
+    font-size: calc(var(--setting-group-heading-size) * 0.85);
     color: var(--text-faint);
-    font-weight: var(--font-bold);
+    font-weight: var(--ext-weight-semibold);
+    font-variation-settings: normal;
   }
 
   & .setting-item-heading .setting-item-name {
