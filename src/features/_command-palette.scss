@@ -236,7 +236,7 @@ body:not(.is-mobile) .prompt .suggestion-item {
 }
 
 .suggestion-highlight {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   text-decoration: unset;
 }
 
@@ -247,7 +247,7 @@ body:not(.is-mobile) .prompt .suggestion-item {
 .suggestion-item.mod-complex
   .suggestion-highlight:not(.suggestion-prefix):not(.suggestion-prefix *) {
   color: var(--interactive-accent);
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
 }
 
 .modal-container .prompt:has(.prompt-input:placeholder-shown):has(.suggestion-item .lucide-pin) .suggestion-item:not(:has(.lucide-pin)) {

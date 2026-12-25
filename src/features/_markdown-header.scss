@@ -35,6 +35,6 @@ h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
 
 /* HEADINGS :: Formatting Marks */
 .cm-line.HyperMD-header .cm-formatting-header {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   color: var(--text-faint);
 }

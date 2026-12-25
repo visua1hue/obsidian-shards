@@ -22,6 +22,10 @@ body {
   --ext-radius-l: 12px;
   --ext-radius-m: 10px;
 
+  --ext-weight-normal: 400;
+  --ext-weight-medium: 450;
+  --ext-weight-semibold: 500;
+
   --nav-active-bg: color-mix(in oklch, var(--background-modifier-hover) 55%, transparent);
   --nav-hover-pct: 40%;
   --nav-hover-bg: color-mix(in oklch, var(--background-modifier-hover) var(--nav-hover-pct), transparent);
@@ -35,8 +39,7 @@ body {
   --nav-row-gap: round(1px, var(--nav-row-snap));
   --nav-row-inset: 15px;
   --nav-row-radius: var(--ext-radius-m);
-  --nav-weight-strong: 450;
-  --nav-item-weight: 400;
+  --nav-item-weight: var(--ext-weight-normal);
   --nav-item-weight-hover: var(--nav-item-weight);
   --nav-item-weight-active: var(--nav-item-weight);
   --nav-row-dim-opacity: 0.5;

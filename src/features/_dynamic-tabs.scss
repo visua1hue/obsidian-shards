@@ -194,7 +194,7 @@ body {
       }
 
       .workspace-tab-header-inner-title {
-        font-weight: 500;
+        font-weight: var(--ext-weight-semibold);
       }
     }
 
@@ -342,7 +342,7 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless
 }
 
 .is-active .workspace-tab-header-inner-title {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   text-rendering: geometricPrecision;
 }
 

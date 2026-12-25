@@ -59,7 +59,7 @@ body {
 }
 
 .omnisearch-highlight {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
 }
 
 .modal-container .omnisearch-modal.prompt .prompt-results:not(:has(.svelte-lazy)) {

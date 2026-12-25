@@ -20,6 +20,9 @@ body {
   --motion-ease-spring-gentle: linear(0, 0.02, 0.074, 0.153, 0.249, 0.355, 0.463, 0.571, 0.673, 0.766, 0.85, 0.922, 0.983, 1.031, 1.069, 1.096, 1.114, 1.123, 1.126, 1.124, 1.117, 1.107, 1.095, 1.081, 1.068, 1.054, 1.041, 1.029, 1.019, 1.01, 1.002, 0.996, 0.991, 0.988, 0.986, 0.984, 0.984, 0.984, 0.985, 0.987, 1);
   --ext-radius-l: 12px;
   --ext-radius-m: 10px;
+  --ext-weight-normal: 400;
+  --ext-weight-medium: 450;
+  --ext-weight-semibold: 500;
   --nav-active-bg: color-mix(in oklch, var(--background-modifier-hover) 55%, transparent);
   --nav-hover-pct: 40%;
   --nav-hover-bg: color-mix(in oklch, var(--background-modifier-hover) var(--nav-hover-pct), transparent);
@@ -32,8 +35,7 @@ body {
   --nav-row-gap: round(1px, var(--nav-row-snap));
   --nav-row-inset: 15px;
   --nav-row-radius: var(--ext-radius-m);
-  --nav-weight-strong: 450;
-  --nav-item-weight: 400;
+  --nav-item-weight: var(--ext-weight-normal);
   --nav-item-weight-hover: var(--nav-item-weight);
   --nav-item-weight-active: var(--nav-item-weight);
   --nav-row-dim-opacity: 0.5;
@@ -903,7 +905,7 @@ body {
   animation: tabExit var(--motion-dur-quick) var(--motion-ease-out) forwards;
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.mod-active:not(.is-active)[style*="flex: 0 0 auto"] .workspace-tab-header-inner-title {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
 }
 .workspace .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[style*="flex: 0 0 auto"] .workspace-tab-header-inner {
   animation: tabEnter var(--motion-dur-base) var(--motion-ease-smooth) backwards;
@@ -1014,7 +1016,7 @@ body:not(.is-grabbing):not(.is-fullscreen).is-hidden-frameless .mod-top .workspa
 }
 
 .is-active .workspace-tab-header-inner-title {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   text-rendering: geometricPrecision;
 }
 
@@ -1720,7 +1722,7 @@ body {
   padding-inline: var(--nav-row-inset) var(--size-4-3);
   padding-block: var(--nav-row-padding-y);
   font-size: var(--font-ui-small);
-  font-weight: var(--nav-weight-strong);
+  font-weight: var(--ext-weight-medium);
   text-transform: capitalize;
   border-radius: var(--nav-row-radius);
   color: var(--text-muted);
@@ -2192,7 +2194,7 @@ body:not(.is-mobile) .prompt .suggestion-item {
 }
 
 .suggestion-highlight {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   text-decoration: unset;
 }
 
@@ -2202,7 +2204,7 @@ body:not(.is-mobile) .prompt .suggestion-item {
 
 .suggestion-item.mod-complex .suggestion-highlight:not(.suggestion-prefix):not(.suggestion-prefix *) {
   color: var(--interactive-accent);
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
 }
 
 .modal-container .prompt:has(.prompt-input:placeholder-shown):has(.suggestion-item .lucide-pin) .suggestion-item:not(:has(.lucide-pin)) {
@@ -2443,7 +2445,7 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
 }
 
 .nav-folder-title {
-  font-weight: var(--nav-weight-strong);
+  font-weight: var(--ext-weight-medium);
 }
 
 .nav-file-title,
@@ -2474,7 +2476,7 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
   }
   body:not(.is-grabbing) .nav-folder-title:not(.is-active):hover {
     background-color: var(--nav-hover-bg);
-    font-weight: var(--nav-weight-strong);
+    font-weight: var(--ext-weight-medium);
   }
 }
 .nav-file-title.is-active,
@@ -2756,7 +2758,7 @@ body:not(.is-mobile) .menu:has(.mod-checked):has(.svg-icon.open-vault) .menu-ite
 }
 
 .workspace-leaf-content[data-type=outline] .tree-item-self.tree-item-self.mod-collapsible {
-  font-weight: var(--nav-weight-strong);
+  font-weight: var(--ext-weight-medium);
 }
 
 .workspace-leaf-content[data-type=outline] .view-content .pane-empty {
@@ -2905,7 +2907,7 @@ h6, .markdown-rendered h6, .HyperMD-header-6, .HyperMD-list-line .cm-header-6 {
 
 /* HEADINGS :: Formatting Marks */
 .cm-line.HyperMD-header .cm-formatting-header {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   color: var(--text-faint);
 }
 
@@ -2983,7 +2985,7 @@ strong,
   content: "↗";
   font-size: 10px;
   font-family: "Inter";
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   color: var(--text-faint);
   text-decoration: none;
   transition: color var(--link-dur-out) var(--motion-ease-standard);
@@ -3164,7 +3166,7 @@ strong,
 .cm-s-obsidian .HyperMD-codeblock,
 .cm-s-obsidian .cm-inline-code,
 code {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   font-feature-settings: "calt" 1, "liga" 1;
 }
 
@@ -3496,7 +3498,7 @@ body {
 }
 
 .omnisearch-highlight {
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
 }
 
 .modal-container .omnisearch-modal.prompt .prompt-results:not(:has(.svelte-lazy)) {

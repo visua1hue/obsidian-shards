@@ -65,7 +65,7 @@
 }
 
 .nav-folder-title {
-  font-weight: var(--nav-weight-strong);
+  font-weight: var(--ext-weight-medium);
 }
 
 .nav-file-title,
@@ -97,7 +97,7 @@ body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
 
   body:not(.is-grabbing) .nav-folder-title:not(.is-active):hover {
     background-color: var(--nav-hover-bg);
-    font-weight: var(--nav-weight-strong);
+    font-weight: var(--ext-weight-medium);
   }
 }
 

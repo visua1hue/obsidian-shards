@@ -72,7 +72,7 @@ strong,
   content: "↗";
   font-size: 10px;
   font-family: "Inter";
-  font-weight: 500;
+  font-weight: var(--ext-weight-semibold);
   color: var(--text-faint);
   text-decoration: none;
   transition: color var(--link-dur-out) var(--motion-ease-standard);
