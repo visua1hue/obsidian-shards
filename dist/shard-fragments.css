@@ -3230,12 +3230,14 @@ code {
   font-feature-settings: "calt" 1, "liga" 1;
 }
 
-/* EXTERNAL EMBED :: iframe sizing */
-iframe.external-embed {
+/* EXTERNAL EMBED :: sizing */
+iframe.external-embed,
+.webview-frame.external-embed {
   width: 100%;
   aspect-ratio: 16/9;
   height: auto;
   border-radius: var(--radius-l);
+  overflow: hidden;
 }
 
 /* EXTERNAL EMBED :: fit-content collapses without an intrinsic iframe width */
