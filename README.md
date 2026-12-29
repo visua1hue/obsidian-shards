@@ -11,6 +11,7 @@ Built with SCSS, each "shard fragment" is a modular component designed to enhanc
   - [Vault Switcher](#vault-switcher)
   - [Plugin: Omnisearch](#plugin-omnisearch)
   - [Enhancements](#enhancements)
+- [Installation](#installation)
 - [Development](#development)
   - [Quick Start](#quick-start)
   - [Continuous Build](#continuous-build)
@@ -65,6 +66,16 @@ Additional refinements applied across the interface:
 - **New Tab**: redesigned empty state
 - **Editor**: active line indicator and playful animated bullet/checkbox transitions
 - **Links**: Unicode symbols on external links and subtle opacity on internal links
+
+## Installation
+
+Made for the default theme, no build needed.
+
+1. Download [shard-fragments.css](https://github.com/visua1hue/obsidian-shards/releases/latest/download/shard-fragments.css).
+2. In **Settings → Appearance → CSS snippets**, click the folder icon and drop the file in.
+3. Click the reload icon and turn on **shard-fragments**.
+
+To update, replace the file with the latest download. **Watch → Custom → Releases** on GitHub notifies you of new versions.
 
 ## Development
 
