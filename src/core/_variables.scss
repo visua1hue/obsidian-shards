@@ -1,4 +1,8 @@
 body {
+  --accent-h: 184;
+  --accent-s: 78%;
+  --accent-l: 35%;
+
   --accent-ext-things-base: oklch(0.616 0.182 258.851);
   --accent-ext-things-full: oklch(0.696 0.153 259.51);
   --accent-ext-linear: oklch(0.5712 0.1565 275.52);
@@ -224,4 +228,8 @@ body:is(.theme-light) {
   --code-value: var(--text-normal);
   --code-line-number: var(--text-faint);
   --code-line-number-active: var(--text-muted);
+}
+
+body[style*="--accent-h"] {
+  --interactive-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
 }
