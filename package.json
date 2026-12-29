@@ -1,6 +1,6 @@
 {
   "name": "obsidian-shards",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Curated, modular CSS shards built for Obsidian MD",
   "main": "index.js",
   "scripts": {
