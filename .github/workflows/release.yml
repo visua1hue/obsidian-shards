@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - run: npm ci
+
+      - run: npm run build -- --no-source-map
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          previous=$(git tag --merged "$TAG" --sort=-v:refname --list '[0-9]*' | grep -Fxv "$TAG" | head -n 1 || true)
+          if [ -n "$previous" ]; then
+            git log --no-merges -E --invert-grep --grep='^[0-9]+\.[0-9]+\.[0-9]+$' --format='- %s' "$previous..$TAG" > notes.md
+          else
+            echo 'First release.' > notes.md
+          fi
+          gh release create "$TAG" dist/shard-fragments.css --verify-tag --title "$TAG" --notes-file notes.md
