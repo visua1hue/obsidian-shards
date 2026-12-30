@@ -13,3 +13,8 @@ input[type="number"] {
     box-shadow: var(--input-shadow-focus);
   }
 }
+
+/* INPUTS :: Color Swatch */
+.setting-item-control > input[type="color"] {
+  height: calc(var(--swatch-height) + 4px);
+}

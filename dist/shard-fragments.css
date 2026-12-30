@@ -2279,6 +2279,11 @@ input[type=number]:not(:where(.prompt-input)):is(:active, :focus, :focus-visible
   box-shadow: var(--input-shadow-focus);
 }
 
+/* INPUTS :: Color Swatch */
+.setting-item-control > input[type=color] {
+  height: calc(var(--swatch-height) + 4px);
+}
+
 .notice-container {
   --notice-spacing: 10px;
   padding: var(--notice-spacing);
