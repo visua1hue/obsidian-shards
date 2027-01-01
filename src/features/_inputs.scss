@@ -12,6 +12,15 @@ input[type="number"] {
   &:not(:where(.prompt-input)):is(:active, :focus, :focus-visible) {
     box-shadow: var(--input-shadow-focus);
   }
+
+  &:not(:where(.prompt-input))::placeholder {
+    transition: color var(--motion-dur-base) var(--motion-ease-out);
+  }
+
+  &:not(:where(.prompt-input)):focus::placeholder {
+    color: transparent;
+    transition: none;
+  }
 }
 
 /* INPUTS :: Color Swatch */
